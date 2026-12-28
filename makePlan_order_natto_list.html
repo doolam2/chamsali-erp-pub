@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		<div class="multi-line">
+			
+			<div class="label-with-input">
+				<label>법인</label>
+				<select title="기준선택 ">
+					<option>기준</option>
+					<option>납품일자</option>
+					<option>등록일</option>
+				</select>
+			</div>
+			<div class="label-with-input">
+				<label>납품일</label>
+				<div class="item">
+					<div class="input-date">
+						<input type="text" value="2026-09-03">
+						<button class="date-picker" type="button"></button>
+					</div>
+				</div>
+				<a class="btn-function is-line-point ml-10" href=""><span>검색하기</span></a>
+			</div>
+			
+		</div>
+		<!-- <div class="final-btn-area"><a class="btn-function is-fill-point" href="makePlan_order_reg.html"><span>등록하기</span></a></div> -->
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="oneline-search-area">
+	
+	<div class="tabs" data-ui="TabMenu">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<div class="tabs-type-basic">
+					<button type="button" data-content="menu" class="active">테스트 상품류A</button>
+					<button type="button" data-content="menu">테스트 상품류B</button>
+					<!-- <button type="button" data-content="menu">나또류</button>
+					<button type="button" data-content="menu">에너지바</button> -->
+				</div>
+			</div>
+			<div class="right">
+				<a href="#" class="btn-function is-line-point">새로생산량생성</a>
+				<button type="button" class="btn-function is-fill-point ml-10">롤백</button>
+			</div>
+			<style>
+				.table-hd .right .btn-function {padding:0 10px}
+				.sendBtn-area {position: relative;}
+				.sendBtn-area .customSize {position:absolute; top:-40px; left:5px; width:90px; padding:0; font-size:12px; line-height:12px}
+				@media (max-width:1280px)  {
+					.table-wrap .th-top {padding-top: 40px;}
+				}
+			</style>
+		</div>
+		
+		<div class="table-wrap mt-10 active" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:40px">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:7%">
+					<col style="width:10%">
+					<col style="width:auto">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:80px">
+					<col style="width:80px">
+					<col style="width:80px">
+					<col style="width:100px">
+					<col style="width:100px">
+					<col style="width:80px">
+					<col style="width:10%">
+					<col style="width:6%">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">선택</th>
+						<th scope="row" rowspan="2">생산시작일</th>
+						<th scope="row" rowspan="2">생산일</th>
+						<th scope="row" rowspan="2">생산처명</th>
+						<th scope="row" rowspan="2">카테고리</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2" class="sendBtn-area">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p><a href="#" class="btn-function is-fill-gray customSize">생산계획전송</a></th>
+						<th scope="row" rowspan="2" class="sendBtn-area">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p><a href="#" class="btn-function is-fill-gray active customSize">변동수량전송</a></th>
+						<th scope="row" rowspan="2">예상<br>재고량</th>
+						<th scope="row" colspan="2">원자재</th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+						<th scope="row">원자재명</th>
+						<th scope="row">소요량합계</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td>참살이에프에스</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow">테스트 상품007E</td>
+						<td>900</td>
+						<td>500</td>
+						<td>200</td>
+						<td>200</td>
+						<td>400</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+						<td>1,000</td>
+						<td>테스트 상품008E</td>
+						<td>44kg</td>
+					</tr>
+					<tr class="countChange">
+						<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td>콩살이(주)</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow">테스트 상품009E</td>
+						<td>250</td>
+						<td>50</td>
+						<td>100</td>
+						<td>50</td>
+						<td>150</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+						<td>300</td>
+						<td>테스트 상품008E</td>
+						<td>5kg</td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="8"></td>
+						<td colspan="6">
+							<table class="table-countSum">
+								<colgroup>
+									<col style="width:240px">
+									<col style="width:100px">
+									<col style="width:100px">
+									<col style="width:80px">
+								</colgroup>
+								<thead>
+									<tr>
+										<th>대표상품명</th>
+										<th>침지일</th>
+										<th>침지수량</th>
+										<th>생산수량</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="dir-flow">테스트 상품009A</td>
+										<td>2026-10-11</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품007A</td>
+										<td>2026-10-10</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td><strong>합 계</strong></td>
+						<td><strong>49kg</strong></td>
+					</tr>
+					<tr>
+						<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+						<td>2026-10-09</td>
+						<td>2026-10-09</td>
+						<td>참살이(주)</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow">테스트 상품011E</td>
+						<td>250</td>
+						<td>50</td>
+						<td>100</td>
+						<td>50</td>
+						<td>150</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+						<td>300</td>
+						<td>테스트 상품012E</td>
+						<td>20kg</td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="8"></td>
+						<td colspan="6">
+							<table class="table-countSum">
+								<colgroup>
+									<col style="width:240px">
+									<col style="width:100px">
+									<col style="width:100px">
+									<col style="width:80px">
+								</colgroup>
+								<thead>
+									<tr>
+										<th>대표상품명</th>
+										<th>침지일</th>
+										<th>침지수량</th>
+										<th>생산수량</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="dir-flow">테스트 상품065A</td>
+										<td>2026-10-09</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품066A</td>
+										<td>2026-10-09</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품009A</td>
+										<td>2026-10-09</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품007A</td>
+										<td>2026-10-07</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td><strong>합 계</strong></td>
+						<td><strong>49kg</strong></td>
+					</tr>
+					<tr>
+						<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+						<td>2026-10-06</td>
+						<td>2026-10-06</td>
+						<td>참살이(주)</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow"> 테스트 상품059A</td>
+						<td>600</td>
+						<td>300</td>
+						<td>100</td>
+						<td>100</td>
+						<td>200</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" value="200" disabled style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+						<td>500</td>
+						<td>테스트 상품060A</td>
+						<td>50kg</td>
+					</tr>
+					<tr>
+						<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+						<td>2026-10-05</td>
+						<td>2026-10-05</td>
+						<td>콩살이(주)</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow"> 테스트 상품061A</td>
+						<td>250</td>
+						<td>300</td>
+						<td>100</td>
+						<td>100</td>
+						<td>200</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" value="200" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+						<td>500</td>
+						<td>테스트 상품060A</td>
+						<td>70kg</td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="8"></td>
+						<td colspan="6">
+							<table class="table-countSum">
+								<colgroup>
+									<col style="width:240px">
+									<col style="width:100px">
+									<col style="width:100px">
+									<col style="width:80px">
+								</colgroup>
+								<thead>
+									<tr>
+										<th>대표상품명</th>
+										<th>침지일</th>
+										<th>침지수량</th>
+										<th>생산수량</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="dir-flow">테스트 상품065A</td>
+										<td>2026-10-05</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품066A</td>
+										<td>2026-10-05</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품009A</td>
+										<td>2026-10-02</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+									<tr>
+										<td class="dir-flow">테스트 상품007A</td>
+										<td>2026-09-28</td>
+										<td>200</td>
+										<td>200</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+						<td><strong>합 계</strong></td>
+						<td><strong>49kg</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:5%">
+					<col style="width:8%">
+					<col style="width:10%">
+					<col style="width:12%">
+					<col style="width:auto">
+					<col style="width:6%">
+					<col style="width:6%">
+					<col style="width:6%">
+					<col style="width:6%">
+					<col style="width:6%">
+					<col style="width:6%">
+					<col style="width:100px">
+					<col style="width:100px">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">순서변경</th>
+						<th scope="row" rowspan="2">납품일</th>
+						<th scope="row" rowspan="2">생산처명</th>
+						<th scope="row" rowspan="2">카테고리</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">안전재고</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p></th>
+						<th scope="row" rowspan="2">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p></th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+						<div class="moveUpDown isHorizontal">
+							<!-- <button type="button" class="up">위로</button> -->
+							<button type="button" class="down">아래로</button>
+						</div>
+						</td>
+						<td>2026-09-27</td>
+						<td>참살이에프에스</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow"> 테스트 상품014B</td>
+						<td>1,000</td>
+						<td>900</td>
+						<td>500</td>
+						<td>200</td>
+						<td>200</td>
+						<td>400</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+					</tr>
+					<tr>
+						<td>
+						<div class="moveUpDown isHorizontal">
+							<button type="button" class="up">위로</button>
+							<button type="button" class="down">아래로</button>
+						</div>
+						</td>
+						<td>2026-09-26</td>
+						<td>참살이(주)</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow"> 테스트 상품015B</td>
+						<td>300</td>
+						<td>250</td>
+						<td>50</td>
+						<td>100</td>
+						<td>50</td>
+						<td>150</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+					</tr>
+					<tr>
+						<td>
+						<div class="moveUpDown isHorizontal">
+							<button type="button" class="up">위로</button>
+							<!-- <button type="button" class="down">아래로</button> -->
+						</div>
+						</td>
+						<td>2026-09-26</td>
+						<td>참살이에프에스</td>
+						<td class="dir-flow">전체 &gt; 카테고리A</td>
+						<td class="dir-flow"> 테스트 상품015B</td>
+						<td>500</td>
+						<td>600</td>
+						<td>300</td>
+						<td>100</td>
+						<td>100</td>
+						<td>200</td>
+						<td>
+							<input type="text" class="ta-c" title="생산확정량 입력" value="200" disabled style="width:60px">
+						</td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" style="width:60px"></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			나또류 - 테이블 동일
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			에너지바 - 테이블 동일
+		</div>
+	</div>
+
+	<div class="ta-r mt-20">
+		<div class="item"><a href="" class="btn-function is-fill-point">Exel Download</a></div>
+	</div>  
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_order.html');
+		$('#gnb .gnb-makePlan').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb02-order-natto').addClass('active');
+		}, 100);
+		
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

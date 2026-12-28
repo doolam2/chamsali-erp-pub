@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+	<!-- Content -->
+<div id="content" class="no-search-area">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<h3>완제품(OEM)출고 상세</h3>
+			</div>
+			<!-- <div class="right">
+				<div class="label-with-input">
+					<label for="label_link07">승인상태</label>
+					<select title="승인상태" id="label_link07">
+						<option>진행</option>
+						<option>옵션1</option>
+						<option>옵션3</option>
+					</select>
+					<button type="button" class="btn-function is-line-point"><span>상태변경</span></button>
+				</div>
+			</div> -->
+		</div>
+		<table class="th-left">
+			<caption>등록</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col">구매일자</th>
+					<td>2026-10-13</td>
+					<th scope="col">구매번호</th><td>PUR1002505</td>
+				</tr>
+				<tr>
+					<th scope="col">구매업체</th>
+					<td>업체명</td>
+					<th scope="col">출고일자</th>
+					<td>2026-10-11</td>
+				</tr>
+				<tr>
+					<th scope="col">담당자</th><td>정약용</td>
+					<th scope="col">연락처</th>
+					<td>010-1234-5678</td>
+				</tr>
+				<tr>
+					<th scope="col">구매메모</th>
+					<td colspan="3">구매메모 출력</td>
+				</tr>
+				<tr>
+					<th scope="col">구매총액</th>
+					<td colspan="3">110,000,000 원</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="table-wrap mt-30">
+		<table class="th-top">
+			<caption>검사등록</caption>
+			<colgroup>
+				<col style="width:6%">
+				<col style="width:12%">
+				<col style="width:auto">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:15%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">순번</th>
+					<th scope="row">출고일자</th>
+					<th scope="row">LOT번호</th>
+					<th scope="row">출고수량</th>
+					<th scope="row">출고총량</th>
+					<th scope="row">미출고량</th>
+					<th scope="row">단위</th>
+					<th scope="row">등록자</th>
+					<th scope="row">창고</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>4</td>
+					<td>2026-10-10</td>
+					<td>261020060134940</td>
+					<td>200</td>
+					<td>2,000</td>
+					<td>1,000</td>
+					<td>100</td>
+					<td>최치원</td>
+					<td>대전</td>
+				</tr>
+				<tr>
+					<td>3</td>
+					<td>2026-10-09</td>
+					<td>261020060134940</td>
+					<td>100</td>
+					<td>1,000</td>
+					<td>500</td>
+					<td>100</td>
+					<td>윤봉길</td>
+					<td>광주</td>
+				</tr>
+				<tr>
+					<td>2</td>
+					<td>2026-10-09</td>
+					<td>261020060134940</td>
+					<td>100</td>
+					<td>1,000</td>
+					<td>500</td>
+					<td>100</td>
+					<td>윤봉길</td>
+					<td>울산</td>
+				</tr>
+				<tr>
+					<td>1</td>
+					<td>2026-10-09</td>
+					<td>261020060134940</td>
+					<td>200</td>
+					<td>2,000</td>
+					<td>1,000</td>
+					<td>100</td>
+					<td>정약용</td>
+					<td>광주</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="area-button is-page-end">
+		<a href="javascript:history.back();" class="btn-confirm is-line">목록</a>
+		<a href="#popup-reg-form" class="btn-confirm is-fill">수정</a>
+	</div>
+</div>
+
+<div class="layers type-normal" id="popup-reg-form" style="width:840px" >
+	<div class="layer-header ">
+		<strong class="area">완제품(OEM) 출고수정</strong>
+	</div>
+	<div class="layer-contents ">
+		
+		<div class="area">
+			<table class="th-left">
+				<caption>등록상세</caption>
+				<colgroup>
+					<col style="width:140px">
+					<col style="width:auto">
+					<col style="width:140px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th>완제품(OEM)명</th><td colspan="3">테스트 완제품005A</td>
+					</tr>
+					<tr>
+						<th>완제품(OEM) 코드</th>
+						<td>R1-203</td>
+						<th>패킹단위</th>
+						<td>100</td>
+					</tr>
+					<tr>
+						<th>발주총량</th>
+						<td>110%</td>
+						<th>출고총량</th>
+						<td>110kg</td>
+					</tr>
+					<tr>
+						<th>LOT번호(수량)</th>
+						<td colspan="3">
+							<select title="LOT번호(수량)">
+								<option selected>261020060139975</option>
+								<option>261020060140982</option>
+								<option>261020060141989</option>
+								<option>261020060142996</option>
+							</select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="notIn-countReg">
+				<label for="lable_link01">출고수량</label>
+				<input type="text" id="lable_link01" title="출고수량 입력자리" >
+				<button class="btn-function is-line-point  "><span>등록</span></button>
+			</div>
+			<table class="th-top mt-30 mb-5">
+				<caption>검사등록</caption>
+				<colgroup>
+					<col style="width:6%">
+					<col style="width:12%">
+					<col style="width:auto">
+					<col style="width:10%">
+					<col style="width:10%">
+					<col style="width:10%">
+					<col style="width:10%">
+					<col style="width:10%">
+					<col style="width:10%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">출고일자</th>
+						<th scope="row">LOT번호</th>
+						<th scope="row">출고수량</th>
+						<th scope="row">출고총량</th>
+						<th scope="row">미출고량</th>
+						<th scope="row">단위</th>
+						<th scope="row">등록자</th>
+						<th scope="row">삭제</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>4</td>
+						<td>2026-10-06</td>
+						<td>261020060134940</td>
+						<td>200</td>
+						<td>2,000</td>
+						<td>1,000</td>
+						<td>100</td>
+						<td>이순신</td>
+						<td><button type="button" class="underline-point">삭제</button></td>
+					</tr>
+					<tr>
+						<td>3</td>
+						<td>2026-10-02</td>
+						<td>261020060134940</td>
+						<td>100</td>
+						<td>1,000</td>
+						<td>500</td>
+						<td>100</td>
+						<td>안중근</td>
+						<td><button type="button" class="underline-point">삭제</button></td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>2026-10-01</td>
+						<td>261020060134940</td>
+						<td>100</td>
+						<td>1,000</td>
+						<td>500</td>
+						<td>100</td>
+						<td>정약용</td>
+						<td><button type="button" class="underline-point">삭제</button></td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>2026-09-30</td>
+						<td>261020060134940</td>
+						<td>200</td>
+						<td>2,000</td>
+						<td>1,000</td>
+						<td>100</td>
+						<td>김유신</td>
+						<td><button type="button" class="underline-point">삭제</button></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">수정</a>
+		</div>
+		
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_storing.html');
+		$('#gnb .gnb-storing').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb-unstoring-oem').addClass('active');
+		}, 100);
+		
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

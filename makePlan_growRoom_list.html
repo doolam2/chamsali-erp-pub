@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		<div class="multi-line">
+			<div class="label-with-input">
+				<label for="corp">법인</label>
+				<select id="corp" title="법인">
+					<option>참살이(주)</option>
+					<option>참살이에프에스(주)</option>
+					<option>콩살이(주)</option>
+				</select>
+			</div>
+			<div class="label-with-input">
+				<label for="baseDate">기준일</label>
+				<div class="input-date">
+					<input type="text" id="baseDate" value="2026-12-07" autocomplete="off">
+					<button class="date-picker" type="button"></button>
+				</div>
+			</div>
+			<div class="label-with-input">
+				<label for="roomSel">재배실</label>
+				<select id="roomSel" title="재배실"><option value="0">전체</option></select>
+			</div>
+			<div class="label-with-input">
+				<label for="kw">검색</label>
+				<input type="text" id="kw" title="원자재명 검색" placeholder="원자재명 검색" autocomplete="off">
+			</div>
+			<div class="label-with-input">
+				<button type="button" class="btn-function is-line-point" id="btnSearch"><span>검색하기</span></button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="oneline-search-area">
+<div id="growRoom">
+<div class="table-hd">
+      <div class="txt-color-sub">기준일 <strong id="baseLabel">2026-12-07</strong> · 2상(분통) 등록 기준 · <span style="color:#c25a00">예시 데이터</span></div>
+    </div>
+
+    <section id="forecast" class="panel mt-5">
+      <div class="panel-hd">
+        <h2>일자별 예상수확량</h2>
+        <span class="txt-color-sub">오늘부터 6일 후까지 수확예정일에 도달하는 분통의 생산가능 총량 · 콩/녹두 구분 합산 · 분통수 × 분통용량 × (1 + 재배일수)</span>
+      </div>
+      <div class="fc-wrap"><div class="fc" id="fcTiles"></div></div>
+    </section>
+
+
+    <section id="viewRoom" class="mode-detail">
+      <div class="room-nav mt-40" id="roomNav">
+        <div class="chips" id="roomChips" role="tablist" aria-label="재배실 선택"></div>
+      </div>
+      <div class="panel" id="detailPanel">
+                <div class="panel-hd">
+          
+        </div>
+        <div class="dsum" id="detailSum"></div>
+        <div class="table-wrap">
+          <table class="th-top">
+            <caption>재배실 분통 상세</caption>
+            <thead>
+              <tr><th>투입일</th><th>재배기간</th><th>원자재명</th><th>분통수</th><th>분통용량(kg)</th><th>현재예상중량(kg)</th><th>수확예정일</th><th>예상 수확량(kg)</th><th>상태</th><th>작업자</th><th>수확등록</th></tr>
+            </thead>
+            <tbody id="detailBody"></tbody>
+            <tfoot id="detailFoot"></tfoot>
+          </table>
+        </div>
+        <div class="empty-msg hidden" id="detailEmpty">현재 이 재배실에 등록된 분통이 없습니다.</div>
+      </div>
+    </section>
+
+
+    <div class="align-flex is-between mt-20">
+      <div class="item"><div class="list-paginate"><a href="#" class="prev">이전</a><a href="#" class="active">1</a><a href="#" class="next">다음</a></div></div>
+      <div class="item txt-color-sub">Showing <strong id="showing">0</strong> 분통</div>
+      <div class="item"><a href="#" class="btn-function is-fill-point">Excel Download</a></div>
+    </div>
+  </div>
+</div>
+
+<style>
+	#growRoom{--point:#61a630;--point-dk:#4e8a24;--point-lt:#d3f0d7}
+	#growRoom .summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+	#growRoom .summary .box{background:#fff;border-radius:10px;padding:16px 20px}
+	#growRoom .summary .box span{display:block;font-weight:700;color:#676767}
+	#growRoom .summary .box strong{display:block;margin-top:6px;font-size:26px;color:#353d4a}
+	#growRoom .summary .box strong small{font-size:13px;font-weight:500;color:#6d7683;margin-left:4px}
+	#growRoom .summary .box.point strong{color:var(--point)}
+	#growRoom .summary .box.warn strong{color:#c25a00}
+	#growRoom .badge{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:12px}
+	#growRoom .badge.ing{background:var(--point-lt);color:var(--point-dk)}
+	#growRoom .badge.full{background:#353d4a;color:#fff}
+	#growRoom .badge.empty{background:#eceef1;color:#6d7683}
+	#growRoom .bar{height:6px;background:#eceef1;border-radius:3px;overflow:hidden}
+	#growRoom .bar span{display:block;height:100%;background:var(--point)}
+	#growRoom table.th-top thead tr.r1 th[colspan]{border-bottom:1px solid #d5d8dd;height:34px}
+	#growRoom table.th-top thead tr.r2 th{height:32px;font-size:12px;color:#545557}
+	#growRoom table.th-top td small{font-size:11px;color:#8a8f98;margin-left:2px;font-weight:500}
+	#growRoom table.th-top td.num{text-align:right;padding-right:14px}
+	#growRoom table.th-top td.sz{background:#fafbf8}
+	#growRoom table.th-top td.exp strong{color:var(--point-dk)}
+	#growRoom table.th-top tfoot td{background:#f1f5ec;font-weight:700;border-top:1px solid #1c1c1c;height:42px}
+	#growRoom table.th-top tr.sub td{background:#f6faf2;height:32px;text-align:left;font-weight:700;color:#4e8a24;font-size:12px}
+	#growRoom table.th-top tr.sub td.num{text-align:right}
+	#growRoom table.th-top tr.sub td span{color:#6d7683;font-weight:500;margin-left:8px}
+	#growRoom .panel{background:#fff;border-radius:10px;padding:20px}
+	#growRoom #detailPanel.panel{border-radius:0 0 10px 10px}
+	#growRoom .panel-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+	#growRoom .panel-hd h2{font-size:16px;font-weight:700}
+	#growRoom .panel-hd .ml-auto{margin-left:auto}
+	#growRoom table.th-top tr.due td{background:#f8f2a9}
+	#growRoom table.th-top td.dir-flow{text-align:left}
+	#growRoom .day{display:inline-block;min-width:40px;padding:3px 6px;border-radius:5px;font-weight:700}
+	#growRoom .st-due{color:#c25a00;font-weight:700}
+	#growRoom .st-new{color:var(--point);font-weight:700}
+	#growRoom .empty-msg{padding:30px;text-align:center;color:#6d7683}
+	#growRoom .fc-wrap{overflow-x:auto}
+	#growRoom .fc{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:10px;min-width:1000px}
+	#growRoom .fc .d{border:1px solid #eceef1;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+	#growRoom .fc .d.today{border:2px solid var(--point);padding:11px;background:#fbfdf8}
+	#growRoom .fc .d .dt{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700;font-size:13px;white-space:nowrap}
+	#growRoom .fc .d .dt em{white-space:nowrap;flex-shrink:0;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;background:#eceef1;color:#6d7683}
+	#growRoom .fc .d.today .dt em{background:var(--point);color:#fff}
+	#growRoom .fc .d .sun{color:#d23a2a}
+	#growRoom .fc .d .sat{color:#2f6fd2}
+	#growRoom .fc .d .kg{font-size:21px;font-weight:800;color:#353d4a;line-height:1.1}
+	#growRoom .fc .d .kg small{font-size:12px;font-weight:500;color:#6d7683;margin-left:2px}
+	#growRoom .fc .d .cnt{color:#6d7683}
+	#growRoom .fc .mats{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#353d4a;border-top:1px solid #eceef1;padding-top:8px;margin-top:2px}
+	#growRoom .fc .mats>span{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;font-size:12.5px}
+	#growRoom .fc .mats>span>span:last-child{font-weight:700}
+	#growRoom .fc .mats>span.z{color:#c4c8cf}
+	#growRoom .fc .mats>span.z>span:last-child{font-weight:500}
+	#growRoom .fc .empty{color:#b4b9c1;font-size:20px;font-weight:700}
+	#growRoom .fc .split{display:flex;flex-direction:column;gap:5px}
+	#growRoom .fc .split>span{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:7px 8px;border-radius:7px;white-space:nowrap;min-width:0}
+	#growRoom .fc .split>span.k{background:#f1f8ea}
+	#growRoom .fc .split>span.n{background:#fff4e6}
+	#growRoom .fc .split>span em{font-style:normal;font-size:11.5px;font-weight:700;color:#6d7683;letter-spacing:-.3px}
+	#growRoom .fc .split>span strong{font-size:14px;font-weight:800;color:#353d4a}
+	#growRoom .fc .split>span.k strong{color:var(--point-dk)}
+	#growRoom .fc .split>span.n strong{color:#b0600a}
+	#growRoom .fc .split>span strong small{font-size:11px;font-weight:500;color:#6d7683;margin-left:1px}
+	#growRoom .fc .split>span.z strong{color:#c4c8cf}
+	#growRoom .fc .split .sv{display:flex;align-items:baseline;gap:5px}
+	#growRoom .fc .split .sv i{font-style:normal;font-size:12px;font-weight:700;color:#6d7683}
+	#growRoom .fc .mats>span.gh{font-weight:700;color:#545557;font-size:12px;padding-top:2px}
+	#growRoom .fc .mats>span.gh.n{border-top:1px dashed #e2e4e8;padding-top:7px;margin-top:2px}
+	#growRoom #detailPanel{scroll-margin-top:77px}
+	#growRoom #rooms{scroll-margin-top:84px}
+	#growRoom .room-nav{position:sticky;top:67px;z-index:6;display:flex;align-items:center;gap:8px;margin:-20px -20px 16px;padding:12px 20px;background:#fff;border-bottom:1px solid #eceef1;border-radius:10px 10px 0 0;transition:box-shadow .15s}
+	#growRoom .room-nav.stuck{box-shadow:0 6px 12px -6px rgba(0,0,0,.15);border-radius:0}
+	#growRoom .room-nav .lbl{font-weight:700;color:#676767;white-space:nowrap;margin-right:2px}
+	#growRoom .room-nav .chips{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px 0;scrollbar-width:thin}
+	#growRoom .chip{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #d5d8dd;border-radius:16px;background:#fff;cursor:pointer;font-size:12.5px;color:#353d4a}
+	#growRoom .chip b{font-weight:700}
+	#growRoom .chip span{color:#8a8f98}
+	#growRoom .chip em{font-style:normal;font-size:11px;font-weight:700;background:#fdebd9;color:#c25a00;padding:1px 6px;border-radius:8px}
+	#growRoom .chip:hover{border-color:var(--point)}
+	#growRoom .chip.active{background:var(--point);border-color:var(--point);color:#fff}
+	#growRoom .chip.active span{color:#e6f4d9}
+	#growRoom .chip.active em{background:#fff}
+	#growRoom .chip.empty b,#growRoom .chip.empty span{color:#b4b9c1}
+	#growRoom .chip.empty.active b,#growRoom .chip.empty.active span{color:#fff}
+	#growRoom .nav-arrow{width:32px;height:32px;border-radius:50%;border:1px solid #d5d8dd;background:#fff;cursor:pointer;color:#545557;flex-shrink:0;font-size:12px}
+	#growRoom .nav-arrow:hover{border-color:var(--point);color:var(--point)}
+	#growRoom .room-nav .kbd{color:#8a8f98;font-size:11.5px;white-space:nowrap}
+	#growRoom .room-nav .kbd,#growRoom .room-nav .lbl{display:none}
+	#growRoom #viewRoom.mode-detail .room-nav{padding:10px 20px 0;border-bottom:0;margin-bottom:16px}
+	#growRoom #viewRoom.mode-detail .room-nav .chips{gap:3px;padding:0;align-items:flex-end;box-shadow:inset 0 -1px 0 #d5d8dd;scrollbar-width:none}
+	#growRoom #viewRoom.mode-detail .room-nav .chips::-webkit-scrollbar{display:none}
+	#growRoom #viewRoom.mode-detail .chip{height:28px;padding:0 10px;border:1px solid #d5d8dd;border-radius:6px 6px 0 0;background:#f3f4f6;color:#6d7683;font-size:12px;font-weight:600}
+	#growRoom #viewRoom.mode-detail .chip:hover{background:#eef6e6;color:var(--point-dk)}
+	#growRoom #viewRoom.mode-detail .chip.active{background:#fff;color:var(--point-dk);font-weight:700;border-bottom-color:#fff;box-shadow:inset 0 2px 0 var(--point)}
+	#growRoom .dsum{display:flex;gap:14px;align-items:stretch;margin-bottom:32px}
+	#growRoom .dsum .table-wrap{flex:1;min-width:0;border:1px solid #eceef1;border-radius:10px}
+	#growRoom table.dsum-tb{width:100%;border-collapse:collapse;min-width:680px}
+	#growRoom .dsum-tb th,#growRoom .dsum-tb td{height:34px;padding:0 12px;font-size:12.5px;white-space:nowrap;border-bottom:1px solid #eceef1;text-align:right}
+	#growRoom .dsum-tb thead th{background:#fafbfc;font-weight:700;color:#545557}
+	#growRoom .dsum-tb thead th em{font-style:normal;font-size:11px;font-weight:700;margin-left:4px;padding:1px 5px;border-radius:4px}
+	#growRoom .dsum-tb th:first-child{text-align:left;color:#676767;font-weight:700;background:#fafbfc}
+	#growRoom .dsum-tb td{color:#353d4a}
+	#growRoom .dsum-tb td.z{color:#c4c8cf}
+	#growRoom .dsum-tb .tot{background:#f1f5ec;font-weight:700;color:#353d4a}
+	#growRoom .dsum-tb tr.exp td{color:var(--point-dk);font-weight:700}
+	#growRoom .dsum-tb tbody tr:last-child th,#growRoom .dsum-tb tbody tr:last-child td{border-bottom:0}
+	#growRoom .hidden{display:none}
+	#growRoom .table-hd{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px}
+	#growRoom .table-wrap{overflow-x:auto}
+	#growRoom .txt-color-sub{color:#6d7683}
+	#growRoom .mt-20{margin-top:20px}
+	@media (max-width:1100px){#growRoom .rooms,#growRoom .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+	@media (max-width:760px){#growRoom .rooms,#growRoom .summary{grid-template-columns:minmax(0,1fr)}#growRoom .dsum{flex-direction:column}#growRoom .dsum-stat{flex-basis:auto}}
+	/* ===== 참살이 공통 스타일 정합 (탭 / 테이블 / 라운드) ===== */
+	/* 보기 전환 = tabs-type-basic */
+	/* 재배실 탭 = tabs-type-color */
+	#growRoom .room-nav{position:static;margin:40px 0 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+	#growRoom #viewRoom.mode-detail .room-nav{padding:0;margin:40px 0 0;border-bottom:0;box-shadow:none}
+	#growRoom #viewRoom.mode-detail .room-nav .chips{overflow-x:auto;gap:4px;padding:0;align-items:flex-end;box-shadow:none;border-bottom:1px solid #36304a}
+	#growRoom #viewRoom.mode-detail .room-nav .chips .chip{height:38px;padding:0 12px;font-size:1.2rem;font-weight:400;border:0;border-radius:8px 8px 0 0;background:#fff;color:#6d7683;box-shadow:3px 1px 1px 0 rgba(0,0,0,.02)}
+	#growRoom #viewRoom.mode-detail .room-nav .chips .chip:hover{background:#fff;color:#353D4A}
+	#growRoom #viewRoom.mode-detail .room-nav .chips .chip.active{background:#36304a;color:#fff;font-weight:700;box-shadow:none}
+	/* 요약 테이블 / 상세 테이블 = th-top */
+	#growRoom .dsum .table-wrap{border:1px solid #e5e5e5;border-radius:10px;overflow:hidden}
+	#growRoom table.dsum-tb{border-top:0;border-collapse:separate;border-spacing:0}
+	#growRoom .dsum-tb th,#growRoom .dsum-tb td{height:44px;text-align:center;border-bottom:1px solid #e5e5e5}
+	#growRoom .dsum-tb thead th{background:#fafafa;color:#353d4a;font-size:1.3rem;border-bottom:1px solid #e5e5e5}
+	#growRoom .dsum-tb th:first-child{background:#fafafa;color:#353d4a;text-align:center;border-right:1px solid #e5e5e5}
+	#growRoom .dsum-tb .tot,#growRoom .dsum-tb thead th.tot{background:#eceef1;font-weight:700;color:#1c1c1c;border-left:1px solid #e5e5e5}
+	#growRoom .dsum-tb tbody tr:last-child th,#growRoom .dsum-tb tbody tr:last-child td{border-bottom:0}
+	#growRoom table.th-top td.num{text-align:center;padding-right:0}
+	#growRoom table.th-top td.sz{background:#fff}
+	#growRoom table.th-top tr.sub td{background:#fafafa;height:36px;color:#353D4A;font-size:1.2rem}
+	#growRoom table.th-top tr.sub td.num{text-align:center}
+	#growRoom table.th-top tfoot td{background:#f2f7f2;border-top:0;border-bottom:1px solid #e5e5e5;height:44px}
+	#growRoom #detailPanel .panel-hd{display:none}
+	/* 요약 테이블 = 대시보드E '월별 매출 · 손익 현황' 테이블 스타일 (d-ut / e-rv) */
+	#growRoom .dsum .table-wrap{border:1px solid #eaecf0;border-radius:8px;background:#fff}
+	#growRoom .dsum .dsum-tb{width:100%;border-collapse:collapse;border-spacing:0}
+	#growRoom .dsum .dsum-tb th,#growRoom .dsum .dsum-tb td{height:auto;padding:11px 8px;border-bottom:1px solid #eaecf0;font-size:1.2rem;line-height:18px;text-align:right;white-space:nowrap}
+	#growRoom .dsum .dsum-tb thead th{background:#fcfcfd;color:#667085;font-weight:500}
+	#growRoom .dsum .dsum-tb td{background:#fff;color:#667085;font-weight:400}
+	#growRoom .dsum .dsum-tb th:first-child{padding-left:14px;text-align:left;border-right:0;background:#fff;color:#101828;font-weight:500}
+	#growRoom .dsum .dsum-tb thead th:first-child{background:#fcfcfd;color:#667085}
+	#growRoom .dsum .dsum-tb td:last-child,#growRoom .dsum .dsum-tb th:last-child{padding-right:10px}
+	#growRoom .dsum .dsum-tb th.tot{background:#f2f7f2;color:#4c8225;font-weight:500;border-left:0}
+	#growRoom .dsum .dsum-tb td.tot{background:#fbfdfb;color:#101828;font-weight:600;border-left:0}
+	#growRoom .dsum .dsum-tb td.z{color:#c4c9d1}
+	#growRoom .dsum .dsum-tb tr.exp th,#growRoom .dsum .dsum-tb tr.exp td{color:#4c8225;font-weight:600}
+	#growRoom .dsum .dsum-tb tbody tr:last-child th,#growRoom .dsum .dsum-tb tbody tr:last-child td{border-bottom:0}
+	/* 예상수확량 타일: 원자재별 수량(.mats) */
+	/* 요약 박스: 사용 현황 시각화 */
+</style>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_makePlan.html');
+		$('#gnb .gnb-make').addClass('active');
+		setTimeout(function() {
+			$('#lnb .lnb08-growRoom').addClass('active');
+		}, 100);
+	});
+</script>
+<script>
+(function(){
+  var CAP = 12, COUNTS = [10, 12, 7, 9, 4, 11, 6, 0, 8, 12, 5, 10, 3, 9, 11, 7];
+  var MATS = [{n:'콩(국산)', d:6}, {n:'콩(수입유기농)', d:6}, {n:'콩(수입)', d:6}, {n:'콩(수입중립)', d:6}, {n:'녹두(국산)', d:5}, {n:'녹두(수입유기농)', d:5}, {n:'녹두(수입일반)', d:5}];
+  var WORKERS = ['최치원', '이성계', '김유신'];
+  var PAL = ['#f1f8ea', '#dcedc9', '#bfdd9f', '#97c96c', '#5a9a2c', '#3f7a1a'];
+  var DUE = {bg:'#f28c28', fg:'#fff'};
+  var state = {room: 1, view: 'room', filterRoom: 0, kw: ''};
+
+  function md(off){ var t = new Date(2026, 11, 7 - off); return (t.getMonth()+1 < 10 ? '0' : '') + (t.getMonth()+1) + '-' + (t.getDate() < 10 ? '0' : '') + t.getDate(); }
+  function tone(el, due){ return due ? DUE : {bg: PAL[Math.min(el, 5)], fg: el >= 4 ? '#fff' : '#2f4f1a'}; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  var DATA = COUNTS.map(function(cnt, ri){
+    var r = ri + 1, list = [];
+    cnt = Math.min(CAP, Math.max(cnt, 7));
+    for (var i = 0; i < cnt; i++){
+      var el = i < 7 ? i : (r + Math.floor(i / 2) * 3) % 7, m = MATS[(r + el + Math.floor(i / 4)) % 7];
+      if (el > m.d) m = MATS[(r + i) % 4];
+      var due = el >= m.d, t = tone(el, due);
+      var sz = [35, 50, 80][(r + el + (i % 4 === 3 ? 1 : 0)) % 3];
+      list.push({no:i+1, mat:m.n, d:m.d, size:sz, qty:sz, el:el, due:due, inDate:md(el), harvest:md(el-m.d), prod:md(el+1), worker:WORKERS[(r+i)%3], bg:t.bg, fg:t.fg,
+        state: due ? '수확대상' : (el === 0 ? '금일투입' : '재배중')});
+    }
+    return list;
+  });
+
+  var roomSel = document.getElementById('roomSel');
+  DATA.forEach(function(_, i){ var o = document.createElement('option'); o.value = i+1; o.textContent = (i+1) + '번 재배실'; roomSel.appendChild(o); });
+
+  function match(b){ return !state.kw || b.mat.indexOf(state.kw) > -1; }
+  var OFFS = [6,5,4,3,2,1,0];
+  function kg(l){ return l.reduce(function(s, b){ return s + b.qty; }, 0); }
+  function fmt(n){ return n.toLocaleString('ko-KR'); }
+  function maxDayKg(){
+    var m = 1;
+    DATA.forEach(function(list){ OFFS.forEach(function(o){ m = Math.max(m, kg(list.filter(function(b){ return b.el === o && match(b); }))); }); });
+    return m;
+  }
+
+  var SIZES = [35, 50, 80];
+  function curW(b){ return b.qty * (1 + b.el); }
+  function expW(b){ return b.qty * (1 + b.d); }
+  function sum(l, f){ return l.reduce(function(s, b){ return s + f(b); }, 0); }
+  function szCells(l){
+    return SIZES.map(function(s){ var n = l.filter(function(b){ return b.size === s; }).length; return '<td class="sz">' + (n ? '<strong>' + n + '</strong><small>통</small>' : '<span class="txt-color-sub">-</span>') + '</td>'; }).join('');
+  }
+
+  function renderDetail(){
+    var all = DATA[state.room - 1], list = all.filter(match);
+    var hd = '<th>투입일</th>', rc = '<th>분통수</th>', ri = '<th>투입량(kg)</th>', re = '<th>예상 수확량(kg)</th>';
+    OFFS.forEach(function(o){
+      var l = list.filter(function(b){ return b.el === o; }), z = l.length ? '' : ' class="z"', t = tone(o, l.some(function(b){ return b.due; }));
+      hd += '<th>' + md(o) + '<em style="background:' + t.bg + ';color:' + t.fg + '">D+' + o + '</em></th>';
+      rc += '<td' + z + '>' + (l.length ? l.length + '통' : '-') + '</td>';
+      ri += '<td' + z + '>' + (l.length ? fmt(kg(l)) : '-') + '</td>';
+      re += '<td' + z + '>' + (l.length ? fmt(sum(l, expW)) : '-') + '</td>';
+    });
+    hd += '<th class="tot">합계</th>'; rc += '<td class="tot">' + list.length + '통</td>';
+    ri += '<td class="tot">' + fmt(kg(list)) + '</td>'; re += '<td class="tot">' + fmt(sum(list, expW)) + '</td>';
+    document.getElementById('detailSum').innerHTML =
+      '<div class="table-wrap"><table class="dsum-tb"><thead><tr>' + hd + '</tr></thead><tbody><tr>' + rc + '</tr><tr>' + ri + '</tr><tr class="exp">' + re + '</tr></tbody></table></div>';
+    var html = '';
+    OFFS.forEach(function(o){
+      var day = list.filter(function(b){ return b.el === o; }).sort(function(a, b){ return a.no - b.no; });
+      if (!day.length) return;
+      var groups = [], idx = {};
+      day.forEach(function(b){
+        var k = b.mat + '|' + b.size;
+        if (!idx[k]){ idx[k] = {f:b, items:[], workers:[]}; groups.push(idx[k]); }
+        idx[k].items.push(b);
+        if (idx[k].workers.indexOf(b.worker) < 0) idx[k].workers.push(b.worker);
+      });
+      groups.sort(function(a, b){ return a.f.mat < b.f.mat ? -1 : a.f.mat > b.f.mat ? 1 : a.f.size - b.f.size; });
+      groups.forEach(function(g){
+        var b = g.f, it = g.items, stc = b.due ? 'st-due' : o === 0 ? 'st-new' : '';
+        html += '<tr' + (b.due ? ' class="due"' : '') + '>' +
+          '<td>2026-' + b.inDate + '</td>' +
+          '<td><span class="day" style="background:' + tone(o, false).bg + ';color:' + tone(o, false).fg + '">D+' + o + '</span></td>' +
+          '<td class="dir-flow">' + esc(b.mat) + '</td>' +
+          '<td><strong>' + it.length + '</strong><small>통</small></td>' +
+          '<td class="num"><strong>' + b.size + '</strong></td>' +
+          '<td class="num">' + fmt(sum(it, curW)) + '</td>' +
+          '<td>2026-' + b.harvest + '</td>' +
+          '<td class="num exp"><strong>' + fmt(sum(it, expW)) + '</strong></td>' +
+          '<td class="' + stc + '">' + b.state + '</td>' +
+          '<td>' + esc(g.workers.join(', ')) + '</td>' +
+          '<td>' + (b.due ? '<a href="#" class="btn-function sm is-fill-point">수확등록</a>' : '<span class="btn-function sm" style="border-color:#d5d8dd;color:#b4b9c1;cursor:default" title="수확예정일(2026-' + b.harvest + ')부터 등록 가능">수확등록</span>') + '</td></tr>';
+      });
+      html += '<tr class="sub"><td colspan="3">2026-' + day[0].inDate + ' 소계</td><td style="text-align:center">' + day.length + '통</td>' +
+        '<td class="num">' + fmt(kg(day)) + '</td><td class="num">' + fmt(sum(day, curW)) + '</td><td></td><td class="num">' + fmt(sum(day, expW)) + '</td><td colspan="3"></td></tr>';
+    });
+    document.getElementById('detailBody').innerHTML = html;
+    document.getElementById('detailFoot').innerHTML = list.length ?
+      '<tr><td colspan="3">합계</td><td>' + list.length + '통</td><td class="num">' + fmt(kg(list)) + '</td><td class="num">' + fmt(sum(list, curW)) + '</td><td></td><td class="num exp"><strong>' + fmt(sum(list, expW)) + '</strong></td><td colspan="3"></td></tr>' : '';
+    document.getElementById('detailEmpty').classList.toggle('hidden', list.length > 0);
+    document.getElementById('showing').textContent = list.length;
+  }
+
+  function renderMatrix(){
+    var offs = [6,5,4,3,2,1,0];
+    document.getElementById('matrixHead').innerHTML = '<tr><th>재배실</th>' + offs.map(function(o){ return '<th>' + md(o) + '</th>'; }).join('') + '<th>재배중 합계</th><th>수확대상</th></tr>';
+    var rows = '', shown = 0;
+    DATA.forEach(function(list, i){
+      if (state.filterRoom && state.filterRoom !== i + 1) return;
+      var l = list.filter(match); shown += l.length;
+      rows += '<tr><td><strong>' + (i+1) + '번 재배실</strong></td>' + offs.map(function(o){
+        var v = l.filter(function(b){ return b.el === o; }).length;
+        return v ? '<td class="cell" style="background:' + PAL[Math.min(v + 1, 5)] + ';color:' + (v >= 3 ? '#fff' : '#2f4f1a') + '">' + v + '</td>' : '<td class="txt-color-sub">-</td>';
+      }).join('') + '<td><strong>' + l.length + '</strong></td><td class="st-due">' + l.filter(function(b){ return b.due; }).length + '</td></tr>';
+    });
+    document.getElementById('matrixBody').innerHTML = rows;
+    if (state.view === 'date') document.getElementById('showing').textContent = shown;
+  }
+
+  var WD = ['일','월','화','수','목','금','토'];
+  function renderForecast(){
+    var K = [0,1,2,3,4,5,6];
+    var days = K.map(function(k){ return {k:k, kg:0, n:0, kong:0, nok:0, kongN:0, nokN:0, mats:{}}; });
+    var rooms = [];
+    DATA.forEach(function(list, ri){
+      if (state.filterRoom && state.filterRoom !== ri + 1) return;
+      var row = {r:ri + 1, v:[0,0,0,0,0,0,0], tot:0};
+      list.filter(match).forEach(function(b){
+        var k = b.d - b.el; if (k < 0 || k > 6) return;
+        var w = expW(b), x = days[k];
+        x.kg += w; x.n++; x.mats[b.mat] = (x.mats[b.mat] || 0) + w;
+        if (b.mat.indexOf('녹두') === 0){ x.nok += w; x.nokN++; } else { x.kong += w; x.kongN++; }
+        row.v[k] += w; row.tot += w;
+      });
+      rooms.push(row);
+    });
+    var max = Math.max.apply(null, days.map(function(x){ return x.kg; }).concat([1]));
+    var total = 0, totN = 0, peak = days[0];
+    days.forEach(function(x){ total += x.kg; totN += x.n; if (x.kg > peak.kg) peak = x; });
+    function lbl(k){ var t = new Date(2026, 11, 7 + k), w = t.getDay(); return {md:md(-k), wd:WD[w], cls:w === 0 ? 'sun' : w === 6 ? 'sat' : ''}; }
+    var html = days.map(function(x){
+      var L = lbl(x.k), mats = '';
+      var grp = '';
+      MATS.forEach(function(mm){
+        var m = mm.n, v = x.mats[m] || 0, g = m.indexOf('녹두') === 0 ? 'n' : 'k';
+        if (g !== grp){ grp = g; mats += '<span class="gh ' + g + '"><span>' + (g === 'k' ? '콩' : '녹두') + '</span></span>'; }
+        mats += '<span' + (v ? '' : ' class="z"') + '><span>' + esc(m) + '</span><span>' + (v ? fmt(v) + 'kg' : '-') + '</span></span>';
+      });
+      var split = '<div class="split">' +
+        '<span class="k' + (x.kong ? '' : ' z') + '"><em>콩</em><span class="sv">' + (x.kongN ? '<i>' + x.kongN + '통</i>' : '') + '<strong>' + (x.kong ? fmt(x.kong) + '<small>kg</small>' : '-') + '</strong></span></span>' +
+        '<span class="n' + (x.nok ? '' : ' z') + '"><em>녹두</em><span class="sv">' + (x.nokN ? '<i>' + x.nokN + '통</i>' : '') + '<strong>' + (x.nok ? fmt(x.nok) + '<small>kg</small>' : '-') + '</strong></span></span></div>';
+      return '<div class="d' + (x.k === 0 ? ' today' : '') + '">' +
+        '<div class="dt"><span>' + L.md + ' <span class="' + L.cls + '">(' + L.wd + ')</span></span><em>' + (x.k === 0 ? '오늘' : '+' + x.k + '일') + '</em></div>' +
+        '<div class="cnt">' + (x.n ? '분통 ' + x.n + '통' : '수확예정 없음') + '</div>' + split +
+        '<div class="mats">' + mats + '</div></div>';
+    }).join('');
+    document.getElementById('fcTiles').innerHTML = html;
+  }
+
+  function renderRoomNav(){
+    var html = '';
+    DATA.forEach(function(list, i){
+      var r = i + 1, due = list.filter(function(b){ return b.due; }).length, on = r === state.room;
+      html += '<button type="button" role="tab" class="chip' + (on ? ' active' : '') + '" data-room="' + r + '" aria-selected="' + on + '">' + r + '번 재배실</button>';
+    });
+    var box = document.getElementById('roomChips');
+    box.innerHTML = html;
+    var a = box.querySelector('.chip.active');
+    if (a) box.scrollLeft = a.offsetLeft - box.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2;
+  }
+
+  var panel = document.getElementById('detailPanel'), nav = document.getElementById('roomNav');
+  function selectRoom(r, jump){
+    state.room = r; renderRoomNav(); renderDetail();
+    if (jump || panel.getBoundingClientRect().top < 67) panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function step(d){ var n = DATA.length; selectRoom(((state.room - 1 + d) % n + n) % n + 1, false); }
+
+  function renderAll(){ renderForecast(); renderRoomNav(); renderDetail(); }
+
+  document.getElementById('roomChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    selectRoom(+b.getAttribute('data-room'), false);
+  });
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+  });
+  document.querySelectorAll('.tabs-type-basic button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.view = btn.getAttribute('data-view');
+      document.querySelectorAll('.tabs-type-basic button').forEach(function(x){ x.classList.toggle('active', x === btn); x.setAttribute('aria-selected', x === btn); });
+      document.getElementById('viewRoom').classList.toggle('hidden', state.view !== 'room');
+      document.getElementById('forecast').classList.toggle('hidden', state.view !== 'room');
+      if (state.view === 'room') renderDetail(); else renderMatrix();
+    });
+  });
+  document.getElementById('btnSearch').addEventListener('click', function(){
+    state.filterRoom = +roomSel.value; state.kw = document.getElementById('kw').value.trim();
+    if (state.filterRoom) state.room = state.filterRoom;
+    document.getElementById('baseLabel').textContent = document.getElementById('baseDate').value;
+    renderAll();
+  });
+  renderAll();
+})();
+</script>
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

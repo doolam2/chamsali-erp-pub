@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+  <div class="multi-line-wrap">
+    <div class="label-with-input">
+      <label>법인</label>
+      <select title="법인">
+        <option>전체</option>
+        <option>참살이(주)</option>
+        <option>참살이에프에스</option>
+        <option>콩살이(주)</option>
+        </select>
+      
+    </div>
+    <div class="label-with-input">
+      <label>구분</label>
+      <select title="구분">
+        <option>전체</option>
+        <option>매입처</option>
+        <option>매출처</option>
+      </select>
+    </div>
+    <div class="label-with-input">
+      <label>유형</label>
+      <select title="유형">
+        <option>전체</option>
+        <option>유형A</option>
+        <option>유형B</option>
+        <option>유형C</option>
+      </select>
+    </div>
+    <div class="label-with-input">
+      <label for="search-input">검색</label>
+      <input type="text" id="search-input" title="타이틀 입력" placeholder="대표자명, 거래처명 등 검색" style="width:220px">
+			<button class="btn-function is-line-point" type="button"><span>검색하기</span></button>
+    </div>
+    <div class="final-btn-area">
+			<a href="#popup-account-order" class="btn-function is-line-point">거래처 순서</a>
+			<a class="btn-function is-fill-point" href="base_account_regModify.html"><span>등록하기</span></a>
+		</div>
+  </div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content">
+  <div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="right">
+				<select title="갯수별 보기" class="no-line">
+					<option selected="">10개씩 보기</option>
+					<option>10개씩 보기</option>
+				</select>
+			</div>
+		</div>
+    <table class="th-top" id="accountTable">
+      <caption>거래처관리 리스트</caption>
+      <colgroup>
+        <col style="width:44px">
+        <col style="width:10%">
+        <col style="width:7%">
+        <col style="width:7%">
+        <col style="width:auto">
+        <col style="width:9%">
+        <col style="width:10%">
+        <col style="width:7%">
+        <col style="width:10%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:5%">
+      </colgroup>
+
+      <thead>   
+        <tr>
+          <th scope="row">No</th>
+          <th scope="row">법인</th>
+          <th scope="row">구분 <div class="sequence"><button type="button" class="up active">오름차순</button><button type="button" class="down">내림차순</button></div></th>
+          <th scope="row">유형</th>
+          <th scope="row">거래처명 <div class="sequence"><button type="button" class="up active">오름차순</button><button type="button" class="down">내림차순</button></div></th>
+          <th scope="row">대표자명</th>
+          <th scope="row">사업자번호</th>
+          <th scope="row">담당자</th>
+          <th scope="row">전화번호</th>
+          <th scope="row">납품제품</th>
+          <th scope="row">배송차량</th>
+          <th scope="row">상세</th>
+        </tr>
+      </thead>
+      <tbody>
+       <tr data-logistics="테스트 센터001A > 테스트 센터001A-01">
+          <td>5</td>
+          <td>참살이에프에스</td>
+          <td>매출처</td>
+          <td>유형A</td>
+          <td class="dir-flow">테스트 거래처G</td>
+          <td>조성호</td>
+          <td>123-45-67890</td>
+          <td>윤봉길</td>
+          <td>1566-7770</td>
+          <td><a href="#popup-goods-reg" class="btn-function is-line-point">제품등록</a></td>
+          <td><a href="#popup-vehicle-reg" class="btn-function is-line-point">차량등록</a></td>
+          <td><a href="base_account_view.html" class="underline-point">상세</a></td>
+        </tr>
+        <tr data-logistics="테스트 센터002A > 테스트 센터002A-01">
+          <td>4</td>
+          <td>참살이에프에스</td>
+          <td>매출처</td>
+          <td>유형B</td>
+          <td class="dir-flow">테스트 거래처H</td>
+          <td>송문강</td>
+          <td>123-45-67890</td>
+          <td>김정호</td>
+          <td>1577-6009</td>
+          <td><a href="#popup-goods-detail" class="btn-function is-line-point">제품상세</a></td>
+          <td><a href="#popup-vehicle-detail" class="btn-function is-line-point">차량상세</a></td>
+          <td><a href="base_account_view.html" class="underline-point">상세</a></td>
+        </tr>
+        <tr data-logistics="">
+          <td>3</td>
+          <td>콩살이(주)</td>
+          <td>매출처</td>
+          <td>유형C</td>
+          <td class="dir-flow">테스트 거래처I</td>
+          <td>김병진</td>
+          <td>123-45-67890</td>
+          <td>유관순</td>
+          <td>1577-3651</td>
+          <td><a href="#popup-goods-reg" class="btn-function is-line-point">제품등록</a></td>
+          <td><a href="#popup-vehicle-reg" class="btn-function is-line-point">차량등록</a></td>
+          <td><a href="base_account_view.html" class="underline-point">상세</a></td>
+        </tr>
+        <tr data-logistics="테스트 센터001A > 테스트 센터001A-02">
+          <td>2</td>
+          <td>참살이(주)</td>
+          <td>매입처</td>
+          <td>유형A</td>
+          <td class="dir-flow">테스트 거래처E</td>
+          <td>이석희</td>
+          <td>123-45-67890</td>
+          <td>최치원</td>
+          <td>02-2022-1555</td>
+          <td><a href="#popup-goods-detail" class="btn-function is-line-point">제품상세</a></td>
+          <td><a href="#popup-vehicle-detail" class="btn-function is-line-point">차량상세</a></td>
+          <td><a href="base_account_view.html" class="underline-point">상세</a></td>
+        </tr>
+        <tr data-logistics="테스트 센터003A > 테스트 센터003A-01">
+          <td>1</td>
+          <td>콩살이(주)</td>
+          <td>공통</td>
+          <td>유형B</td>
+          <td class="dir-flow">테스트 거래처A</td>
+          <td>손경식, 최은석</td>
+          <td>123-45-67890</td>
+          <td>장영실</td>
+          <td>02-6740-1114</td>
+          <td><a href="#popup-goods-reg" class="btn-function is-line-point">제품등록</a></td>
+          <td><a href="#popup-vehicle-reg" class="btn-function is-line-point">차량등록</a></td>
+          <td><a href="base_account_view.html" class="underline-point">상세</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!-- //.table-wrap -->
+  <div class="align-flex is-between mt-20">
+    <div class="item">
+      <div class="list-paginate">
+        <a href="#" class="prev">이전</a>
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <span class="dots">...</span>
+        <a href="#">4</a>
+        <a href="#" class="next">다음</a>
+      </div>
+    </div>
+    <div class="item txt-color-sub">
+      Showing <strong>10 of 62</strong> Products
+    </div>
+    <div class="item"><a href="" class="btn-function is-fill-point">Exel Download</a></div>
+  </div>  
+</div>
+
+<style>
+#popup-account-order .ord-notice{margin:0 0 16px;padding:14px 18px;border-radius:6px;background:#eef6e9;color:#4a5a40;font-size:13px;line-height:1.6}
+#popup-account-order .ord-notice strong{color:#222}
+#popup-account-order .ord-tools{display:flex;align-items:center;justify-content:flex-end;margin-top:10px}
+#popup-account-order .area-button.is-page-end{margin-top:14px}
+#popup-account-order .ord-tools .ord-search{display:flex;align-items:center;gap:8px}
+#popup-account-order .ord-total{font-size:13px;color:#555}
+#popup-account-order .ord-total strong{color:#222}
+#popup-account-order .ord-changed{display:none;margin-left:4px;font-weight:700;color:#e8590c}
+#popup-account-order.is-changed .ord-changed{display:inline}
+#popup-account-order .ord-head{padding-right:8px}
+#popup-account-order{max-height:none}
+#popup-account-order .layer-contents{max-height:none;overflow:visible}
+#popup-account-order .ord-scroll{max-height:calc(100vh - 340px);min-height:220px;overflow-y:scroll;overflow-x:hidden;scrollbar-width:thin}
+#popup-account-order .ord-scroll .th-top{border-top:0}
+#popup-account-order .ord-scroll::-webkit-scrollbar{width:8px}
+#popup-account-order .ord-scroll::-webkit-scrollbar-thumb{border-radius:4px;background:#c9ccd3}
+#popup-account-order .ord-head table,#popup-account-order .ord-scroll table{margin:0;width:100%;table-layout:fixed}
+#popup-account-order .ord-handle{display:inline-block;margin-right:8px;font-size:16px;line-height:1;color:#8a8f99;cursor:move;vertical-align:middle}
+#popup-account-order .ord-no{font-weight:400;color:#333}
+#popup-account-order .is-moved .ord-no{font-weight:700;color:#e8590c}
+#popup-account-order .ord-btns{white-space:nowrap}
+#popup-account-order .ord-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 2px;padding:0;border:1px solid #d5d8de;border-radius:4px;background:#fff;color:#444;line-height:1;cursor:pointer;vertical-align:middle}
+#popup-account-order .ord-btn svg{display:block;width:16px;height:16px}
+#popup-account-order .ord-btn:hover{border-color:#6a9c3f;color:#6a9c3f}
+#popup-account-order .ord-btn:disabled{color:#ccc;border-color:#e8eaee;background:#fafafa;cursor:default}
+#popup-account-order tbody tr.ui-sortable-helper{background:#f3f8ee;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#popup-account-order tbody tr.ord-placeholder td{height:44px;background:#eef6e9}
+#popup-account-order .area-button .btn-confirm{margin:0 4px;border-radius:999px}
+#popup-account-order .area-button .btn-confirm.is-fill{background:#2f2a4a;border-color:#2f2a4a;color:#fff}
+#popup-account-order .ord-search input{border-radius:6px}
+#popup-account-order .ord-search .btn-function{border-radius:999px}
+</style>
+
+<div class="layers type-normal" id="popup-account-order" style="width:640px;">
+	<div class="layer-header"><strong>거래처 순서</strong></div>
+	<div class="layer-contents">
+
+		<!-- <div class="ord-notice">매출처·매입처 목록입니다. 행을 <strong>드래그</strong>하거나 오른쪽 <strong>이동 버튼</strong>으로 순서를 바꾼 뒤 <strong>저장</strong>하세요. 저장한 순서대로 거래처 목록에 표시됩니다.</div> -->
+
+		<div class="ord-head">
+			<table class="th-top">
+				<caption>거래처 순서 리스트</caption>
+				<colgroup>
+					<col style="width:90px">
+					<col style="width:40%">
+					<col style="width:auto">
+					<col style="width:150px">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순서</th>
+						<th scope="row">물류</th>
+						<th scope="row">거래처명</th>
+						<th scope="row">이동</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+		<div class="ord-scroll">
+			<table class="th-top">
+				<caption>거래처 순서 목록</caption>
+				<colgroup>
+					<col style="width:90px">
+					<col style="width:40%">
+					<col style="width:auto">
+					<col style="width:150px">
+				</colgroup>
+				<tbody id="ordList"></tbody>
+			</table>
+		</div>
+
+		<div class="ord-tools">
+			<div class="ord-total">총 <strong id="ordTotal">0</strong>건<span class="ord-changed"> · 변경됨</span></div>
+		</div>
+
+		<div class="area-button is-page-end">
+			<a href="#" class="btn-confirm is-line" id="ordReset">되돌리기</a>
+			<a href="#" class="btn-confirm is-line" id="ordClose">닫기</a>
+			<a href="#" class="btn-confirm is-fill" id="ordSave">저장</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<a href="#popup-goods-reg" id="goodsRegOpener" style="display:none">제품등록 열기</a>
+
+<div class="layers type-normal" id="popup-goods-reg" style="width:700px;">
+	<div class="layer-header"><strong>제품등록</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg no-margin">
+			<table class="th-left">
+				<caption>납품제품 정보</caption>
+				<colgroup>
+					<col style="width:120px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th scope="col">제품</th>
+						<td>
+							<input type="text" title="제품명 입력" id="link_order_company" style="width:120px">
+							<a href="#popup-goods-find" class="btn-function is-line-point">제품조회</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="table-wrap mt-20">
+				<table class="th-top" id="goodsSelectedTable">
+					<caption>납품제품 리스트</caption>
+					<colgroup>
+						<col style="width:8%">
+						<col style="width:auto">
+						<col style="width:20%">
+						<col style="width:20%">
+						<col style="width:10%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">제품명</th>
+							<th scope="row">제품코드</th>
+							<th scope="row">단가</th>
+							<th scope="row">삭제</th>
+						</tr>
+					</thead>
+					<tbody id="goodsSelectedList">
+						<tr class="no-data"><td colspan="5">선택된 제품이 없습니다.</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill goods-reg-close goods-reg-save">등록</a>
+			<a href="" class="btn-confirm is-line goods-reg-close">취소</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-goods-find" style="width:600px;">
+	<div class="layer-header"><strong>제품조회</strong></div>
+	<div class="layer-contents">
+		
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" title="제품조회 입력자리" placeholder="제품 검색"></div>
+			<button type="button" class="btn-function is-line-black"><span>검색</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top">
+					<caption>제품명 리스트</caption>
+					<colgroup>
+						<col style="width:8%">
+						<col style="width:15%">
+						<col style="width:auto">
+						<col style="width:20%">
+						<col style="width:10%">
+					</colgroup>
+
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">코드</th>
+							<th scope="row">제품명</th>
+							<th scope="row">단위(패킹)</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr data-price="3,000">
+							<td >3</td>
+							<td>102938276</td>
+							<td class="dir-flow">테스트 상품001A</td>
+							<td>kg(1kg)</td>
+							<td><a href="#" class="check-change underline-point">선택</a></td>
+						</tr>
+						<tr data-price="5,000">
+							<td >2</td>
+							<td>102938276</td>
+							<td class="dir-flow">테스트 상품001B</td>
+							<td>kg(1kg)</td>
+							<td><a href="#" class="check-change underline-point">선택</a></td>
+						</tr>
+						<tr data-price="2,500">
+							<td >1</td>
+							<td>102938276</td>
+							<td class="dir-flow">테스트 상품001C</td>
+							<td>kg(1kg)</td>
+							<td><a href="#" class="check-change underline-point">선택</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+			
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-goods-detail" style="width:700px;">
+	<div class="layer-header"><strong>제품상세</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg no-margin">
+			<div class="table-wrap">
+				<table class="th-top">
+					<caption>납품제품 리스트</caption>
+					<colgroup>
+						<col style="width:10%">
+						<col style="width:auto">
+						<col style="width:25%">
+						<col style="width:20%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">제품명</th>
+							<th scope="row">제품코드</th>
+							<th scope="row">단가</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>3</td>
+							<td class="dir-flow">테스트 상품001C</td>
+							<td>102938276</td>
+							<td><input type="text" class="goods-price ta-r" style="width:80px" title="단가 입력" value="2,500"></td>
+						</tr>
+						<tr>
+							<td>2</td>
+							<td class="dir-flow">테스트 상품001B</td>
+							<td>102938276</td>
+							<td><input type="text" class="goods-price ta-r" style="width:80px" title="단가 입력" value="5,000"></td>
+						</tr>
+						<tr>
+							<td>1</td>
+							<td class="dir-flow">테스트 상품001A</td>
+							<td>102938276</td>
+							<td><input type="text" class="goods-price ta-r" style="width:80px" title="단가 입력" value="3,000"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<button type="button" class="btn-confirm is-fill goods-edit">수정</button>
+			<a href="" class="btn-confirm is-line goods-detail-close">닫기</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<a href="#popup-vehicle-reg" id="vehicleRegOpener" style="display:none">차량등록 열기</a>
+
+<div class="layers type-normal" id="popup-vehicle-reg" style="width:700px;">
+	<div class="layer-header"><strong>차량등록</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg no-margin">
+			<table class="th-left">
+				<caption>배송차량 정보</caption>
+				<colgroup>
+					<col style="width:120px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th scope="col">배송차량</th>
+						<td>
+							<input type="text" id="deliveryVehicleNo" title="배송차량 차량번호 검색" placeholder="차량번호 검색" style="width:200px">
+							<a href="#popup-vehicle-find" id="btnVehicleFind" class="btn-function is-line-point">차량조회</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="table-wrap mt-20">
+				<table class="th-top" id="vehicleSelectedTable">
+					<caption>배송차량 리스트</caption>
+					<colgroup>
+						<col style="width:8%">
+						<col style="width:auto">
+						<col style="width:22%">
+						<col style="width:25%">
+						<col style="width:10%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">차량번호</th>
+							<th scope="row">배송기사명</th>
+							<th scope="row">휴대전화</th>
+							<th scope="row">삭제</th>
+						</tr>
+					</thead>
+					<tbody id="vehicleList">
+						<tr class="no-data"><td colspan="5">선택된 차량이 없습니다.</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill vehicle-reg-close vehicle-reg-save">등록</a>
+			<a href="" class="btn-confirm is-line vehicle-reg-close">취소</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-vehicle-find" style="width:600px;">
+	<div class="layer-header"><strong>배송차량 조회</strong></div>
+	<div class="layer-contents">
+
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="vehicleKeyword" title="차량 검색어 입력자리" placeholder="차량번호 검색"></div>
+			<button type="button" id="btnVehicleSearch" class="btn-function is-line-black"><span>검색</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top">
+					<caption>차량 리스트</caption>
+					<colgroup>
+						<col style="width:8%">
+						<col style="width:auto">
+						<col style="width:22%">
+						<col style="width:27%">
+						<col style="width:12%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">차량번호</th>
+							<th scope="row">배송기사명</th>
+							<th scope="row">휴대전화</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody id="vehicleFindList">
+						<tr><td>5</td><td>56마7890</td><td>최치원</td><td>010-5555-0005</td><td><a href="#" class="underline-point btn-vehicle-pick">선택</a></td></tr>
+						<tr><td>4</td><td>45라6789</td><td>윤봉길</td><td>010-4444-0004</td><td><a href="#" class="underline-point btn-vehicle-pick">선택</a></td></tr>
+						<tr><td>3</td><td>34다5678</td><td>김유신</td><td>010-3333-0003</td><td><a href="#" class="underline-point btn-vehicle-pick">선택</a></td></tr>
+						<tr><td>2</td><td>23나4567</td><td>안중근</td><td>010-2222-0002</td><td><a href="#" class="underline-point btn-vehicle-pick">선택</a></td></tr>
+						<tr><td>1</td><td>12가3456</td><td>이순신</td><td>010-1111-0001</td><td><a href="#" class="underline-point btn-vehicle-pick">선택</a></td></tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="#" class="btn-confirm is-fill btn-vehicle-done">닫기</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-vehicle-detail" style="width:700px;">
+	<div class="layer-header"><strong>차량상세</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg no-margin">
+			<div class="table-wrap">
+				<table class="th-top">
+					<caption>배송차량 리스트</caption>
+					<colgroup>
+						<col style="width:10%">
+						<col style="width:auto">
+						<col style="width:25%">
+						<col style="width:28%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">차량번호</th>
+							<th scope="row">배송기사명</th>
+							<th scope="row">휴대전화</th>
+						</tr>
+					</thead>
+					<tbody id="vehicleDetailList">
+						<tr><td>2</td><td>23나4567</td><td>안중근</td><td>010-2222-0002</td></tr>
+						<tr><td>1</td><td>12가3456</td><td>이순신</td><td>010-1111-0001</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<button type="button" class="btn-confirm is-fill vehicle-edit">수정</button>
+			<a href="" class="btn-confirm is-line vehicle-detail-close">닫기</a>
+		</div>
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_base.html');
+		$('#gnb .gnb-base').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb01-accountList').addClass('active');
+		}, 100);
+		
+
+		$('#popup-goods-detail').on('click', '.goods-detail-close', function(e){
+			e.preventDefault();
+			$('#popup-goods-detail .layer-close').trigger('click');
+		});
+		// 제품상세 > 수정: 상세 팝업을 닫고 제품등록 팝업을 열어 현재 제품을 불러옴 (추가/삭제 가능)
+	// 단가 입력박스 (80px)
+		function priceInput(v){
+			return '<input type="text" class="goods-price ta-r" style="width:80px" title="단가 입력" value="' + $('<div>').text(v == null ? '' : v).html().replace(/"/g, '&quot;') + '">';
+		}
+		var goodsEditing = false;
+		$('#popup-goods-detail').on('click', '.goods-edit', function(){
+			$('#popup-goods-detail .layer-close').trigger('click');
+			var $list = $('#goodsSelectedList').empty();
+			$('#popup-goods-detail tbody tr').each(function(){
+				var $c = $(this).children('td');
+				var $row = $('<tr><td class="no"></td><td class="dir-flow"></td><td></td><td class="price"></td><td><a href="#" class="goods-del underline-gray">삭제</a></td></tr>');
+				$row.data({code: $.trim($c.eq(2).text()), name: $.trim($c.eq(1).text())});
+				$row.children('td').eq(0).text($c.eq(0).text());
+				$row.children('td').eq(1).text($c.eq(1).text());
+				$row.children('td').eq(2).text($c.eq(2).text());
+				$row.children('td').eq(3).html(priceInput($c.eq(3).find('input').val()));
+				$list.append($row);
+			});
+			goodsEditing = true;
+			$('#goodsRegOpener').trigger('click');
+		});
+		// 수정 후 등록하면 상세 팝업 리스트에 반영
+		$('#popup-goods-reg').on('click', '.goods-reg-save', function(){
+			if(!goodsEditing) return;
+			var $tb = $('#popup-goods-detail tbody').empty();
+			$('#goodsSelectedList').children('tr').not('.no-data').each(function(){
+				var $c = $(this).children('td');
+				$tb.append('<tr><td>' + $c.eq(0).text() + '</td><td class="dir-flow">' + $c.eq(1).text() + '</td><td>' + $c.eq(2).text() + '</td><td>' + priceInput($c.eq(3).find('input').val()) + '</td></tr>');
+			});
+			if(!$tb.children().length){
+				$tb.html('<tr><td colspan="4">등록된 제품이 없습니다.</td></tr>');
+			}
+			goodsEditing = false;
+		});
+
+		// 제품등록 팝업 열 때 리스트 초기화 (거래처별 저장 연동 전까지)
+		$('a[href="#popup-goods-reg"]').on('click', function(){
+			if(this.id === 'goodsRegOpener') return;
+			goodsEditing = false;
+			$('#goodsSelectedList').html('<tr class="no-data"><td colspan="5">선택된 제품이 없습니다.</td></tr>');
+		});
+		$('#popup-goods-reg').on('click', '.goods-reg-close', function(e){
+			e.preventDefault();
+			$('#popup-goods-reg .layer-close').trigger('click');
+		});
+
+			// 제품조회 팝업: 선택을 누를 때마다 선택 상태로 쌓이고(다시 누르면 해제), 팝업을 닫을 때 납품제품 리스트에 최종 반영
+			var $goodsPop = $('#popup-goods-find');
+			$goodsPop.on('click', 'tbody a.check-change', function(e){
+				e.preventDefault();
+				var $tr = $(this).closest('tr');
+				var picked = !$tr.hasClass('is-picked');
+				$tr.toggleClass('is-picked', picked);
+				$(this).text(picked ? '선택취소' : '선택').toggleClass('underline-point', !picked).toggleClass('underline-gray', picked);
+			});
+			// 팝업 열 때 현재 저장된 리스트 기준으로 선택 상태 동기화
+			$('a[href="#popup-goods-find"]').on('click', function(){
+				var saved = {};
+				$('#goodsSelectedList').children('tr').not('.no-data').each(function(){ saved[$(this).data('code') + '|' + $(this).data('name')] = true; });
+				$goodsPop.find('tbody tr').each(function(){
+					var $tr = $(this);
+					var key = $.trim($tr.children('td').eq(1).text()) + '|' + $.trim($tr.children('td').eq(2).text());
+					var on = !!saved[key];
+					$tr.toggleClass('is-picked', on);
+					$tr.find('a.check-change').text(on ? '선택취소' : '선택').toggleClass('underline-point', !on).toggleClass('underline-gray', on);
+				});
+			});
+			// 닫기 버튼은 팝업을 닫도록 연결, 닫을 때(X/닫기) 선택 내용 저장
+			$goodsPop.on('click', '.area-button .btn-confirm', function(e){
+				e.preventDefault();
+				$goodsPop.find('.layer-close').trigger('click');
+			});
+			$goodsPop.on('click', '.layer-close', function(){
+				var prices = {};
+				$('#goodsSelectedList').children('tr').not('.no-data').each(function(){
+					prices[$(this).data('code') + '|' + $(this).data('name')] = $(this).find('input.goods-price').val();
+				});
+				var $list = $('#goodsSelectedList').empty();
+				var $picked = $goodsPop.find('tbody tr.is-picked');
+				var n = $picked.length;
+				$picked.each(function(){
+					var $c = $(this).children('td');
+					var code = $.trim($c.eq(1).text()), name = $.trim($c.eq(2).text());
+					var $row = $('<tr><td class="no"></td><td class="dir-flow"></td><td></td><td class="price"></td><td><a href="#" class="goods-del underline-gray">삭제</a></td></tr>');
+					$row.data({code: code, name: name});
+					$row.children('td').eq(0).text(n--);
+					$row.children('td').eq(1).text(name);
+					$row.children('td').eq(2).text(code);
+					var pk = code + '|' + name;
+					$row.children('td.price').html(priceInput(prices[pk] !== undefined ? prices[pk] : $(this).data('price')));
+					$list.append($row);
+				});
+				if(!$picked.length){
+					$list.html('<tr class="no-data"><td colspan="5">선택된 제품이 없습니다.</td></tr>');
+				}
+			});
+			$('#goodsSelectedList').on('click', '.goods-del', function(e){
+				e.preventDefault();
+				$(this).closest('tr').remove();
+				renumberGoods();
+			});
+			function renumberGoods(){
+				var $rows = $('#goodsSelectedList').children('tr').not('.no-data');
+				var n = $rows.length;
+				$rows.each(function(){ $(this).children('td.no').text(n--); });
+				if(!$rows.length){
+					$('#goodsSelectedList').html('<tr class="no-data"><td colspan="5">선택된 제품이 없습니다.</td></tr>');
+				}
+			}
+
+		// 배송차량: 차량등록 팝업(인풋 검색 → 차량조회 팝업), 선택한 차량이 쌓이고 하단 리스트(No, 차량번호, 배송기사명, 휴대전화, 삭제)에 등록
+		var vehicleEditing = false;
+		var vehicleEmpty = '<tr class="no-data"><td colspan="5">선택된 차량이 없습니다.</td></tr>';
+		function vehicleFilter(){
+			var kw = $.trim($('#vehicleKeyword').val());
+			$('#vehicleFindList tr').each(function(){
+				$(this).toggle(kw === '' || $(this).text().indexOf(kw) > -1);
+			});
+		}
+		function vehicleMarkSelected(){
+			$('#vehicleFindList tr').each(function(){
+				var $td = $(this).children('td'), no = $.trim($td.eq(1).text());
+				var picked = $('#vehicleList tr[data-no="' + no + '"]').length > 0;
+				$td.eq(4).html(picked ? '<span>선택됨</span>' : '<a href="#" class="underline-point btn-vehicle-pick">선택</a>');
+			});
+		}
+		function vehicleRenumber(){
+			var $rows = $('#vehicleList').children('tr').not('.no-data');
+			var n = $rows.length;
+			$rows.each(function(){ $(this).children('td.no').text(n--); });
+			if(!$rows.length){ $('#vehicleList').html(vehicleEmpty); }
+		}
+		function vehicleAdd(no, driver, phone){
+			$('#vehicleList').children('.no-data').remove();
+			var $row = $('<tr><td class="no"></td><td></td><td></td><td></td><td><a href="#" class="vehicle-del underline-gray">삭제</a></td></tr>');
+			$row.attr('data-no', no);
+			$row.children('td').eq(1).text(no);
+			$row.children('td').eq(2).text(driver);
+			$row.children('td').eq(3).text(phone);
+			$('#vehicleList').append($row);
+			vehicleRenumber();
+		}
+		$('a[href="#popup-vehicle-reg"]').on('click', function(){
+			if(this.id === 'vehicleRegOpener') return;
+			vehicleEditing = false;
+			$('#vehicleList').html(vehicleEmpty);
+			$('#deliveryVehicleNo').val('');
+		});
+		$('#btnVehicleFind').on('click', function(){
+			$('#vehicleKeyword').val($('#deliveryVehicleNo').val());
+			vehicleFilter();
+			vehicleMarkSelected();
+		});
+		$('#deliveryVehicleNo').on('keydown', function(e){
+			if(e.which === 13){ e.preventDefault(); $('#btnVehicleFind').trigger('click'); }
+		});
+		$('#btnVehicleSearch').on('click', vehicleFilter);
+		$('#vehicleKeyword').on('keydown', function(e){
+			if(e.which === 13){ e.preventDefault(); vehicleFilter(); }
+		});
+		$('#vehicleFindList').on('click', '.btn-vehicle-pick', function(e){
+			e.preventDefault();
+			var $td = $(this).closest('tr').children('td');
+			vehicleAdd($.trim($td.eq(1).text()), $.trim($td.eq(2).text()), $.trim($td.eq(3).text()));
+			$('#deliveryVehicleNo').val('');
+			vehicleMarkSelected();
+		});
+		$('#vehicleList').on('click', '.vehicle-del', function(e){
+			e.preventDefault();
+			$(this).closest('tr').remove();
+			vehicleRenumber();
+		});
+		$('.btn-vehicle-done').on('click', function(e){
+			e.preventDefault();
+			$('#popup-vehicle-find .layer-close').trigger('click');
+		});
+		$('#popup-vehicle-reg').on('click', '.vehicle-reg-close', function(e){
+			e.preventDefault();
+			$('#popup-vehicle-reg .layer-close').trigger('click');
+		});
+		// 차량상세 > 수정: 상세 팝업을 닫고 차량등록 팝업을 열어 현재 차량을 불러옴 (추가/삭제 가능)
+		$('#popup-vehicle-detail').on('click', '.vehicle-detail-close', function(e){
+			e.preventDefault();
+			$('#popup-vehicle-detail .layer-close').trigger('click');
+		});
+		$('#popup-vehicle-detail').on('click', '.vehicle-edit', function(){
+			$('#popup-vehicle-detail .layer-close').trigger('click');
+			$('#vehicleList').empty();
+			$('#deliveryVehicleNo').val('');
+			$($('#vehicleDetailList').children('tr').get().reverse()).each(function(){
+				var $c = $(this).children('td');
+				if($c.length > 1){ vehicleAdd($.trim($c.eq(1).text()), $.trim($c.eq(2).text()), $.trim($c.eq(3).text())); }
+			});
+			vehicleRenumber();
+			vehicleEditing = true;
+			$('#vehicleRegOpener').trigger('click');
+		});
+		// 수정 후 등록하면 상세 팝업 리스트에 반영
+		$('#popup-vehicle-reg').on('click', '.vehicle-reg-save', function(){
+			if(!vehicleEditing) return;
+			var $tb = $('#vehicleDetailList').empty();
+			$('#vehicleList').children('tr').not('.no-data').each(function(){
+				var $c = $(this).children('td');
+				$tb.append('<tr><td>' + $c.eq(0).text() + '</td><td>' + $c.eq(1).text() + '</td><td>' + $c.eq(2).text() + '</td><td>' + $c.eq(3).text() + '</td></tr>');
+			});
+			if(!$tb.children().length){ $tb.html('<tr><td colspan="4">등록된 차량이 없습니다.</td></tr>'); }
+			vehicleEditing = false;
+		});
+
+
+		// 거래처 순서 팝업: 드래그 / 이동 버튼(맨위·위·아래·맨아래), 찾기, 되돌리기, 저장(거래처 목록에 반영)
+		var $ordPop = $('#popup-account-order'), $ordBody = $('#ordList');
+		var ordInit = [];
+		function ordEsc(t){ return $('<div>').text(t).html(); }
+		// 순서 팝업용 더미 20건 (현재 목록에 있는 거래처는 목록 행과 연결되어 저장 시 목록에 반영)
+		var ordTypes = ['유형A','유형B','유형C'], ordKinds = ['매출처','매입처','공통'];
+		var ordReps = ['이순신','안중근','유관순','장영실','정약용','김유신','강감찬','윤봉길','최치원','김정호'];
+		var ordDummy = [];
+		for(var d = 0; d < 20; d++){
+			var cd = ('00' + (d % 5 + 1)).slice(-3);
+			ordDummy.push({
+				kind: ordKinds[d % 3], type: ordTypes[(d * 2) % 3],
+				logi: d % 4 === 2 ? '' : '테스트 센터' + cd + 'A > 테스트 센터' + cd + 'A-0' + (d % 3 + 1),
+				name: '테스트 거래처' + String.fromCharCode(65 + d), rep: ordReps[d % 10]
+			});
+		}
+		function ordRowHtml(r){
+			return '<tr><td class="ord-ctl"><span class="ord-handle" title="드래그하여 이동">☰</span><span class="ord-no"></span></td>'
+				+ '<td>' + ordEsc(r.logi) + '</td>'
+				+ '<td class="dir-flow">' + ordEsc(r.name) + '</td>'
+				+ '<td class="ord-btns"><button type="button" class="ord-btn ord-top" title="맨 위로 이동" aria-label="맨 위로 이동"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.37 3.16H18.63"/><path d="M12 21.16V8.2"/><path d="M5.37 14.83L12 8.2L18.63 14.83"/></svg></button><button type="button" class="ord-btn ord-up" title="위로 이동" aria-label="위로 이동"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.16V3.16"/><path d="M5.37 9.79L12 3.16L18.63 9.79"/></svg></button><button type="button" class="ord-btn ord-down" title="아래로 이동" aria-label="아래로 이동"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.16V21.16"/><path d="M5.37 14.53L12 21.16L18.63 14.53"/></svg></button><button type="button" class="ord-btn ord-bottom" title="맨 아래로 이동" aria-label="맨 아래로 이동"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.37 21.16H18.63"/><path d="M12 3.16V16.12"/><path d="M5.37 9.49L12 16.12L18.63 9.49"/></svg></button></td></tr>';
+		}
+		function ordLoad(){
+			$ordBody.empty();
+			var used = {}, idx = 0;
+			// 1) 현재 거래처 목록 순서대로
+			$('#accountTable tbody tr').each(function(){
+				var $c = $(this).children('td'), name = $.trim($c.eq(4).text());
+				used[name] = true;
+				var $tr = $(ordRowHtml({
+					kind: $.trim($c.eq(2).text()), type: $.trim($c.eq(3).text()),
+					logi: $(this).attr('data-logistics') || '', name: name, rep: $.trim($c.eq(5).text())
+				}));
+				$tr.data('src', this).data('idx', idx++);
+				$ordBody.append($tr);
+			});
+			// 2) 나머지 더미
+			$.each(ordDummy, function(i, r){
+				if(used[r.name]) return;
+				var $tr = $(ordRowHtml(r));
+				$tr.data('idx', idx++);
+				$ordBody.append($tr);
+			});
+			ordRefresh();
+		}
+		function ordRefresh(){
+			var $rows = $ordBody.children('tr'), changed = false, last = $rows.length - 1;
+			$rows.each(function(i){
+				var moved = $(this).data('idx') !== i;
+				if(moved) changed = true;
+				$(this).toggleClass('is-moved', moved);
+				$(this).find('.ord-no').text(i + 1);
+				$(this).find('.ord-top, .ord-up').prop('disabled', i === 0);
+				$(this).find('.ord-down, .ord-bottom').prop('disabled', i === last);
+			});
+			$('#ordTotal').text($rows.length);
+			$ordPop.toggleClass('is-changed', changed);
+		}
+		$ordBody.sortable({
+			handle: '.ord-handle',
+			axis: 'y',
+			placeholder: 'ord-placeholder',
+			helper: function(e, tr){
+				var $cells = tr.children(), $helper = tr.clone();
+				$helper.children().each(function(i){ $(this).width($cells.eq(i).width()); });
+				return $helper;
+			},
+			start: function(e, ui){
+				ui.placeholder.html('<td colspan="4"></td>').children('td').css({height: ordRowH, padding: 0});
+			},
+			stop: function(){
+				ordUnlock();
+				ordRefresh();
+			}
+		});
+		// 드래그 중(행이 빠지는 순간) 팝업 높이가 줄어들지 않도록, 핸들을 잡는 즉시 현재 크기를 고정
+		var ordRowH = 44;
+		function ordLock(){
+			ordRowH = $(this).closest('tr').outerHeight() || 44;
+			var $sc = $('.ord-scroll', $ordPop);
+			$ordPop.css('min-height', $ordPop.outerHeight());
+			$sc.css({'min-height': $sc.outerHeight(), 'height': $sc.outerHeight()});
+		}
+		function ordUnlock(){
+			$ordPop.css('min-height', '');
+			$('.ord-scroll', $ordPop).css({'min-height': '', 'height': ''});
+		}
+		$ordBody.on('mousedown', '.ord-handle', ordLock);
+		$(document).on('mouseup', ordUnlock);
+		$ordBody.on('click', '.ord-top', function(){ var $tr = $(this).closest('tr'); $ordBody.prepend($tr); ordRefresh(); });
+		$ordBody.on('click', '.ord-bottom', function(){ var $tr = $(this).closest('tr'); $ordBody.append($tr); ordRefresh(); });
+		$ordBody.on('click', '.ord-up', function(){
+			var $tr = $(this).closest('tr'), $p = $tr.prevAll('tr:visible').first();
+			if($p.length){ $tr.insertBefore($p); ordRefresh(); }
+		});
+		$ordBody.on('click', '.ord-down', function(){
+			var $tr = $(this).closest('tr'), $n = $tr.nextAll('tr:visible').first();
+			if($n.length){ $tr.insertAfter($n); ordRefresh(); }
+		});
+		$('a[href="#popup-account-order"]').on('click', ordLoad);
+		$('#ordReset').on('click', function(e){ e.preventDefault(); ordLoad(); });
+		$('#ordClose').on('click', function(e){ e.preventDefault(); $ordPop.find('.layer-close').trigger('click'); });
+		$('#ordSave').on('click', function(e){
+			e.preventDefault();
+			var $tb = $('#accountTable tbody');
+			$ordBody.children('tr').each(function(){ var src = $(this).data('src'); if(src){ $tb.append(src); } });
+			var n = $tb.children('tr').length;
+			$tb.children('tr').each(function(){ $(this).children('td').eq(0).text(n--); });
+			alert('거래처 순서가 저장되었습니다.');
+			$ordPop.find('.layer-close').trigger('click');
+		});
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

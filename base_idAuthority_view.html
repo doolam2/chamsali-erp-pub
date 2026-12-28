@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content" class="no-search-area">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<h3>사용자 그룹 상세</h3>
+			</div>
+		</div>
+		<table class="th-left">
+			<caption>상세</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col">그룹명</th>
+					<td>admin</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="authority mt-50">
+		<div class="area">
+			<div class="title">
+				<h4>기초정보관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>사용자 관리</span></label>
+				<label><input type="checkbox" checked><span>거래처 관리</span></label>
+				<label><input type="checkbox" checked><span>제품정보 관리</span></label>
+				<label><input type="checkbox" checked><span>원자재 관리</span></label>
+				<label><input type="checkbox" checked><span>부자재 관리</span></label>
+				<label><input type="checkbox" checked><span>창고 관리</span></label>
+				<label><input type="checkbox" checked><span>배송차량관리</span></label>
+				<label><input type="checkbox" checked><span>센터분배관리</span></label>
+				<label><input type="checkbox" checked><span>안전/적정재고 설정</span></label>
+				<label><input type="checkbox" checked><span>원자재 품질검사 그룹</span></label>
+				<label><input type="checkbox" checked><span>부자재 품질검사 그룹</span></label>
+				<label><input type="checkbox" checked><span>그룹별 사용자 권한관리</span></label>
+				<label><input type="checkbox" checked><span>법인별 사용자 권한관리</span></label>
+				<label><input type="checkbox" checked><span>업데이트 로그</span></label>
+				<label><input type="checkbox" checked><span>자료실</span></label>
+				<label><input type="checkbox" checked><span>CS관리</span></label>
+				<label><input type="checkbox" checked><span>매출목표 및 계획</span></label>
+				<label><input type="checkbox" checked><span>출고소비기한관리</span></label>
+				<label><input type="checkbox" checked><span>프로그램테스트</span></label>
+				<label><input type="checkbox" checked><span>손익계산서</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>연구소 정보관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>BOM 관리</span></label>
+				<label><input type="checkbox"><span>대체원자재 변경관리</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>주문정보 관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>주문 등록</span></label>
+				<label><input type="checkbox" checked><span>주문 관리</span></label>
+				<label><input type="checkbox" checked><span>주문 출고</span></label>
+				<label><input type="checkbox" checked><span>주문 출고 마감</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>생산량 확정관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>선처리 생산량 확정관리</span></label>
+				<label><input type="checkbox" checked><span>생산량 확정관리</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>발주정보관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>원자재</span></label>
+				<label><input type="checkbox" checked><span>부자재</span></label>
+				<label><input type="checkbox" checked><span>완제품(OEM)</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>생산정보관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>생산계획 관리</span></label>
+				<label><input type="checkbox" checked><span>콩물 공정관리</span></label>
+				<label><input type="checkbox" checked><span>나물 공정관리</span></label>
+				<label><input type="checkbox" checked><span>생산 원자재이동</span></label>
+				<label><input type="checkbox" checked><span>생산 부자재이동</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>입출고정보 관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>원자재입고</span></label>
+				<label><input type="checkbox" checked><span>부자재입고</span></label>
+				<label><input type="checkbox" checked><span>완제품(OEM)입고</span></label>
+				<label><input type="checkbox"><span>계열사 완제품 입고</span></label>
+				<label><input type="checkbox" checked><span>계열사완제품 차량별입고</span></label>
+				<label><input type="checkbox" checked><span>기타입고(환·반품)</span></label>
+				<label><input type="checkbox" checked><span>원자재출고</span></label>
+				<label><input type="checkbox" checked><span>부자재출고</span></label>
+				<label><input type="checkbox" checked><span>계열사 완제품출고</span></label>
+				<label><input type="checkbox" checked><span>원자재 추가입고</span></label>
+				<label><input type="checkbox" checked><span>부자재 추가입고</span></label>
+				<label><input type="checkbox" checked><span>완제품(OEM) 추가입고</span></label>
+				<label><input type="checkbox" checked><span>기타출고(환·반품)</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>재고정보 관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>제품재고현황</span></label>
+				<label><input type="checkbox" checked><span>로트별 제품 재고현황</span></label>
+				<label><input type="checkbox" checked><span>원자재 재고현황</span></label>
+				<label><input type="checkbox" checked><span>로트별 원자재 재고현황</span></label>
+				<label><input type="checkbox" checked><span>부자재 재고현황</span></label>
+				<label><input type="checkbox" checked><span>로트별 부자재 재고현황</span></label>
+				<label><input type="checkbox" checked><span>불량 품목 관리</span></label>
+				<label><input type="checkbox" checked><span>제품 실사등록</span></label>
+				<label><input type="checkbox" checked><span>원자재 실사등록</span></label>
+				<label><input type="checkbox" checked><span>부자재 실사등록</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>품질정보 관리</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>원자재 품질관리</span></label>
+				<label><input type="checkbox" checked><span>부자재 품질관리</span></label>
+				<label><input type="checkbox" checked><span>완제품(OEM) 품질관리</span></label>
+				<label><input type="checkbox" checked><span>완제품(자사) 품질관리</span></label>
+				<label><input type="checkbox" checked><span>추가입고 원자재<br>간이 품질관리</span></label>
+				<label><input type="checkbox" checked><span>추가입고 부자재<br>간이 품질관리</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>모니터링</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>참살이 모니터링</span></label>
+				<label><input type="checkbox" checked><span>꿈꾸는콩</span></label>
+			</div>
+		</div><!-- //.area -->
+		<div class="area">
+			<div class="title">
+				<h4>보고서</h4>
+			</div>
+			<div class="options">
+				<label><input type="checkbox" checked><span>생산보고서</span></label>
+				<label><input type="checkbox" checked><span>매출(주문데이터)</span></label>
+				<label><input type="checkbox" checked><span>거래처</span></label>
+				<label><input type="checkbox" checked><span>매입</span></label>
+				<label><input type="checkbox" checked><span>복합보고서</span></label>
+				<label><input type="checkbox" checked><span>입출고</span></label>
+				<label><input type="checkbox" checked><span>재고</span></label>
+				<label><input type="checkbox"><span>품목거래현황</span></label>
+				<label><input type="checkbox"><span>재고</span></label>
+				<label><input type="checkbox"><span>발주</span></label>
+			</div>
+		</div><!-- //.area -->
+	</div>
+
+	<div class="area-button is-page-end">
+		<a href="base_idAuthority_list.html" class="btn-confirm is-line">목록</a>
+	</div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_base.html');
+		$('#gnb .gnb-base').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb01-idAuthority').addClass('active');
+		}, 100);
+
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

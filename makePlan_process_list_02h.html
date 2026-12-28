@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		<div class="multi-line">
+			
+			<div class="label-with-input">
+				<label>법인</label>
+				<select title="법인">
+					<option>1공장</option>
+					<option>2공장</option>
+					<option>3공장</option>
+				</select>
+			</div>
+			
+			<div class="label-with-input">
+				<label>조회일</label>
+				<div class="input-date">
+					<input type="text" value="2026-09-03">
+					<button class="date-picker" type="button"></button>
+				</div>
+			</div>
+			<div class="label-with-input">
+				<label>재배실</label>
+				<select title="재배실">
+					<option>전체</option>
+					<option>01</option>
+					<option>02</option>
+					<option>03</option>
+				</select>
+			</div>
+			<!-- <div class="label-with-input">
+				<label for="search-input">검색</label>
+				<input type="text" id="search-input" title="검색어 입력" placeholder="검색어 입력" style="width:220px">
+				<a class="btn-function is-line-point ml-10" href=""><span>검색하기</span></a>
+			</div> -->
+
+		</div>
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="oneline-search-area">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="right">
+				<select title="보기 수량 선택" class="no-line">
+					<option>10개씩 보기</option>
+					<option>10개씩 보기</option>
+				</select>
+			</div>
+		</div>
+		<table class="th-top">
+			<caption>리스트</caption>
+			<colgroup>
+				<col style="width:auto">
+				<col style="width:13%">
+				<col style="width:13%">
+				<col style="width:13%">
+				<col style="width:13%">
+				<col style="width:13%">
+				<col style="width:13%">
+				<col style="width:13%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">NO</th>
+					<th scope="row">공장</th>
+					<th scope="row">재배일차</th>
+					<th scope="row">재배실</th>
+					<th scope="row">품목군</th>
+					<th scope="row">분통수량</th>
+					<th scope="row">투입수량(kg)</th>
+					<th scope="row">재배수량<p class="mt-5" style="font-size:1.1rem">(생산량) kg(환산)</p></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>2</td>
+					<td>1공장</td>
+					<td>7일차</td>
+					<td>02</td>
+					<td>국산</td>
+					<td>25</td>
+					<td>1,600</td>
+					<td>6,200</td>
+				</tr>
+				<tr>
+					<td>1</td>
+					<td>1공장</td>
+					<td>6일차</td>
+					<td>01</td>
+					<td>국산</td>
+					<td>27</td>
+					<td>1,800</td>
+					<td>6,500</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="align-flex is-between mt-20">
+		<div class="item">
+			<div class="list-paginate">
+				<a href="#" class="prev">이전</a>
+				<a href="#" class="active">1</a>
+				<a href="#">2</a>
+				<a href="#">3</a>
+				<a href="#">4</a>
+				<span class="dots">...</span>
+				<a href="#">4</a>
+				<a href="#" class="next">다음</a>
+			</div>
+		</div>
+		<div class="item txt-color-sub">
+			Showing <strong>10 of 62</strong> Products
+		</div>
+		<div class="item"><a href="" class="btn-function is-fill-point">Exel Download</a></div>
+	</div>  
+</div>
+
+<div class="layers type-normal" id="popup-process-1reg" style="width:800px;">
+	<div class="layer-header"><strong>1상(세척침지) 등록</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg">
+			<table class="th-left">
+				<caption>등록상세</caption>
+				<colgroup>
+					<col style="width:120px">
+					<col style="width:auto">
+					<col style="width:120px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th>침지통</th>
+						<td>
+							<select title="침지통 선택">
+							<option>00</option>
+								<option>01</option>
+								<option>02</option>
+								<option>03</option>
+								<option>04</option>
+								<option>05</option>
+								<option>06</option>
+								<option>07</option>
+								<option>08</option>
+								<option>09</option>
+								<option>10</option>
+								<option>12</option>
+								<option>30</option>
+							</select>
+						</td>
+						<th>LOT/원산지명</th>
+						<td>201293929129 / 국산</td>
+					</tr>
+					<tr>
+					<th>투입시간</th>
+						<td>
+							<div class="flex-align-center">
+								<select title="시간">
+									<option selected>시간</option>
+									<option>00</option>
+									<option>01</option>
+									<option>02</option>
+									<option>03</option>
+									<option>04</option>
+									<option>05</option>
+									<option>06</option>
+									<option>07</option>
+									<option>08</option>
+									<option>09</option>
+									<option>10</option>
+									<option>12</option>
+									<option>13</option>
+									<option>14</option>
+									<option>15</option>
+									<option>16</option>
+									<option>17</option>
+									<option>18</option>
+									<option>19</option>
+									<option>20</option>
+									<option>21</option>
+									<option>22</option>
+									<option>23</option>
+								</select>
+								<span>:</span>
+								<select title="분">
+									<option selected>분</option>
+									<option>00</option>
+									<option>01</option>
+									<option>02</option>
+									<option>03</option>
+									<option>04</option>
+									<option>05</option>
+									<option>06</option>
+									<option>07</option>
+									<option>59</option>
+								</select>
+							</div>
+						</td>
+						<th>잔여량</th>
+						<td>100</td>
+					</tr>
+					<tr>
+						<th>침지시간</th>
+						<td>02:00</td>
+						<th>투입량</th>
+						<!-- <td><input type="text" title="투입량 입력자리" style="width:80px"> kg</td> -->
+						<td>100</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div class="ta-c"><button class="mt-15 btn-function is-fill-point"><span>입력</span></button></div>
+
+			<table class="th-top mt-30 mb-5">
+				<caption>검사등록</caption>
+				<colgroup>
+					<col style="width:10%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">침지통</th>
+						<th scope="row">투입량</th>
+						<th scope="row">투입시간</th>
+						<th scope="row">침지시간</th>
+						<th scope="row">작업자</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>3</td>
+						<td>10</td>
+						<td>7kg</td>
+						<td>10:00</td>
+						<td>01:00</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>12</td>
+						<td>8kg</td>
+						<td>10:00</td>
+						<td>01:30</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>15</td>
+						<td>10kg</td>
+						<td>10:00</td>
+						<td>02:00</td>
+						<td>홍길동</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+			<a href="" class="btn-confirm is-line">취소</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-process-1view" style="width:800px;">
+	<div class="layer-header"><strong>1상(세척침지) 상세</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg">
+
+		<table class="th-top  mb-5">
+				<caption>검사등록</caption>
+				<colgroup>
+					<col style="width:10%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+					<col style="width:15%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">침지통</th>
+						<th scope="row">투입량</th>
+						<th scope="row">투입시간</th>
+						<th scope="row">침지시간</th>
+						<th scope="row">작업자</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>3</td>
+						<td>10</td>
+						<td>7kg</td>
+						<td>10:00</td>
+						<td>01:00</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>12</td>
+						<td>8kg</td>
+						<td>10:00</td>
+						<td>01:30</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>15</td>
+						<td>10kg</td>
+						<td>10:00</td>
+						<td>02:00</td>
+						<td>홍길동</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-process-2reg" style="width:800px;">
+	<div class="layer-header"><strong>2상(분통) 등록</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg">
+			<table class="th-left">
+				<caption>등록상세</caption>
+				<colgroup>
+					<col style="width:120px">
+					<col style="width:auto">
+					<col style="width:120px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th>재배실</th>
+						<td>
+							<select title="재배실">
+								<option selected>재배실</option>
+								<option>00</option>
+								<option>01</option>
+								<option>02</option>
+								<option>03</option>
+								<option>30</option>
+							</select>
+						</td>
+						<th>LOT/원산지명 </th>
+						<td>201293929129 / 국산</td>
+					</tr>
+					<tr>
+						<th>분통</th>
+						<td>
+							<select title="분통">
+								<option selected>분통</option>
+								<option>00</option>
+								<option>01</option>
+								<option>02</option>
+								<option>03</option>
+								<option>30</option>
+							</select>
+						</td>
+						<th>크기</th>
+						<td>
+							<select title="크기">
+								<option selected>크기</option>
+								<option>소(35kg)</option>
+								<option>중(50kg)</option>
+								<option>대(80kg)</option>
+							</select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div class="ta-c"><button class="mt-15 btn-function is-fill-point"><span>입력</span></button></div>
+
+			<table class="th-top mt-30 mb-5">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:10%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">분통</th>
+						<th scope="row">크기</th>
+						<th scope="row">재배실</th>
+						<th scope="row">작업자</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>3</td>
+						<td>25</td>
+						<td>중(50kg)</td>
+						<td>30</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>08</td>
+						<td>중(50kg)</td>
+						<td>15</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>05</td>
+						<td>대(80kg)</td>
+						<td>06</td>
+						<td>홍길동</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+			<a href="" class="btn-confirm is-line">취소</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-process-2view" style="width:800px;">
+	<div class="layer-header"><strong>2상(분통) 상세</strong></div>
+	<div class="layer-contents">
+
+		<div class="inner-bg">
+			
+			<table class="th-top mb-5">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:10%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+					<col style="width:22.5%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">분통</th>
+						<th scope="row">크기</th>
+						<th scope="row">재배실</th>
+						<th scope="row">작업자</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>3</td>
+						<td>25</td>
+						<td>중(50kg)</td>
+						<td>30</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>08</td>
+						<td>중(50kg)</td>
+						<td>15</td>
+						<td>홍길동</td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>05</td>
+						<td>대(80kg)</td>
+						<td>06</td>
+						<td>홍길동</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-process-3reg" style="width:850px;">
+	<div class="layer-header"><strong>3상(재배) 등록</strong></div>
+	<div class="layer-contents">
+
+		<div class="">
+			<table class="th-left">
+				<caption>등록상세</caption>
+				<colgroup>
+					<col style="width:120px">
+					<col style="width:auto">
+					<col style="width:120px">
+					<col style="width:auto">
+				</colgroup>
+				<tbody>
+					<tr>
+						<th>원산지</th>
+						<td colspan="3">국산</td>
+					</tr>
+					<tr>
+						<th>재배실</th>
+						<td>
+							<select title="재배실선택">
+								<option value="1">1번</option>
+								<option value="2">2번</option>
+							</select>
+						</td>
+						<th>냉/온/지</th>
+						<td>
+							<select title="냉/온/지 선택">
+								<option value="1">냉</option>
+								<option value="2">온</option>
+								<option value="3">지</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th>생산시작일</th>
+						<td>
+							<div class="input-date">
+								<input type="text" value="2026-10-13">
+								<button class="date-picker" type="button"></button>
+							</div>
+						</td>
+						<th>작업시간</th>
+						<td>
+							<div class="flex-align-center">
+								<select title="시간">
+									<option selected>시간</option>
+									<option>00</option>
+									<option>01</option>
+									<option>02</option>
+									<option>03</option>
+									<option>04</option>
+									<option>05</option>
+									<option>06</option>
+									<option>07</option>
+									<option>08</option>
+									<option>09</option>
+									<option>10</option>
+									<option>12</option>
+									<option>13</option>
+									<option>14</option>
+									<option>15</option>
+									<option>16</option>
+									<option>17</option>
+									<option>18</option>
+									<option>19</option>
+									<option>20</option>
+									<option>21</option>
+									<option>22</option>
+									<option>23</option>
+								</select>
+								<span>:</span>
+								<select title="분">
+									<option selected>분</option>
+									<option>00</option>
+									<option>01</option>
+									<option>02</option>
+									<option>03</option>
+									<option>04</option>
+									<option>05</option>
+									<option>06</option>
+									<option>07</option>
+									<option>59</option>
+								</select>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th>살수주기/횟수</th>
+						<td><input type="text" title="살수주기" placeholder="살수주기" class="ta-c" style="width:68px"> / <input type="text" title="횟수" placeholder="횟수" class="ta-c" style="width:68px"></td>
+						<th>배기타임/속도</th>
+						<td><input type="text" title="배기타임" placeholder="배기타임" class="ta-c" style="width:68px"> / <input type="text" title="속도" placeholder="속도" class="ta-c" style="width:68px"></td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="ta-c"><button class="mt-15 btn-function is-fill-point"><span>입력</span></button></div>
+
+			<table class="th-top mt-10 mb-5">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:10%">
+					<col style="width:16%">
+					<col style="width:16%">
+					<col style="width:16%">
+					<col style="width:16%">
+					<col style="width:16%">
+					<col style="width:16%">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="row">순번</th>
+						<th scope="row">재배실 번호</th>
+						<th scope="row">생산시작일</th>
+						<th scope="row">작업시간</th>
+						<th scope="row">냉/온/지</th>
+						<th scope="row">살수주기/횟수</th>
+						<th scope="row">배기타임/속도</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2</td>
+						<td>01</td>
+						<td>2026-10-13</td>
+						<td>02:00</td>
+						<td>지</td>
+						<td>3/2</td>
+						<td>3/3</td>
+					</tr>
+					<tr>
+						<td>1</td>
+						<td>01</td>
+						<td>2026-10-11</td>
+						<td>01:00</td>
+						<td>냉</td>
+						<td>3/2</td>
+						<td>3/3</td>
+					</tr>
+				</tbody>
+			</table>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+			<a href="" class="btn-confirm is-line">취소</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-process-3view" style="width:850px;">
+	<div class="layer-header"><strong>3상(재배) 상세</strong></div>
+	<div class="layer-contents">
+
+		<table class="th-top mt-10 mb-5">
+			<caption>리스트</caption>
+			<colgroup>
+				<col style="width:10%">
+				<col style="width:16%">
+				<col style="width:16%">
+				<col style="width:16%">
+				<col style="width:16%">
+				<col style="width:16%">
+				<col style="width:16%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">순번</th>
+					<th scope="row">재배실 번호</th>
+					<th scope="row">생산시작일</th>
+					<th scope="row">작업시간</th>
+					<th scope="row">냉/온/지</th>
+					<th scope="row">살수주기/횟수</th>
+					<th scope="row">배기타임/속도</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>2</td>
+					<td>01</td>
+					<td>2026-10-10</td>
+					<td>02:00</td>
+					<td>지</td>
+					<td>3/2</td>
+					<td>3/3</td>
+				</tr>
+				<tr>
+					<td>1</td>
+					<td>01</td>
+					<td>2026-10-09</td>
+					<td>01:00</td>
+					<td>냉</td>
+					<td>3/2</td>
+					<td>3/3</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div class="area-button is-page-end">
+			<a href="" class="btn-confirm is-fill">닫기</a>
+		</div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_makePlan.html');
+		$('#gnb .gnb-make').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb08-process-02').addClass('active');
+			$('#lnb .under-depth .lnb08-process-02h').addClass('active');
+		}, 100);
+		
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Header Search -->
+<div class="header-search-area">
+  <div class="multi-line-wrap">
+    
+   <div class="label-with-input">
+      <label>년도</label>
+      <div class="item">
+        <select title="연도선택">
+          <option>2024</option>
+          <option>2025</option>
+          <option selected>2026</option>
+        </select>
+      </div>
+    </div>
+    
+  </div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content">
+  <div class="chartPage">
+    <h2 class="pageTitle">시간당 생산량</h2>  
+
+    <div class="chartBox ui-chart">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <div class="chartBox ui-table">
+      <h3>테스트 상품085A(전체)</h3>
+      <div class="table-wrap">
+        <table class="th-top">
+          <caption>리스트</caption>
+          <colgroup>
+            <col style="width:9%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:9%">
+          </colgroup>
+          <thead class="is-line">
+            <tr>
+              <th rowspan="2" scope="col">목표 대 실적</th>
+              <th colspan="12">2023년</th>
+              <th rowspan="2">평균</th>
+            </tr>
+            <tr>
+              <th scope="col">1월</th>
+              <th scope="col">2월</th>
+              <th scope="col">3월</th>
+              <th scope="col">4월</th>
+              <th scope="col">5월</th>
+              <th scope="col">6월</th>
+              <th scope="col">7월</th>
+              <th scope="col">8월</th>
+              <th scope="col">9월</th>
+              <th scope="col">10월</th>
+              <th scope="col">11월</th>
+              <th scope="col">12월</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>생산량</strong></th>
+              <td>759,164</td>
+              <td>638,280</td>
+              <td>670,885</td>
+              <td>640,969</td>
+              <td>683,241</td>
+              <td>639,523</td>
+              <td>620,157</td>
+              <td>747,668</td>
+              <td>655,264</td>
+              <td>624,545</td>
+              <td>386,540</td>
+              <td>375,218</td>
+              <td><strong class="point-color">611,788</strong></td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>시간당 생산량</strong></th>
+              <td>3,799.6</td>
+              <td>3,781.3</td>
+              <td>3,800.0</td>
+              <td>3,799.9</td>
+              <td>3,800.0</td>
+              <td>3,799.9</td>
+              <td>3,800.0</td>
+              <td>3,800.1</td>
+              <td>3,800.0</td>
+              <td>3,800.1</td>
+              <td>3,799.8</td>
+              <td>3,800.1</td>
+              <td><strong class="point-color">3,798.4</strong></td>
+            </tr>
+          </tbody>
+        </table>
+	    </div>
+
+      <div class="before-everage">
+        <h4>당해년 이전 평균</h4>
+        <div class="history">
+          <div class="yearBox">
+            <div class="chip">2022년</div>
+            <div class="item">
+              <div class="label">생산량</div>
+              <strong class="value">605,482</strong>
+            </div>
+            <div class="item">
+              <div class="label">시간당 생산량</div>
+              <strong class="value">3,731.5</strong>
+            </div>
+          </div>
+          <div class="yearBox">
+            <div class="chip">2021년</div>
+            <div class="item">
+              <div class="label">생산량</div>
+              <strong class="value">600,158</strong>
+            </div>
+            <div class="item">
+              <div class="label">시간당 생산량</div>
+              <strong class="value">3,699.5</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chartBox ui-table">
+      <h3>테스트 상품086A(전체)</h3>
+      <div class="table-wrap">
+        <table class="th-top">
+          <caption>리스트</caption>
+          <colgroup>
+            <col style="width:9%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:7%">
+            <col style="width:9%">
+          </colgroup>
+          <thead class="is-line">
+            <tr>
+              <th rowspan="2" scope="col">목표 대 실적</th>
+              <th colspan="12">2023년</th>
+              <th rowspan="2">평균</th>
+            </tr>
+            <tr>
+              <th scope="col">1월</th>
+              <th scope="col">2월</th>
+              <th scope="col">3월</th>
+              <th scope="col">4월</th>
+              <th scope="col">5월</th>
+              <th scope="col">6월</th>
+              <th scope="col">7월</th>
+              <th scope="col">8월</th>
+              <th scope="col">9월</th>
+              <th scope="col">10월</th>
+              <th scope="col">11월</th>
+              <th scope="col">12월</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>생산량</strong></th>
+              <td>759,164</td>
+              <td>638,280</td>
+              <td>670,885</td>
+              <td>640,969</td>
+              <td>683,241</td>
+              <td>639,523</td>
+              <td>620,157</td>
+              <td>747,668</td>
+              <td>655,264</td>
+              <td>624,545</td>
+              <td>386,540</td>
+              <td>375,218</td>
+              <td><strong class="point-color">611,788</strong></td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>시간당 생산량</strong></th>
+              <td>3,799.6</td>
+              <td>3,781.3</td>
+              <td>3,800.0</td>
+              <td>3,799.9</td>
+              <td>3,800.0</td>
+              <td>3,799.9</td>
+              <td>3,800.0</td>
+              <td>3,800.1</td>
+              <td>3,800.0</td>
+              <td>3,800.1</td>
+              <td>3,799.8</td>
+              <td>3,800.1</td>
+              <td><strong class="point-color">3,798.4</strong></td>
+            </tr>
+          </tbody>
+        </table>
+	    </div>
+
+      <div class="before-everage">
+        <h4>당해년 이전 평균</h4>
+        <div class="history">
+          <div class="yearBox">
+            <div class="chip">2022년</div>
+            <div class="item">
+              <div class="label">생산량</div>
+              <strong class="value">605,482</strong>
+            </div>
+            <div class="item">
+              <div class="label">시간당 생산량</div>
+              <strong class="value">3,731.5</strong>
+            </div>
+          </div>
+          <div class="yearBox">
+            <div class="chip">2021년</div>
+            <div class="item">
+              <div class="label">생산량</div>
+              <strong class="value">600,158</strong>
+            </div>
+            <div class="item">
+              <div class="label">시간당 생산량</div>
+              <strong class="value">3,699.5</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+$(function(){
+	$('#lnb .lnb-wrap').load('outline/lnb_monitoring.html');
+	$('#gnb .gnb-monitoring').addClass('active');
+
+	setTimeout(function() {
+		$('#lnb .lnb-monitor-chart1').addClass('active');
+	}, 100);
+	
+});
+
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+    datasets: [{
+      label: '# of Votes',
+      data: [7472, 3072, 2506, 7130, 6860, 33898, 8771, 9083, 11047, 10812, 10816, 13521],
+      borderWidth: 1
+    }]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    },
+    maintainAspectRatio :false
+  }
+});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

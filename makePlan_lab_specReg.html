@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content" class="no-search-area">
+	<form method="POST" action="#" onsubmit="return false;">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<h3>BOM관리 등록</h3><br>
+				<h4>제품조회</h4>
+			</div>
+			<div class="right">
+				<span class="essential">필수항목</span>
+			</div>
+		</div>
+		<table class="th-left">
+			<caption>등록</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col">카테고리</th>
+					<td colspan="3">카테고리A &gt; 하위A</td>
+				</tr>
+				<tr>
+					<th scope="col">제품명</th>
+					<td>테스트 상품047A</td>
+					<th scope="col">바코드</th>
+					<td>8801365498701</td>
+				</tr>
+				<tr>
+					<th scope="col"><label class="essential">제조사</label></th>
+					<td>참살이(주)</td>
+					<th scope="col">모델명</th>
+					<td></td>
+				</tr>
+				<tr>
+					<th scope="col">규격</th>
+					<td></td>
+					<th scope="col">단위</th>
+					<td></td>
+				</tr>
+				<tr>
+					<th scope="row">Spec 등록</th>
+					<td colspan="3">
+						<table class="table-style-none ">
+							<caption>Spec 등록</caption>
+							<colgroup>
+								<col style="width:30px">
+								<col style="width:auto">
+								<col style="width:15%">
+								<col style="width:15%">
+								<col style="width:100px">
+							</colgroup>
+							<thead>
+								<tr>
+									<th scope="col" class="word-hide">순번</th>
+									<th scope="col">항목</th>
+									<th scope="col">기준</th>
+									<th scope="col">Spec 값</th>
+									<th scope="col" class="word-hide">추가 삭제</th>
+								</tr>
+							</thead>
+							<tbody class="clone-parent-spec">
+								<tr class="row-clone-spec">
+									<th scope="row" class="idx">1</th>
+									<td><input type="text" class="w100-per" name="name_spec[]" title="항목 입력자리" value=""></td>
+									<td><input type="text" class="w100-per" name="base_spec[]" title="기준 입력자리" value=""></td>
+									<td><input type="text" class="w100-per" name="value_spec[]" title="Spec 값 입력자리" value=""></td>
+									<td>
+										<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+										<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div class="table-hd mt-30">
+			<h3>BOM</h3>
+		</div>
+		<div class="tabs mt-10" data-ui="TabMenu3">
+			<div class="tabs-type-basic pos-r">
+				<button type="button" data-content="menu"><span>전체보기</span></button>
+				<button type="button" data-content="menu" class="active"><span>A상</span></button>
+				<button type="button" data-content="menu"><span>B상</span></button>
+				<button type="button" data-content="menu"><span>C상</span></button>
+				<button type="button" data-content="menu"><span>D상</span></button>
+				<button type="button" data-content="menu"><span>E상</span></button>
+				<button type="button" data-content="menu"><span>F상</span></button>
+				<button type="button" class="tab-add"><i class="icon-round-plus">추가</i></button>
+				<div style="position:absolute; bottom:-5px; right:0;">
+					<a href="#popup-goods-find" class="btn-function is-fill-point">BOM 불러오기</a>
+					<label for="excel-btn1" class="btn-function is-line-point">
+						<input type="file" class="excel-file" id="excel-btn1" accept=".xls,.xlsx" style="width:0;height:0;position:absolute;top:-10px;left:-10px"><span>BOM 엑셀업로드</span>
+					</label>
+				</div>
+			</div>
+			<div id="content-div">
+				<div class="" data-content="" style="display:none">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">@상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_0[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_0[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_0[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_0[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_0[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">@상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_0_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_0_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_0_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="active" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">A상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_1[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_1[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_1[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_1[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_1[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">A상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_1_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_1_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_1_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">B상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_2[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_2[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_2[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_2[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_2[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">B상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_2_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_2_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_2_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">C상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_3[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_3[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_3[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_3[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_3[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">C상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_3_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_3_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_3_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">D상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_4[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_4[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_4[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_4[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_4[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">D상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_4_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_4_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_4_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">E상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_5[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_5[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_5[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_5[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_5[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">E상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_5_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_5_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_5_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="" data-content="content">
+					<table class="th-left bdtc-sub mt-10">
+						<caption>등록</caption>
+						<colgroup>
+							<col style="width:150px">
+							<col style="width:auto">
+						</colgroup>
+						<tbody>
+							<tr>
+								<th scope="col" class="phase_note_title">F상 제조공정 설명</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>제조공정 설명</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">공정</th>
+												<th scope="col">S/M RPM</th>
+												<th scope="col">P/M RPM</th>
+												<th scope="col">HOMO RPM</th>
+												<th scope="col">HOMO 시간(분)</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-note">
+									<tr class="row-clone-note">
+										<th scope="row" class="idx">1</th>
+										<td><input type="text" name="note_6[]" class="note w100-per" title="공정 입력자리"></td>
+										<td><input type="text" name="sm_rpm_6[]" class="sm_rpm w100-per" title="S/M RPM 입력자리"></td>
+										<td><input type="text" name="pm_rpm_6[]" class="pm_rpm w100-per" title="P/M RPM 입력자리"></td>
+										<td><input type="text" name="homo_rpm_6[]" class="homo_rpm w100-per" title="HOMO RPM 입력자리"></td>
+										<td><input type="text" name="homo_min_6[]" class="homo_min w100-per" title="HOMO 시간 입력자리"></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<th scope="col" class="phase_title">F상 상세등록</th>
+								<td>
+									<table class="table-style-none mt-10">
+										<caption>공정 상세</caption>
+										<colgroup>
+											<col style="width:30px">
+											<col style="width:auto">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:20%">
+											<col style="width:100px">
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col" class="word-hide">순번</th>
+												<th scope="col">원자재명</th>
+												<th scope="col">원자재코드</th>
+												<th scope="col">함량(g)</th>
+												<th scope="col">단가</th>
+												<th scope="col" class="word-hide">추가 삭제</th>
+											</tr>
+										</thead>
+										<tbody class="clone-parent-recipe">
+									<tr class="row-clone-recipe">
+										<th scope="row" class="idx">1</th>
+										<td>
+											<div class="input-cover-full-btn">
+												<input type="hidden" class="phase_material" name="phase_6_material[]">
+												<div class="item"><input type="text" class="w100-per phase_name" title="원자재명 입력자리" value="" readonly></div>
+												<a href="#popup-raw-find" class="btn-function is-line-point no-bg "><span>검색</span></a>
+											</div>
+										</td>
+										<td><input type="text" class="w100-per phase_barcode" title="원자재코드 입력자리" value="" readonly></td>
+										<td><input type="text" class="w100-per phase_content" name="phase_6_content[]" title="함량 입력자리" value=""></td>
+										<td><input type="text" class="w100-per phase_cost" name="phase_6_cost[]" title="단가 입력자리" value=""></td>
+										<td>
+											<button type="button" style="display:none" class="del pd-10"><i class="icon-round-minus">삭제</i></button>
+											<button type="button" style="" class="add pd-10"><i class="icon-round-plus">추가</i></button>
+										</td>
+									</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+		</div>
+		<input type="hidden" name="phase_count" id="phase_count" value="6">
+		<div class="area-button is-page-end">
+			<a href="javascript:history.back();" class="btn-confirm is-line">목록</a>
+			<a href="#;" class="btn-confirm is-fill">등록</a>
+		</div>
+	</form>
+</div>
+
+<div class="layers type-normal" id="popup-goods-find" style="width:440px;">
+	<div class="layer-header"><strong>제품검색</strong></div>
+	<div class="layer-contents">
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="s_product" title="제품명 입력자리" placeholder="제품명"></div>
+			<button type="button" class="btn-function is-line-black" onclick="search_product()"><span>검색</span></button>
+		</div>
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top" id="product_table">
+					<caption>제품명 리스트</caption>
+					<colgroup>
+						<col style="width:10%">
+						<col style="width:25%">
+						<col style="width:auto">
+						<col style="width:10%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">코드</th>
+							<th scope="row">제품명</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>2</td>
+							<td>8801365498703</td>
+							<td class="dir-flow"><span class="check-change">테스트 상품049A</span></td>
+							<td><a href="#;" onclick="select_product('8801365498703','테스트 상품049A')" class="check-change underline-point">선택</a></td>
+						</tr>
+						<tr>
+							<td>1</td>
+							<td>8801365498702</td>
+							<td class="dir-flow"><span class="check-change">테스트 상품048A</span></td>
+							<td><a href="#;" onclick="select_product('8801365498702','테스트 상품048A')" class="check-change underline-point">선택</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill layer-cancel">닫기</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-raw-find" style="width:440px;">
+	<div class="layer-header"><strong>원자재명 검색</strong></div>
+	<div class="layer-contents">
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="s_material" title="원자재명 입력자리" placeholder="원자재명"></div>
+			<button type="button" class="btn-function is-line-black" onclick="search_material()"><span>검색</span></button>
+		</div>
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top" id="material_table">
+					<caption>원자재명 리스트</caption>
+					<colgroup>
+						<col style="width:10%">
+						<col style="width:25%">
+						<col style="width:auto">
+						<col style="width:10%">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">코드</th>
+							<th scope="row">원자재명</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>3</td>
+							<td>RM000003</td>
+							<td class="dir-flow"><span class="check-change">테스트 원자재003A</span></td>
+							<td><a href="#;" onclick="select_material('RM000003','테스트 원자재003A')" class="check-change underline-point">선택</a></td>
+						</tr>
+						<tr>
+							<td>2</td>
+							<td>RM000002</td>
+							<td class="dir-flow"><span class="check-change">테스트 원자재002A</span></td>
+							<td><a href="#;" onclick="select_material('RM000002','테스트 원자재002A')" class="check-change underline-point">선택</a></td>
+						</tr>
+						<tr>
+							<td>1</td>
+							<td>RM000001</td>
+							<td class="dir-flow"><span class="check-change">테스트 원자재001A</span></td>
+							<td><a href="#;" onclick="select_material('RM000001','테스트 원자재001A')" class="check-change underline-point">선택</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill layer-cancel">닫기</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script type="text/javascript">
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_lab.html');
+		$('#gnb .gnb-lab').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb02-lab').addClass('active');
+		}, 100);
+	});
+
+var self_search;
+$(function() {
+	function bindTabs() {
+		$("[data-ui=TabMenu3]").each(function() {
+			var $ui = $(this);
+			var $menu = $ui.find("[data-content=menu]");
+			var $content = $ui.find("[data-content=content]");
+			$menu.off("click").on("click", function(_e) {
+				_e.preventDefault();
+				var index = $menu.index(this);
+				$menu.removeClass("active").removeAttr("title").eq(index).addClass("active").attr("title", "선택됨");
+				if(index==0) { $content.addClass("active"); } else { $content.removeClass("active").eq(index-1).addClass("active"); }
+			});
+		});
+	}
+	bindTabs();
+	// 상 추가
+	$('.tab-add').on('click', function(e) {
+		e.preventDefault();
+		var len = $('.tabs-type-basic > button').length-1;
+		var ch = String.fromCharCode(64+len);
+		$(this).before('<button type="button" data-content="menu"><span>'+ch+'상</span></button>');
+		var $new = $('<div data-content="content">'+$('#content-div > div:first').html()+'</div>');
+		$new.find('.phase_note_title').text(ch+'상 제조공정 설명');
+		$new.find('.phase_title').text(ch+'상 상세등록');
+		$new.find('.note').attr('name','note_'+len+'[]');
+		$new.find('.sm_rpm').attr('name','sm_rpm_'+len+'[]');
+		$new.find('.pm_rpm').attr('name','pm_rpm_'+len+'[]');
+		$new.find('.homo_rpm').attr('name','homo_rpm_'+len+'[]');
+		$new.find('.homo_min').attr('name','homo_min_'+len+'[]');
+		$new.find('.phase_material').attr('name','phase_'+len+'_material[]');
+		$new.find('.phase_content').attr('name','phase_'+len+'_content[]');
+		$new.find('.phase_cost').attr('name','phase_'+len+'_cost[]');
+		$('#content-div').append($new);
+		bindTabs();
+		bindPopup($new);
+		$('#phase_count').val(len);
+	});
+	// 행 추가/삭제 (공정 설명, 상세등록, Spec)
+	$('#content').on('click', 'button.add, button.del', function(e) {
+		e.preventDefault();
+		var $b = $(this), isAdd = $b.hasClass('add');
+		var $row = $b.closest('tr'), $parent = $row.parent();
+		if (isAdd) {
+			var $c = $row.clone();
+			$c.find('input').val('');
+			$parent.append($c);
+			bindPopup($c);
+		} else {
+			$row.remove();
+		}
+		var $rows = $parent.children('tr'), len = $rows.length;
+		$rows.each(function(idx) {
+			$(this).find('.idx').html(idx+1);
+			$(this).find('button.add').toggle(idx == len-1);
+			$(this).find('button.del').toggle(len > 1);
+		});
+	});
+	// 복제된 행/탭의 검색 링크: 원본 링크의 팝업 핸들러를 재사용
+	function bindPopup($scope) {
+		$scope.find('a[href*="#popup-"]').addClass('cl');
+	}
+	$('#content').on('click', 'a[href*="#popup-"]', function(e){
+		e.preventDefault();
+		self_search = this;
+		if ($(this).hasClass('cl')) {
+			$('a[href="' + $(this).attr('href') + '"]:not(.cl)').first().triggerHandler('click');
+		}
+	});
+});
+function search_product() {
+	if ($('#s_product').val() == "") { alert("검색어를 입력하세요."); return; }
+}
+function search_material() {
+	if ($('#s_material').val() == "") { alert("검색어를 입력하세요."); return; }
+}
+function select_product(code, name) {
+	// BOM 불러오기: 선택한 제품의 BOM을 복사하여 수정 화면으로 이동
+	document.location.href = "makePlan_lab_specView02.html";
+}
+function select_material(code, name) {
+	var $t = $(self_search).parents(".row-clone-recipe");
+	$t.find(".phase_name").val(name);
+	$t.find(".phase_barcode").val(code);
+	$t.find(".phase_cost").val("1,000");
+	$(".layers .btn-close:visible, .layers .layer-cancel:visible").first().trigger('click');
+}
+$(function() {
+	$("#s_product").keydown(function(k){ if(k.keyCode == 13){ search_product(); } });
+	$("#s_material").keydown(function(k){ if(k.keyCode == 13){ search_material(); } });
+});
+
+</script>
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

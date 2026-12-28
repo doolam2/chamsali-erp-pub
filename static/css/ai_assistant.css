@@ -1,0 +1,123 @@
+/* =========================================================
+   AI 어시스턴트 (GNB 런치 버튼 + 우측 슬라이드 패널)
+   ========================================================= */
+
+/* ---------- launch button (in #header .profile) ---------- */
+#header .profile .ai-launch {flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; background: #2c7fdf; color: #fff; border-radius: 20px; padding: 9px 15px; margin-right: 16px; font-size: 13px; font-weight: 700; border: 0; cursor: pointer;}
+#header .profile .ai-launch:hover {filter: brightness(1.05);}
+#header .profile .ai-launch.is-active {box-shadow: inset 0 0 0 2px #a9cbf2;}
+#header .profile .ai-launch .ai-spark {font-size: 13px;}
+
+/* ---------- push layout (no dim overlay) ----------
+   기획 원칙: 딤드 오버레이가 아니라 기존 컨테이너를 옆으로 밀어내는 슬라이드 방식.
+   패널이 열리면 #header 폭과 #page 우측 여백을 패널 폭(430px)만큼 줄여
+   대시보드 컨텐츠 자체가 좌측으로 밀리도록 한다. */
+#header, #page {transition: width .28s cubic-bezier(.4,0,.2,1), margin-right .28s cubic-bezier(.4,0,.2,1);}
+body.ai-open #header {width: calc(100% - 430px);}
+body.ai-open #page {margin-right: 430px;}
+
+/* ---------- panel shell ---------- */
+.ai-panel {position: fixed; top: 0; right: 0; width: 430px; max-width: 92vw; height: 100%; background: #fff; box-shadow: -6px 0 24px rgba(20,24,33,.14); z-index: 200; transform: translateX(100%); transition: transform .28s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column;}
+.ai-panel.is-open {transform: translateX(0);}
+.ai-panel__inner {display: flex; flex-direction: column; height: 100%; min-height: 0;}
+
+.ai-panel__head {flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 13px 18px 13px; border-bottom: 1px solid #e2e2e2;}
+.ai-panel__head .ai-dot {width: 26px; height: 26px; border-radius: 50%; background: #2c7fdf; flex-shrink: 0;}
+.ai-panel__head .ai-t {flex: 1; min-width: 0;}
+.ai-panel__head .ai-t h2 {font-size: 15px; font-weight: 700; color: #222; margin: 0;}
+.ai-panel__head .ai-t p {font-size: 12px; color: #8a8a8a; margin: 2px 0 0;}
+.ai-panel__head .ai-ico {flex-shrink: 0; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #6d7683; text-decoration: none; font-size: 15px; background: transparent; border: 0; cursor: pointer;}
+.ai-panel__head .ai-ico:hover {background: #f2f4f7; color: #222;}
+.ai-panel__head .ai-btn {flex-shrink: 0;}
+
+.ai-panel__scope {flex-shrink: 0; display: flex; gap: 8px; padding: 12px 18px; border-bottom: 1px solid #eee;}
+.ai-scope-chip {border: 1px solid #dfe3ea; border-radius: 20px; background: #fff; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #6d7683; cursor: pointer;}
+.ai-scope-chip span {color: #b7bcc4; margin-left: 2px;}
+.ai-scope-chip.is-active {background: #eaf2fd; border-color: #2c7fdf; color: #2c7fdf;}
+.ai-scope-chip.is-active span {color: #2c7fdf;}
+
+.ai-thread {background: #f3f4f6; flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;}
+.ai-date-divider {display: flex; align-items: center; justify-content: center; text-align: center; margin: 4px 0;}
+.ai-date-divider span {padding: 4px 11px; background: #eaebed; border-radius: 20px; font-size: 11px; }
+
+.ai-msg {display: flex; gap: 8px; align-items: flex-start;}
+.ai-msg--user {flex-direction: row-reverse;}
+.ai-msg__avatar {flex-shrink: 0; width: 26px; height: 26px; border-radius: 13px; background: #2c7fdf; color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;}
+.ai-msg__col {display: flex; flex-direction: column; gap: 4px; max-width: 86%;}
+.ai-msg--user .ai-msg__col {align-items: flex-end;}
+.ai-msg__stamp {font-size: 10px; color: #b7bcc4;}
+
+.ai-bubble {border-radius: 14px; padding: 11px 13px; font-size: 13px; line-height: 1.5; color: #333;}
+.ai-bubble--ai {background: #fff; border: 1px solid #eceff3; border-top-left-radius: 4px;}
+.ai-bubble--user {background: #2c7fdf; color: #fff; border-top-right-radius: 4px;}
+
+.ai-evidence {display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #eceff3;}
+.ai-evidence__label {font-size: 11px; color: #b7bcc4;}
+.ai-src-chip {display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: #6d7683; background: #f5f6f8; border-radius: 12px; padding: 3px 9px;}
+.ai-src-chip::before {content: ""; width: 5px; height: 5px; border-radius: 50%; background: #2c7fdf;}
+.ai-evidence__spacer {flex: 1;}
+.ai-conf-badge {font-size: 10px; font-weight: 700; border-radius: 10px; padding: 3px 8px;}
+.ai-conf-badge.high {background: #e4f6ea; color: #2f9e52;}
+.ai-conf-badge.medium {background: #fff2df; color: #b8720a;}
+.ai-conf-badge.low {background: #fde8e8; color: #d64545;}
+
+.ai-deep-links {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;}
+.ai-dl-btn {font-size: 11px; font-weight: 700; color: #2c7fdf; background: #eaf2fd; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer;}
+.ai-dl-inline {color: #2c7fdf; text-decoration: underline; cursor: pointer; font-weight: 500;}
+
+.ai-status-cards {display: flex; gap: 8px; margin-top: 8px;}
+.ai-status-card {flex: 1; background: #f8f9fb; border-radius: 10px; padding: 10px; text-align: center;}
+.ai-status-card__label {font-size: 11px; color: #8a8a8a;}
+.ai-status-card__value {font-size: 15px; font-weight: 700; margin-top: 3px;}
+
+.ai-answer-table {margin-top: 10px; overflow-x: auto;}
+.ai-answer-table table {width: 100%; border-collapse: collapse; font-size: 12px;}
+.ai-answer-table th, .ai-answer-table td {padding: 6px 8px; text-align: left; border-bottom: 1px solid #eceff3; white-space: nowrap;}
+.ai-answer-table th {color: #8a8a8a; font-weight: 500;}
+
+.ai-answer-actions {display: flex; gap: 8px; margin-top: 12px;}
+.ai-btn {border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; border: 0; cursor: pointer;}
+.ai-btn--primary {background: #2c7fdf; color: #fff;}
+.ai-btn--ghost {background: #fff; color: #6d7683; border: 1px solid #dfe3ea;}
+
+.ai-loading {display: flex; align-items: center; gap: 5px; margin-top: 6px;}
+.ai-loading__dot {width: 6px; height: 6px; border-radius: 50%; background: #2c7fdf; animation: ai-blink 1.2s infinite ease-in-out both;}
+.ai-loading__dot:nth-child(2) {animation-delay: .15s;}
+.ai-loading__dot:nth-child(3) {animation-delay: .3s;}
+.ai-loading__label {font-size: 11px; color: #b7bcc4; margin-left: 4px;}
+@keyframes ai-blink {0%, 80%, 100% {opacity: .25;} 40% {opacity: 1;}}
+
+.ai-suggested {display: flex; flex-wrap: wrap; gap: 8px; padding-left: 34px;}
+.ai-chip {border: 1px solid #dfe3ea; border-radius: 16px; background: #fff; padding: 7px 13px; font-size: 12px; font-weight: 500; color: #2c7fdf; cursor: pointer;}
+.ai-chip:hover {background: #eaf2fd;}
+.ai-chip--status {color: #8a8a8a; border-style: dashed;}
+.ai-chip--status:hover {background: #f5f6f8;}
+
+/* 새 대화 (empty state) */
+.ai-empty-state {flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 40px;}
+.ai-empty-state__mark {width: 48px; height: 48px; border-radius: 24px; background: #2c7fdf; color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center;}
+.ai-empty-state__title {font-size: 20px; font-weight: 700; color: #222;}
+.ai-empty-state__sub {font-size: 13px; color: #a7a8aa;}
+.ai-empty-state .ai-suggested {justify-content: center; padding-left: 0; padding-top: 14px; max-width: 560px;}
+
+.ai-input {flex-shrink: 0; padding: 13px 18px 16px; border-top: 1px solid #e2e2e2; background: #fff;}
+.ai-input-field {display: flex; align-items: flex-end; gap: 8px; border: 1px solid #dfe3ea; border-radius: 16px; padding: 8px 8px 8px 16px; transition: border-color .12s;}
+.ai-input-field:focus-within {border-color: #2c7fdf;}
+.ai-input-field textarea {flex: 1; border: 0; outline: 0; resize: none; font: inherit; font-size: 13px; line-height: 1.5; max-height: 120px; padding: 6px 0;}
+.ai-btn--send {flex-shrink: 0; background: #2c7fdf; color: #fff; border: 0; border-radius: 12px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;}
+.ai-input-hint {font-size: 11px; color: #b7bcc4; margin: 8px 2px 0;}
+
+/* ---------- 전체화면 채팅 페이지 (ai_chat.php, #content 내부) ---------- */
+.ai-chat-page {height: 100%; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; overflow: hidden;}
+
+/* ai_chat.php는 이미 전체화면 진입 상태이므로 GNB의 슬라이드 런치 버튼은 숨긴다 */
+body:has(#aiChatPage) #aiLaunch {display: none;}
+
+/* ---------- toast (AI 어시스턴트 전용) ---------- */
+.ai-toast {position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%) translateY(8px); background: #2b2f38; color: #fff; font-size: 13px; font-weight: 500; padding: 12px 20px; border-radius: 12px; box-shadow: 0 8px 24px rgba(20,24,33,.2); opacity: 0; transition: opacity .2s, transform .2s; z-index: 220; display: flex; align-items: center; gap: 8px;}
+.ai-toast.is-shown {opacity: 1; transform: translateX(-50%) translateY(0);}
+.ai-toast__check {color: #7ad19a;}
+
+@media (max-width: 767px) {
+  .ai-panel {width: 100%; max-width: 100%;}
+}

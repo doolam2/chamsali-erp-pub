@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content">
+	<div class="dashboard-main dashboard-e" data-ui="TabMenu">
+
+		<div class="d-head e-title"><h3>대시보드</h3><p class="text-sub">전체 · 법인별 매출 · 손익 · 원자재 현황을 한눈에 확인합니다</p></div>
+
+		<div class="pageHeader">
+			<div class="tabs-underLine">
+				<div class="tab-items"><button type="button" data-content="menu" class="active">전체</button><button type="button" data-content="menu">참살이(주)</button><button type="button" data-content="menu">콩살이(주)</button><button type="button" data-content="menu">참살이에프에스</button></div>
+				<p class="text-sub date" id="e-asof"></p>
+				<button type="button" class="e-refresh" id="e-refresh" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 4v6h6"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 20v-6h-6"/></svg></button>
+			</div>
+		</div>
+
+		<!-- ===== 전체 법인 : 위젯 배치 영역 (A~D·기존 대시보드 항목을 12칼럼 그리드에 재배치, s3~s12 로 칸 수 지정) ===== -->
+		<div class="active" data-content="content">
+			<div class="d-kpis e-kp" data-corp="0"></div>
+
+			<div class="d-grid">
+				<!-- 일별 매출 리스트 : 기준일 선택 · 기준(출고/마감) 라디오 · 실출고일/마감일 탭 (기존 대시보드 기능 동일) -->
+				<section class="dashboardBox d-card s4 e-ds" data-corp="0" data-ui="TabMenu2">
+					<div class="box-head vCenter">
+						<div class="box-title"><h3 class="sizeSmall">일별 매출</h3><p class="text-sub">(단위 : 천원)</p></div>
+						<div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div></div>
+					</div>
+					<div class="e-dsbar">
+						<div class="sort"><em>기준</em><div class="option-box"><label><input type="radio" name="e-sort-0" value="ship" checked><span>출고</span></label><label><input type="radio" name="e-sort-0" value="close"><span>마감</span></label></div></div>
+						<div class="tabs-round"><button type="button" data-content="menu2" class="active">실출고일</button><button type="button" data-content="menu2">마감일</button></div>
+					</div>
+					<div class="e-dst active" data-content="content2"></div>
+					<div class="e-dst" data-content="content2"></div>
+					<p class="d-note e-dsn"></p>
+				</section>
+				<section class="dashboardBox d-card s8 e-rt" data-corp="0"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">월별 매출 · 손익 현황</h3><p class="text-sub">목표 대비 실적 · 누적 달성률 (단위 : 백만원)</p></div><div class="d-seg e-rtv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="리스트 보기" title="리스트 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div><div class="e-rt-c"></div><div class="e-rt-g" style="display:none"></div></section>
+			</div>
+
+			<!-- 2026년도 매출합계(50%) + 26년 손익지표(50%) -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6 e-rg" data-corp="0"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년도 매출합계</h3><p class="text-sub">2026년 12개월 · 목표 대비 실적과 전년 동월 비교 (단위 : 백만원)</p></div></div><div class="e-rg-c"></div></section>
+				<section class="dashboardBox d-card s6 e-pg" data-corp="0"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년 손익지표</h3><p class="text-sub">항목별 월 금액 (단위 : 백만원)</p></div></div><div class="e-pg-tabs"><button type="button" class="on">원부자재</button><button type="button">직접인건비</button><button type="button">기계가동비</button><button type="button">수선소모품비</button><button type="button">간접인건비</button><button type="button">비통제성경비</button><button type="button">기타경비</button><button type="button">판매관리비</button></div><div class="e-pg-c"></div></section>
+			</div>
+
+			<!-- 원자재 사용량 : 일자별 · 품목별 원료사용량 / 생산량 / 수율 / 불량율 (기존 대시보드 이식) -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12 e-mu" data-corp="0"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">원자재 사용량</h3><p class="text-sub">기준일 포함 최근 7일 · 품목별 원료사용량 · 생산량 · 수율 · 불량율 (단위 : kg · 수율/불량율 %)</p></div><div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div><div class="d-seg e-rtv e-muv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="테이블 보기" title="테이블 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div></div><div class="e-mu-c"></div><div class="e-mu-g" style="display:none"></div></section>
+			</div>
+
+		</div>
+
+		<!-- ===== 참살이(주) : 위젯 배치 영역 (A~D·기존 대시보드 항목을 12칼럼 그리드에 재배치, s3~s12 로 칸 수 지정) ===== -->
+		<div data-content="content">
+			<div class="d-kpis e-kp" data-corp="1"></div>
+
+			<div class="d-grid">
+				<!-- 일별 매출 리스트 : 기준일 선택 · 기준(출고/마감) 라디오 · 실출고일/마감일 탭 (기존 대시보드 기능 동일) -->
+				<section class="dashboardBox d-card s4 e-ds" data-corp="1" data-ui="TabMenu2">
+					<div class="box-head vCenter">
+						<div class="box-title"><h3 class="sizeSmall">일별 매출</h3><p class="text-sub">(단위 : 천원)</p></div>
+						<div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div></div>
+					</div>
+					<div class="e-dsbar">
+						<div class="sort"><em>기준</em><div class="option-box"><label><input type="radio" name="e-sort-1" value="ship" checked><span>출고</span></label><label><input type="radio" name="e-sort-1" value="close"><span>마감</span></label></div></div>
+						<div class="tabs-round"><button type="button" data-content="menu2" class="active">실출고일</button><button type="button" data-content="menu2">마감일</button></div>
+					</div>
+					<div class="e-dst active" data-content="content2"></div>
+					<div class="e-dst" data-content="content2"></div>
+					<p class="d-note e-dsn"></p>
+				</section>
+				<section class="dashboardBox d-card s8 e-rt" data-corp="1"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">월별 매출 · 손익 현황</h3><p class="text-sub">목표 대비 실적 · 누적 달성률 (단위 : 백만원)</p></div><div class="d-seg e-rtv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="리스트 보기" title="리스트 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div><div class="e-rt-c"></div><div class="e-rt-g" style="display:none"></div></section>
+			</div>
+
+			<!-- 매출합계 · 26년 계획 매출 : 그래프 33% + 월별 표 66% -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6 e-rg" data-corp="1"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년도 매출합계</h3><p class="text-sub">2026년 12개월 · 목표 대비 실적과 전년 동월 비교 (단위 : 백만원)</p></div></div><div class="e-rg-c"></div></section>
+				<section class="dashboardBox d-card s6 e-pg" data-corp="1"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년 손익지표</h3><p class="text-sub">항목별 월 금액 (단위 : 백만원)</p></div></div><div class="e-pg-tabs"><button type="button" class="on">원부자재</button><button type="button">직접인건비</button><button type="button">기계가동비</button><button type="button">수선소모품비</button><button type="button">간접인건비</button><button type="button">비통제성경비</button><button type="button">기타경비</button><button type="button">판매관리비</button></div><div class="e-pg-c"></div></section>
+			</div>
+
+			<!-- 원자재 사용량 : 일자별 · 품목별 원료사용량 / 생산량 / 수율 / 불량율 (기존 대시보드 이식) -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12 e-mu" data-corp="1"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">원자재 사용량</h3><p class="text-sub">기준일 포함 최근 7일 · 품목별 원료사용량 · 생산량 · 수율 · 불량율 (단위 : kg · 수율/불량율 %)</p></div><div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div><div class="d-seg e-rtv e-muv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="테이블 보기" title="테이블 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div></div><div class="e-mu-c"></div><div class="e-mu-g" style="display:none"></div></section>
+			</div>
+
+		</div>
+
+		<!-- ===== 콩살이(주) : 위젯 배치 영역 (A~D·기존 대시보드 항목을 12칼럼 그리드에 재배치, s3~s12 로 칸 수 지정) ===== -->
+		<div data-content="content">
+			<div class="d-kpis e-kp" data-corp="2"></div>
+
+			<div class="d-grid">
+				<!-- 일별 매출 리스트 : 기준일 선택 · 기준(출고/마감) 라디오 · 실출고일/마감일 탭 (기존 대시보드 기능 동일) -->
+				<section class="dashboardBox d-card s4 e-ds" data-corp="2" data-ui="TabMenu2">
+					<div class="box-head vCenter">
+						<div class="box-title"><h3 class="sizeSmall">일별 매출</h3><p class="text-sub">(단위 : 천원)</p></div>
+						<div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div></div>
+					</div>
+					<div class="e-dsbar">
+						<div class="sort"><em>기준</em><div class="option-box"><label><input type="radio" name="e-sort-2" value="ship" checked><span>출고</span></label><label><input type="radio" name="e-sort-2" value="close"><span>마감</span></label></div></div>
+						<div class="tabs-round"><button type="button" data-content="menu2" class="active">실출고일</button><button type="button" data-content="menu2">마감일</button></div>
+					</div>
+					<div class="e-dst active" data-content="content2"></div>
+					<div class="e-dst" data-content="content2"></div>
+					<p class="d-note e-dsn"></p>
+				</section>
+				<section class="dashboardBox d-card s8 e-rt" data-corp="2"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">월별 매출 · 손익 현황</h3><p class="text-sub">목표 대비 실적 · 누적 달성률 (단위 : 백만원)</p></div><div class="d-seg e-rtv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="리스트 보기" title="리스트 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div><div class="e-rt-c"></div><div class="e-rt-g" style="display:none"></div></section>
+			</div>
+
+			<!-- 매출합계 · 26년 계획 매출 : 그래프 33% + 월별 표 66% -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6 e-rg" data-corp="2"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년도 매출합계</h3><p class="text-sub">2026년 12개월 · 목표 대비 실적과 전년 동월 비교 (단위 : 백만원)</p></div></div><div class="e-rg-c"></div></section>
+				<section class="dashboardBox d-card s6 e-pg" data-corp="2"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년 손익지표</h3><p class="text-sub">항목별 월 금액 (단위 : 백만원)</p></div></div><div class="e-pg-tabs"><button type="button" class="on">원부자재</button><button type="button">직접인건비</button><button type="button">기계가동비</button><button type="button">수선소모품비</button><button type="button">간접인건비</button><button type="button">비통제성경비</button><button type="button">기타경비</button><button type="button">판매관리비</button></div><div class="e-pg-c"></div></section>
+			</div>
+
+			<!-- 원자재 사용량 : 일자별 · 품목별 원료사용량 / 생산량 / 수율 / 불량율 (기존 대시보드 이식) -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12 e-mu" data-corp="2"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">원자재 사용량</h3><p class="text-sub">기준일 포함 최근 7일 · 품목별 원료사용량 · 생산량 · 수율 · 불량율 (단위 : kg · 수율/불량율 %)</p></div><div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div><div class="d-seg e-rtv e-muv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="테이블 보기" title="테이블 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div></div><div class="e-mu-c"></div><div class="e-mu-g" style="display:none"></div></section>
+			</div>
+
+		</div>
+
+		<!-- ===== 참살이에프에스 : 위젯 배치 영역 (A~D·기존 대시보드 항목을 12칼럼 그리드에 재배치, s3~s12 로 칸 수 지정) ===== -->
+		<div data-content="content">
+			<div class="d-kpis e-kp" data-corp="3"></div>
+
+			<div class="d-grid">
+				<!-- 일별 매출 리스트 : 기준일 선택 · 기준(출고/마감) 라디오 · 실출고일/마감일 탭 (기존 대시보드 기능 동일) -->
+				<section class="dashboardBox d-card s4 e-ds" data-corp="3" data-ui="TabMenu2">
+					<div class="box-head vCenter">
+						<div class="box-title"><h3 class="sizeSmall">일별 매출</h3><p class="text-sub">(단위 : 천원)</p></div>
+						<div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div></div>
+					</div>
+					<div class="e-dsbar">
+						<div class="sort"><em>기준</em><div class="option-box"><label><input type="radio" name="e-sort-3" value="ship" checked><span>출고</span></label><label><input type="radio" name="e-sort-3" value="close"><span>마감</span></label></div></div>
+						<div class="tabs-round"><button type="button" data-content="menu2" class="active">실출고일</button><button type="button" data-content="menu2">마감일</button></div>
+					</div>
+					<div class="e-dst active" data-content="content2"></div>
+					<div class="e-dst" data-content="content2"></div>
+					<p class="d-note e-dsn"></p>
+				</section>
+				<section class="dashboardBox d-card s8 e-rt" data-corp="3"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">월별 매출 · 손익 현황</h3><p class="text-sub">목표 대비 실적 · 누적 달성률 (단위 : 백만원)</p></div><div class="d-seg e-rtv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="리스트 보기" title="리스트 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div><div class="e-rt-c"></div><div class="e-rt-g" style="display:none"></div></section>
+			</div>
+
+			<!-- 매출합계 · 26년 계획 매출 : 그래프 33% + 월별 표 66% -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6 e-rg" data-corp="3"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년도 매출합계</h3><p class="text-sub">2026년 12개월 · 목표 대비 실적과 전년 동월 비교 (단위 : 백만원)</p></div></div><div class="e-rg-c"></div></section>
+				<section class="dashboardBox d-card s6 e-pg" data-corp="3"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">2026년 손익지표</h3><p class="text-sub">항목별 월 금액 (단위 : 백만원)</p></div></div><div class="e-pg-tabs"><button type="button" class="on">원부자재</button><button type="button">직접인건비</button><button type="button">기계가동비</button><button type="button">수선소모품비</button><button type="button">간접인건비</button><button type="button">비통제성경비</button><button type="button">기타경비</button><button type="button">판매관리비</button></div><div class="e-pg-c"></div></section>
+			</div>
+
+			<!-- 원자재 사용량 : 일자별 · 품목별 원료사용량 / 생산량 / 수율 / 불량율 (기존 대시보드 이식) -->
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12 e-mu" data-corp="3"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">원자재 사용량</h3><p class="text-sub">기준일 포함 최근 7일 · 품목별 원료사용량 · 생산량 · 수율 · 불량율 (단위 : kg · 수율/불량율 %)</p></div><div class="box-function"><div class="input-date"><input type="text" class="e-date" value="2026-11-24" maxlength="10" aria-label="기준일"><button class="date-picker" type="button" aria-label="날짜 선택"></button><input type="date" class="e-dnat" min="2026-01-01" max="2026-11-24" tabindex="-1" aria-hidden="true"></div><div class="d-seg e-rtv e-muv" role="group" aria-label="보기 방식"><button type="button" class="on" data-v="list" aria-label="테이블 보기" title="테이블 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button type="button" data-v="chart" aria-label="그래프 보기" title="그래프 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12.5" y="8" width="3" height="10" rx="1"/><rect x="18" y="5" width="2.5" height="13" rx="1"/></svg></button></div></div></div><div class="e-mu-c"></div><div class="e-mu-g" style="display:none"></div></section>
+			</div>
+
+		</div>
+
+	</div>
+</div>
+
+<style>
+	/* ===== 대시보드E — A~D·기존 항목 믹스 보드 (스타일 기반: D타입, 표는 Tables 시스템 .d-ut / .d-bdg) =====
+	   기존 대시보드 컴포넌트 재사용: .dashboard-main / .pageHeader+.tabs-underLine / .dashboardBox / .box-head / .box-title / .text-sub
+	   색: 포인트 #61a630 · 블루 #76adda · 회색 #aeb3ba · 진한 #353d4a · 오류 #e23131 · 글자 #353d4a / 보조 #6d7683 · 구분선 #eaeaea */
+	.dashboard-e { --ink:#353d4a; --sub:#6d7683; --line:#eaeaea; }
+	.dashboard-e .d-grid { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:30px; margin-top:30px; }
+	.dashboard-e .s4 { grid-column:span 4; } .dashboard-e .s5 { grid-column:span 5; } .dashboard-e .s6 { grid-column:span 6; } .dashboard-e .s7 { grid-column:span 7; } .dashboard-e .s8 { grid-column:span 8; } .dashboard-e .s12 { grid-column:span 12; }
+	.dashboard-e .d-card { min-width:0; }
+	.dashboard-e .d-card .box-head { margin-bottom:20px; }
+	.dashboard-e .box-title .text-sub { margin-top:2px; font-size:1.3rem; }
+	.dashboard-e small { font-size:1.2rem; font-weight:400; color:#868686; margin-left:2px; }
+	.dashboard-e .d-note { margin-top:12px; font-size:1.2rem; line-height:18px; color:#868686; }
+	.dashboard-e .d-chart { display:block; width:100%; height:auto; }
+	.dashboard-e select { height:34px; padding:0 30px 0 12px; border:1px solid #e2e2e2; border-radius:17px; background-color:#fff; color:var(--ink); font-size:1.3rem; }
+	/* 공통 필터 바 */
+	/* 필터 바 고정: #content 의 안쪽 여백(--cp)만큼 위로 붙이고, 그 위 14px 은 페이지 배경색으로 덮어 뒤로 지나가는 내용이 보이지 않게 함 */
+	.dashboard-e { --cp:30px; }
+	@media (max-width:1280px) { .dashboard-e { --cp:15px; } }
+	.dashboard-e .d-sticky { position:sticky; top:calc(var(--cp) * -1); z-index:30; margin-top:6px; padding-top:14px; background:#F5F6FA; }
+	.dashboard-e .d-filter { display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; padding:14px 20px; border-radius:10px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+	.dashboard-e .d-fg { display:flex; align-items:center; gap:10px; }
+	.dashboard-e .d-fl { font-size:1.2rem; font-weight:700; color:#868686; }
+	.dashboard-e .d-fr { display:flex; align-items:center; gap:12px; margin-left:auto; }
+	.dashboard-e .d-chips { display:flex; flex-wrap:wrap; gap:6px; }
+	.dashboard-e .d-chips button, .dashboard-e .d-seg button { height:32px; padding:0 14px; border:1px solid #e2e2e2; border-radius:16px; background:#fff; color:var(--sub); font-size:1.3rem; cursor:pointer; }
+	.dashboard-e .d-chips button.on { border-color:#61a630; background:#f2f7f2; color:#4c8225; font-weight:700; }
+	.dashboard-e .d-chips button i { display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; }
+	.dashboard-e .d-seg { display:inline-flex; gap:4px; }
+	.dashboard-e .d-seg button { padding:0 18px; }
+	.dashboard-e .d-seg button.on { border-color:#61a630; background:#61a630; color:#fff; font-weight:700; }
+	.dashboard-e .d-nav { display:flex; align-items:center; gap:6px; }
+	.dashboard-e .d-nav button { height:32px; min-width:32px; padding:0 8px; border:1px solid #e2e2e2; border-radius:16px; background:#fff; color:var(--sub); font-size:1.2rem; cursor:pointer; }
+	.dashboard-e .d-nav button:disabled { opacity:.35; cursor:default; }
+	.dashboard-e .d-nav b { min-width:150px; text-align:center; font-size:1.5rem; font-weight:700; color:var(--ink); }
+	.dashboard-e .d-nav .d-today { padding:0 12px; margin-left:4px; }
+	.dashboard-e .d-btn { height:32px; padding:0 14px; border:1px solid #d5d5d5; border-radius:16px; background:#fff; color:var(--ink); font-size:1.3rem; cursor:pointer; }
+	.dashboard-e .d-btn:hover { border-color:#61a630; color:#4c8225; }
+	/* 섹션 머리말 */
+	.dashboard-e .d-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin-top:28px; }
+	.dashboard-e .d-head h3 { font-size:2.4rem; font-weight:600; }
+	.dashboard-e .d-tools { display:flex; align-items:center; gap:8px; margin-left:auto; }
+	/* KPI */
+	.dashboard-e .d-kpis { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:14px; margin-top:20px; }
+	.dashboard-e .d-kpi { padding:18px 18px 14px; border-radius:12px; background:#fff; min-width:0; }
+	.dashboard-e .d-kl { font-size:1.3rem; font-weight:500; color:#868686; }
+	.dashboard-e .d-kv { margin-top:6px; font-size:2.6rem; font-weight:700; letter-spacing:-.5px; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+	.dashboard-e .d-kv small { font-size:1.3rem; margin-left:3px; }
+	.dashboard-e .d-kd { display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; margin-top:6px; font-size:1.2rem; color:var(--sub); min-height:24px; }
+	.dashboard-e .d-spark { display:block; width:100%; height:34px; margin-top:8px; }
+	.dashboard-e .d-chip { display:inline-block; padding:0 8px; border-radius:6px; font-size:1.2rem; font-weight:500; line-height:2.4rem; background:#f5f5f5; color:#6d7683; white-space:nowrap; }
+	.dashboard-e .d-chip.ok { border-radius:20px; background:#dffff3; color:#1f9d6b; box-shadow:inset 0 0 0 1px #4dd18c; }
+	.dashboard-e .d-chip.bad { background:#ffecec; color:#e23131; }
+	.dashboard-e .d-chip.warn { background:#fff4dc; color:#a56a00; }
+	/* 알림 */
+	.dashboard-e .d-alerts { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; }
+	.dashboard-e .d-alert { display:block; padding:16px 18px; border-radius:10px; background:#fafafa; border:1px solid transparent; color:var(--ink); text-decoration:none; transition:all .15s; }
+	.dashboard-e .d-alert:hover { border-color:#61a630; background:#f2f7f2; }
+	.dashboard-e .d-alert span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-e .d-alert b { display:block; margin-top:6px; font-size:2.8rem; font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-e .d-alert b small { font-size:1.3rem; }
+	.dashboard-e .d-alert.hot { background:#fff6f6; }
+	.dashboard-e .d-alert.hot b { color:#e23131; }
+	.dashboard-e .d-alert.zero b { color:#1f9d6b; }
+	/* 범례 · 요약 */
+	.dashboard-e .d-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-size:1.2rem; color:var(--sub); }
+	.dashboard-e .d-legend i { display:inline-block; width:12px; height:10px; margin-right:6px; border-radius:2px; vertical-align:-1px; }
+	.dashboard-e .d-legend i.ln { width:18px; height:2px; vertical-align:3px; border-radius:0; }
+	.dashboard-e .d-legend i.lt { background:#dfdfdf; } .dashboard-e .d-legend i.gn { background:#61a630; }
+	.dashboard-e .d-legend i.hatch { border:1px solid #61a630; background:repeating-linear-gradient(135deg,#61a630 0 2px,#fff 2px 5px); }
+	.dashboard-e .d-legend i.dashl { width:18px; height:0; border-top:2px dashed #5197ee; background:none; vertical-align:3px; border-radius:0; }
+	.dashboard-e .d-legend i.ds { width:18px; height:0; border-top:2px dashed #868686; background:none; vertical-align:3px; border-radius:0; }
+	/* 하단 누계 — C타입 '올해 브리핑' 하단 타일처럼 박스형 (라이트 톤) */
+	.dashboard-e .d-inline { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px; margin-top:16px; }
+	.dashboard-e .d-inline li { min-width:0; padding:10px 12px 12px; border-radius:8px; background:#f5f6f8; }
+	.dashboard-e .d-inline span { display:block; font-size:1.2rem; line-height:1.35; color:var(--sub); }
+	.dashboard-e .d-inline b { display:block; margin-top:4px; font-size:1.7rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
+	/* 막대 */
+	.dashboard-e .d-bar { position:relative; height:8px; border-radius:4px; background:#dfdfdf; }
+	.dashboard-e .d-bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:#4dd18c; }
+	.dashboard-e .d-bar > i.bl { background:#76adda; } .dashboard-e .d-bar > i.rd { background:#fc7777; } .dashboard-e .d-bar > i.gr { background:#aeb3ba; } .dashboard-e .d-bar > i.yl { background:#f3b83f; }
+	.dashboard-e .d-bar > em { position:absolute; top:-3px; bottom:-3px; width:2px; background:#353d4a; border-radius:1px; }
+	.dashboard-e .d-seg2 { display:flex; height:12px; border-radius:6px; overflow:hidden; background:#dfdfdf; }
+	.dashboard-e .d-seg2 i { display:block; height:100%; }
+	/* 배차 */
+	.dashboard-e .d-st li { display:grid; grid-template-columns:64px 1fr 40px; align-items:center; gap:10px; padding:7px 0; font-size:1.3rem; }
+	.dashboard-e .d-st li b { text-align:right; font-variant-numeric:tabular-nums; }
+	/* 배차 완료율 — 링 게이지(그려지는 모션) + 숫자 카운트업 */
+	.dashboard-e .d-dg { display:flex; align-items:center; gap:16px; margin-bottom:10px; padding:14px 18px; border-radius:12px; background:linear-gradient(135deg,#f4f9f5 0%,#e1f5e8 100%); box-shadow:inset 0 0 0 1px rgba(77,209,140,.28); }
+	.dashboard-e .d-dg svg { flex:none; width:78px; height:78px; overflow:visible; }
+	.dashboard-e .d-dg .arc { stroke-dasharray:var(--c); stroke-dashoffset:var(--c); animation:dArc 1.1s cubic-bezier(.22,.8,.3,1) .1s forwards; filter:drop-shadow(0 0 4px rgba(47,179,109,.45)); }
+	@keyframes dArc { to { stroke-dashoffset:var(--o); } }
+	@media (prefers-reduced-motion:reduce) { .dashboard-e .d-dg .arc { animation:none; stroke-dashoffset:var(--o); } }
+	.dashboard-e .d-dgt span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-e .d-dgt strong { display:block; margin-top:2px; font-size:3.4rem; font-weight:700; line-height:1.1; letter-spacing:-.5px; color:#1b7f4b; font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(77,209,140,.35); }
+	.dashboard-e .d-dgt em { display:block; margin-top:4px; font-style:normal; font-size:1.2rem; color:var(--sub); }
+	.dashboard-e .d-dgt em b { color:#e23131; }
+	/* 표 */
+	.dashboard-e .d-tbl { width:100%; border-collapse:collapse; font-size:1.3rem; font-variant-numeric:tabular-nums; }
+	.dashboard-e .d-tbl th, .dashboard-e .d-tbl td { padding:10px 10px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+	.dashboard-e .d-tbl th { font-weight:600; color:#868686; background:#fafafa; }
+	.dashboard-e .d-tbl th:first-child, .dashboard-e .d-tbl td:first-child { text-align:left; }
+	.dashboard-e .d-tbl td:first-child { font-weight:600; color:var(--ink); }
+	.dashboard-e .d-tbl tr.tot td { background:#fafafa; font-weight:700; }
+	.dashboard-e .d-tbl td small { display:block; margin:2px 0 0; }
+	.dashboard-e .d-tbl .up { color:#1f9d6b; } .dashboard-e .d-tbl .dn { color:#e23131; }
+	.dashboard-e .d-tbl td.lt, .dashboard-e .d-tbl th.lt { text-align:left; }
+	.dashboard-e .d-tbl .w-bar { width:140px; }
+	.dashboard-e .d-tbl th.col-on { background:#f2f7f2; color:#4c8225; }
+	.dashboard-e .d-tbl td.col-on { background:#fbfdfb; }
+	.dashboard-e .d-scroll { overflow-x:auto; }
+	/* Tables (Community) 시스템 — 테이블 + 상태 배지
+	   테이블: 흰 배경 · 1px #eaecf0 · r8 / 헤더 h44 #fcfcfd, 12/18 Medium #667085 / 셀 h44, 14/20 Regular #667085, 강조 Medium #101828, 구분선 #eaecf0
+	   배지: pill r16, 패딩 2/8/2/6, 점 6px, 12/18 Medium — Active(green) · Inactive(gray) · Blue / 오류·경고는 같은 토큰 계열(#fef3f2·#fffaeb) */
+	.dashboard-e .d-ut { overflow-x:auto; background:#fff; border:1px solid #eaecf0; border-radius:8px; }
+	.dashboard-e .d-ut table { width:100%; border-collapse:collapse; }
+	.dashboard-e .d-ut th { padding:12px 16px; background:#fcfcfd; border-bottom:1px solid #eaecf0; text-align:left; font-size:1.2rem; line-height:18px; font-weight:500; color:#667085; white-space:nowrap; }
+	.dashboard-e .d-ut td { padding:12px 16px; border-bottom:1px solid #eaecf0; text-align:left; font-size:1.4rem; line-height:20px; font-weight:400; color:#667085; white-space:nowrap; }
+	.dashboard-e .d-ut td { vertical-align:middle; }
+	.dashboard-e .d-ut td.bd { padding-top:11px; padding-bottom:11px; line-height:0; }
+	.dashboard-e .d-ut td:first-child { font-weight:500; color:#101828; }
+	.dashboard-e .d-ut td b { font-weight:600; color:#101828; }
+	.dashboard-e .d-ut td small.in { display:inline; margin-left:4px; }
+	.dashboard-e .d-ut td small { display:block; margin:0; font-size:1.2rem; font-weight:400; color:#868686; }
+	.dashboard-e .d-ut td small.up, .dashboard-e .d-ut td span.up, .dashboard-e .d-ut td .up { color:#1f9d6b; }
+	.dashboard-e .d-ut td small.dn, .dashboard-e .d-ut td span.dn, .dashboard-e .d-ut td .dn { color:#e23131; }
+	.dashboard-e .d-ut th.col-on { background:#f2f7f2; color:#4c8225; }
+	.dashboard-e .d-ut td.col-on { background:#fbfdfb; }
+	.dashboard-e .d-ut tr.tot td { background:#fcfcfd; font-weight:500; color:#101828; }
+	.dashboard-e .d-ut tbody tr:last-child td { border-bottom:0; }
+	.dashboard-e .d-cb { display:flex; align-items:center; gap:10px; }
+	.dashboard-e .d-cb .d-bar { flex:none; }
+	.dashboard-e .d-cb span { font-weight:500; color:#344054; font-variant-numeric:tabular-nums; }
+	.dashboard-e .d-sh { margin:18px 0 8px; font-size:1.3rem; font-weight:700; color:var(--ink); }
+	.dashboard-e .d-sh small { display:inline; margin-left:6px; font-size:1.2rem; font-weight:400; color:#868686; }
+	.dashboard-e .d-ut tr:last-child td { border-bottom:0; }
+	.dashboard-e .d-ut td.pri { font-weight:500; color:#101828; }
+	.dashboard-e .d-ut td.sec { font-weight:500; color:#344054; }
+	.dashboard-e .d-ut td.emp { padding:28px 16px; text-align:center; }
+	.dashboard-e .d-bdg { display:inline-flex; align-items:center; gap:6px; padding:2px 8px 2px 6px; border-radius:16px; font-size:1.2rem; line-height:18px; font-weight:500; white-space:nowrap; background:#f2f4f7; color:#364254; }
+	.dashboard-e .d-bdg i { flex:none; width:6px; height:6px; border-radius:50%; background:#6c778b; }
+	.dashboard-e .d-bdg.ok { background:#ecfdf3; color:#037847; } .dashboard-e .d-bdg.ok i { background:#14ba6d; }
+	.dashboard-e .d-bdg.gray { background:#f2f4f7; color:#364254; } .dashboard-e .d-bdg.gray i { background:#6c778b; }
+	.dashboard-e .d-bdg.blue { background:#f7faff; color:#0070ff; } .dashboard-e .d-bdg.blue i { background:#0070ff; }
+	.dashboard-e .d-bdg.warn { background:#fffaeb; color:#b54708; } .dashboard-e .d-bdg.warn i { background:#f79009; }
+	.dashboard-e .d-bdg.err { background:#fef3f2; color:#b42318; } .dashboard-e .d-bdg.err i { background:#f04438; }
+	/* 순위 리스트 */
+	.dashboard-e .d-rank li { display:flex; align-items:flex-start; gap:12px; padding:11px 0; border-top:1px solid var(--line); }
+	.dashboard-e .d-rank li:first-child { padding-top:0; border-top:0; }
+	.dashboard-e .d-rk { flex:none; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:#f2f7f2; font-size:1.2rem; font-weight:700; color:#4c8225; }
+	.dashboard-e .d-rb { flex:1; min-width:0; }
+	.dashboard-e .d-rt { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:1.4rem; }
+	.dashboard-e .d-rt span { font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-e .d-rs { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; font-size:1.2rem; color:var(--sub); }
+	/* 수불 요약 */
+	.dashboard-e .d-bal { display:flex; align-items:stretch; gap:10px; }
+	.dashboard-e .d-bal > div { flex:1; padding:16px 18px; border-radius:10px; background:#fafafa; min-width:0; }
+	.dashboard-e .d-bal > div.res { background:#f2f7f2; }
+	.dashboard-e .d-bal span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-e .d-bal b { display:block; margin-top:6px; font-size:2.4rem; font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-e .d-bal b small { font-size:1.3rem; }
+	.dashboard-e .d-bal > em { flex:none; align-self:center; font-style:normal; font-size:2rem; font-weight:700; color:#aeb3ba; }
+	/* 법인 구성 */
+	.dashboard-e .d-mix { padding:14px 16px; margin-bottom:10px; border-radius:10px; background:#fafafa; }
+	.dashboard-e .d-mix:last-child { margin-bottom:0; }
+	.dashboard-e .d-mix h4 { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:1.4rem; font-weight:700; }
+	.dashboard-e .d-mix h4 i { width:10px; height:10px; border-radius:50%; }
+	.dashboard-e .d-mix p { margin-top:8px; font-size:1.2rem; line-height:1.6; color:var(--sub); }
+	.dashboard-e .d-mix p b { color:var(--ink); }
+	.dashboard-e .d-empty { padding:36px 0; text-align:center; color:#868686; font-size:1.3rem; }
+	@media (max-width:1240px) { .dashboard-e .d-kpis { grid-template-columns:repeat(4, minmax(0,1fr)); } .dashboard-e .d-alerts { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+	@media (max-width:1280px) { .dashboard-e .s4, .dashboard-e .s5, .dashboard-e .s6, .dashboard-e .s7, .dashboard-e .s8 { grid-column:span 12; } .dashboard-e .d-bal { flex-wrap:wrap; } }
+	/* 매출합계 KPI — C타입 핵심 지표 형식 (.d-kpi) */
+	.dashboard-e .d-kpis { grid-template-columns:repeat(4, minmax(0,1fr)); }
+	.dashboard-e .d-kpi.w2 { grid-column:span 2; padding:18px 20px 16px; }
+	.dashboard-e .d-kv { font-size:2.8rem; }
+	.dashboard-e .d-ks { color:#868686; }
+	.dashboard-e .d-kd { gap:4px 8px; margin-top:8px; }
+	.dashboard-e .d-pg { position:relative; height:6px; margin-top:12px; border-radius:3px; background:#dfdfdf; }
+	.dashboard-e .d-pg i { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:#4dd18c; }
+	@media (max-width:1280px) { .dashboard-e .d-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+	/* 매출합계·경상이익 KPI — 연 누계 + 이번달 목표 / 달성률(통일 UI) · 목표 진도 / 올라가는 모션 */
+	.dashboard-e .d-kpi.e-kc { position:relative; box-sizing:border-box; display:flex; flex-direction:column; min-height:176px; padding:14px 26px 16px 30px; border-radius:14px; overflow:hidden; background:linear-gradient(135deg,#fff 0%,var(--kt) 160%); box-shadow:inset 0 0 0 1px var(--kb), 0 2px 10px rgba(16,24,40,.05); }
+	.dashboard-e .e-kc::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--ka); }
+	.dashboard-e .e-kc.rev { --ka:#61a630; --kt:#f3f9ed; --kb:#d9e9c9; }
+	.dashboard-e .e-kc.pro { --ka:#f3b83f; --kt:#fef8e9; --kb:#f4e2b8; }
+	.dashboard-e .e-kch { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+	.dashboard-e .e-kch .d-kl { font-size:1.5rem; font-weight:700; color:var(--ink); }
+	.dashboard-e .e-kch i { width:10px; height:10px; border-radius:50%; background:var(--ka); }
+	.dashboard-e .e-kch em { margin-left:auto; font-size:1.2rem; font-style:normal; color:#868686; }
+	.dashboard-e .e-kcg { flex:1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 30px; }
+	.dashboard-e .e-kcp { min-width:0; display:flex; flex-direction:column; }
+	.dashboard-e .e-kcp + .e-kcp { padding-left:30px; border-left:1px dashed rgba(16,24,40,.14); }
+	.dashboard-e .e-kct { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+	.dashboard-e .e-kcn { font-size:1.3rem; font-weight:600; color:#4b5563; line-height:1.3; }
+	.dashboard-e .e-kcn small { display:block; margin-top:2px; font-size:1.1rem; font-weight:400; color:#868686; }
+	.dashboard-e .e-rate { display:inline-flex; align-items:baseline; gap:2px; font-weight:800; line-height:1; white-space:nowrap; color:var(--sc); font-variant-numeric:tabular-nums; }
+	.dashboard-e .e-rate i { margin-right:5px; font-size:1.1rem; font-style:normal; font-weight:500; color:#868686; }
+	.dashboard-e .e-rate b { font-size:2.6rem; letter-spacing:-.5px; }
+	.dashboard-e .e-rate small { font-size:1.5rem; font-weight:700; }
+	.dashboard-e .e-kcv { margin-top:4px; white-space:nowrap; }
+	.dashboard-e .e-kcv b { font-size:2.8rem; font-weight:700; letter-spacing:-.5px; color:var(--ink); font-variant-numeric:tabular-nums; }
+	.dashboard-e .e-kcv small { margin-left:4px; font-size:1.3rem; color:#6d7683; }
+	.dashboard-e .e-bar { position:relative; height:10px; margin:8px 0 6px; border-radius:5px; background:rgba(16,24,40,.09); }
+	.dashboard-e .e-bar .e-fill { position:absolute; left:0; top:0; bottom:0; width:0; border-radius:5px; background:var(--sc); }
+	.dashboard-e .e-bar em { position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:1px; background:#353d4a; }
+	.dashboard-e .e-kcf { display:flex; justify-content:space-between; gap:8px; font-size:1.2rem; color:#6d7683; white-space:nowrap; }
+	.dashboard-e .e-kcf b { font-weight:700; color:#353d4a; font-variant-numeric:tabular-nums; }
+	.dashboard-e .e-st-ok { --sc:#1f9d6b; } .dashboard-e .e-st-warn { --sc:#c98400; } .dashboard-e .e-st-bad { --sc:#e23131; }
+	.dashboard-e .e-st-ok .e-fill { background:linear-gradient(90deg,#7fe3b4,#2fbf85); } .dashboard-e .e-st-warn .e-fill { background:linear-gradient(90deg,#f8d77f,#f3b83f); } .dashboard-e .e-st-bad .e-fill { background:linear-gradient(90deg,#ffb3b3,#fc7777); }
+	@media (max-width:1000px) { .dashboard-e .e-kcg { grid-template-columns:minmax(0,1fr); gap:16px 0; } .dashboard-e .e-kcp + .e-kcp { padding-left:0; border-left:0; padding-top:14px; border-top:1px dashed rgba(16,24,40,.14); } }
+	@media (prefers-reduced-motion: reduce) { .dashboard-e .e-bar .e-fill { transition:none; } }
+	/* 상단 대시보드 타이틀 + 전체·법인 탭 — E타입 위젯(손익지표 탭·칩)과 같은 테두리 알약 버튼 */
+	.dashboard-e .e-title { margin-top:4px; }
+	.dashboard-e .pageHeader { margin-top:16px; }
+	.dashboard-e .tabs-underLine { align-items:flex-end; }
+	.dashboard-e .tabs-underLine:after { display:none; }
+	.dashboard-e .pageHeader .tabs-underLine .date { height:32px; margin-top:0; line-height:32px; }
+	.dashboard-e .tabs-underLine .tab-items { --ix:5px; --iw:0px; position:relative; gap:4px; padding:5px; overflow:visible; border-radius:16px; border:1px solid #e2e2e2; background:#fff; box-shadow:0 2px 10px rgba(16,24,40,.05); }
+	/* 활성 탭 배경 : 탭 사이를 이동하는 인디케이터 (JS가 --ix, --iw 갱신) */
+	.dashboard-e .tabs-underLine .tab-items::before { content:''; position:absolute; left:0; top:5px; z-index:0; width:var(--iw); height:46px; border-radius:12px; background:#61a630; box-shadow:0 3px 10px rgba(97,166,48,.38); transform:translateX(var(--ix)); pointer-events:none; }
+	.dashboard-e .tabs-underLine .tab-items.ready::before { transition:transform .38s cubic-bezier(.4,0,.2,1), width .38s cubic-bezier(.4,0,.2,1); }
+	.dashboard-e .tabs-underLine .tab-items > button { position:relative; z-index:1; height:46px; padding:0 28px; border:0; border-radius:12px; background:transparent; font-size:1.5rem; font-weight:600; line-height:46px; color:#6d7683; transition:color .25s; }
+	.dashboard-e .tabs-underLine .tab-items > button::after { display:none; }
+	.dashboard-e .tabs-underLine .tab-items > button:hover { color:#4c8225; }
+	.dashboard-e .tabs-underLine .tab-items > button.active, .dashboard-e .tabs-underLine .tab-items > button.active:hover { background:transparent; color:#fff; }
+	@media (prefers-reduced-motion: reduce) { .dashboard-e .tabs-underLine .tab-items.ready::before { transition:none; } }
+	/* 상단 기준일 옆 새로고침 버튼 */
+	.dashboard-e .e-refresh { position:relative; z-index:10; flex:none; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; margin:0 0 0 8px; box-sizing:border-box; border:1px solid #e2e2e2; border-radius:50%; color:#6d7683; background:#fff; cursor:pointer; transition:color .15s, border-color .15s; }
+	.dashboard-e .e-refresh:hover { color:#4c8225; border-color:#61a630; }
+	.dashboard-e .e-refresh:focus-visible { outline:2px solid #61a630; outline-offset:2px; }
+	.dashboard-e .e-refresh svg { display:block; }
+	.dashboard-e .e-refresh.spin svg { animation:e-spin .7s linear infinite; }
+	@keyframes e-spin { to { transform:rotate(360deg); } }
+	/* 일별 매출 리스트 */
+	.dashboard-e .e-ds .box-function { display:flex; align-items:center; gap:8px; }
+	.dashboard-e .e-ds .input-date { position:relative; width:124px; }
+	.dashboard-e .e-ds .input-date input.e-date { width:100%; height:34px; padding:0 36px 0 12px; border:1px solid #e2e2e2; border-radius:17px; font-size:1.3rem; color:var(--ink); }
+	.dashboard-e .e-ds .input-date .date-picker { right:3px; top:3px; bottom:3px; width:28px; border-radius:50%; }
+	.dashboard-e .e-ds .input-date input.e-dnat { position:absolute; right:0; bottom:0; width:30px; height:1px; padding:0; border:0; opacity:0; pointer-events:none; }
+	.dashboard-e .e-dsbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+	.dashboard-e .e-dsbar .sort { display:flex; align-items:center; gap:8px; }
+	.dashboard-e .e-dsbar .sort em { font-size:1.3rem; font-style:normal; font-weight:700; color:var(--ink); }
+	.dashboard-e .e-dsbar .option-box label + label { margin-left:12px; }
+	.dashboard-e .e-dsbar .tabs-round { display:inline-flex; padding:3px; border-radius:17px; background:#f2f4f7; font-size:0; }
+	.dashboard-e .e-dsbar .tabs-round button { height:28px; padding:0 14px; border-radius:14px; background:transparent; color:var(--sub); font-size:1.3rem; cursor:pointer; }
+	.dashboard-e .e-dsbar .tabs-round button + button { margin-left:2px; }
+	.dashboard-e .e-dsbar .tabs-round button.active { background:#fff; color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(16,24,40,.12); }
+	.dashboard-e .d-ut th.r, .dashboard-e .d-ut td.r { text-align:right; }
+	.dashboard-e .d-ut tbody tr.sel td { background:#f7fbf7; }
+	.dashboard-e .d-ut tbody tr.sel td:first-child { box-shadow:inset 3px 0 0 #61a630; }
+	/* 매출합계 그래프(33%) + 월별 표(66%) */
+	.dashboard-e .e-rg .d-legend { margin-top:8px; }
+	.dashboard-e .e-rv { overflow-x:auto; }
+	.dashboard-e .e-rv th, .dashboard-e .e-rv td { padding:11px 8px; font-size:1.2rem; }
+	.dashboard-e .e-rv th:first-child, .dashboard-e .e-rv td:first-child { position:sticky; left:0; z-index:1; padding-left:14px; background:#fff; }
+	.dashboard-e .e-rv th:first-child { background:#fcfcfd; }
+	.dashboard-e .e-rv th.r, .dashboard-e .e-rv td.r { padding-right:10px; }
+	.dashboard-e .e-rv tr.grp td { border-top:2px solid #eaecf0; }
+	.dashboard-e .e-rv td.bd { padding:9px 6px 9px 8px; }
+	.dashboard-e .e-rv td.na { color:#c4c9d1; }
+	.dashboard-e .e-rv td.tt, .dashboard-e .e-rv th.tt { background:#fbfdfb; }
+	.dashboard-e .e-rv th.tt { background:#f2f7f2; color:#4c8225; }
+	/* 그래프 보기 : 마우스 오버한 월 강조 */
+	.dashboard-e .e-rt-g .eb { fill:#eef5e8; opacity:0; pointer-events:none; transition:opacity .12s; }
+	.dashboard-e .e-rt-g .eb.on { opacity:1; }
+	.dashboard-e .e-rt-g .ml.on { font-weight:700; fill:#3d6d1c; }
+	.dashboard-e .e-rt-g .mt { opacity:0; pointer-events:none; } .dashboard-e .e-rt-g .mt.on { opacity:1; }
+	.dashboard-e .e-rt-g .eh { fill:transparent; cursor:crosshair; }
+	/* 마우스 오버한 월(열) 하이라이트 */
+	.dashboard-e .e-rv td.hl { background:#f2f7f2; }
+	.dashboard-e .e-rv td.hl.cur { background:#e2efd5; }
+	.dashboard-e .e-rv th.hl { background:#e2efd5; color:#3d6d1c; font-weight:700; box-shadow:inset 0 3px 0 #61a630; }
+	.dashboard-e .d-bdg.sm { padding:1px 6px; font-size:1.1rem; line-height:16px; }
+	.dashboard-e .d-bdg.sm i { display:none; }
+	/* 월별 현황 보기 전환 */
+	.dashboard-e .e-rtv button { display:inline-flex; align-items:center; justify-content:center; width:38px; height:32px; padding:0; line-height:1; }
+	.dashboard-e .e-rtv button svg { display:block; }
+	.dashboard-e .e-rt-g { display:flex; flex-direction:column; gap:14px; }
+	.dashboard-e .e-rgh { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:2px; }
+	.dashboard-e .e-rgh .d-sh { margin:0; }
+	.dashboard-e .e-rgh .d-legend { margin-top:0; }
+	/* 2026년 손익지표 (항목 탭 + 라인 차트) */
+	.dashboard-e .e-pg-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+	.dashboard-e .e-pg-tabs button { height:28px; padding:0 12px; border:1px solid #e2e2e2; border-radius:14px; background:#fff; color:var(--sub); font-size:1.2rem; cursor:pointer; }
+	.dashboard-e .e-pg-tabs button:hover { border-color:#61a630; color:#4c8225; }
+	.dashboard-e .e-pg-tabs button.on { border-color:#61a630; background:#61a630; color:#fff; font-weight:700; }
+	/* 원자재 사용량 */
+	.dashboard-e .e-mu .box-function { display:flex; align-items:center; gap:10px; }
+	.dashboard-e .e-mu .input-date { position:relative; width:124px; }
+	.dashboard-e .e-mu .input-date input.e-date { width:100%; height:34px; padding:0 36px 0 12px; border:1px solid #e2e2e2; border-radius:17px; font-size:1.3rem; color:var(--ink); }
+	.dashboard-e .e-mu .input-date .date-picker { right:3px; top:3px; bottom:3px; width:28px; border-radius:50%; }
+	.dashboard-e .e-mu .input-date input.e-dnat { position:absolute; right:0; bottom:0; width:30px; height:1px; padding:0; border:0; opacity:0; pointer-events:none; }
+	.dashboard-e .e-mu .d-ut td.fc, .dashboard-e .e-mu .d-ut th.fc { position:sticky; left:0; z-index:1; background:#fff; box-shadow:1px 0 0 #eaecf0; }
+	.dashboard-e .e-mu .d-ut th.fc { background:#fcfcfd; }
+	.dashboard-e .e-mu .d-ut tr.tot td.fc { background:#fcfcfd; }
+	/* 일자별 행 마우스 오버 하이라이트 (합계 행 제외) */
+	.dashboard-e .e-mu .d-ut tbody tr:not(.tot) td { transition:background-color .12s; }
+	.dashboard-e .e-mu .d-ut tbody tr:not(.tot):hover td { background:#f2f7f2; }
+	.dashboard-e .e-mu .d-ut tbody tr:not(.tot):hover td.fc { background:#e2efd5; color:#3d6d1c; box-shadow:inset 3px 0 0 #61a630, 1px 0 0 #eaecf0; }
+	.dashboard-e .e-mu .e-mug-w { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:30px; }
+	@media (max-width:1280px) { .dashboard-e .e-mu .e-mug-w { grid-template-columns:minmax(0,1fr); } }
+	.dashboard-e .e-mu .d-ut th.g { text-align:center; color:#344054; background:#f9fafb; }
+	.dashboard-e .e-mu .d-ut th.gl, .dashboard-e .e-mu .d-ut td.gl { border-left:1px solid #eaecf0; }
+	.dashboard-e .e-mu .d-ut th.r, .dashboard-e .e-mu .d-ut td.r { text-align:right; }
+	.dashboard-e .e-mu .d-ut thead tr:first-child th { border-bottom:1px solid #eaecf0; }
+	.dashboard-e .e-mu .d-ut thead tr:last-child th { background:#fcfcfd; }
+	.dashboard-e .e-mu .d-ut td { padding:11px 14px; }
+	.dashboard-e .e-mu .d-ut td.bd { padding:9px 14px; text-align:right; }
+	.dashboard-e .e-mu .d-ut tr.tot td { border-top:1px solid #d0d5dd; }
+	.dashboard-e .e-mu .d-ut tr.tot td.bd { padding:9px 14px; }
+</style>
+<script>
+$(function(){
+	// LNB: 대시보드 메뉴 (outline/lnb_dashboard.html)
+	$('#lnb .lnb-wrap').load('outline/lnb_dashboard.html');
+	setTimeout(function(){ $('#lnb .lnb-dashboard-e').addClass('active'); }, 100);
+	var t = new Date(2026, 10, 24); // 기준일(샘플): 2026-11-24
+	// 라인 그래프용 부드러운 곡선 (단조 3차 보간 — 점을 그대로 지나며 값 사이에서 출렁이지 않음). p = [[x,y], ...]
+	function eCurve(p){
+		var n=p.length, dx=[], dy=[], m=[], i, d;
+		if(n<2) return '';
+		for(i=0;i<n-1;i++){ dx[i]=p[i+1][0]-p[i][0]; dy[i]=(p[i+1][1]-p[i][1])/dx[i]; }
+		m[0]=dy[0]; m[n-1]=dy[n-2];
+		for(i=1;i<n-1;i++) m[i]=dy[i-1]*dy[i]<=0?0:(dy[i-1]+dy[i])/2;
+		for(i=0;i<n-1;i++){
+			if(dy[i]===0){ m[i]=0; m[i+1]=0; continue; }
+			var a=m[i]/dy[i], b=m[i+1]/dy[i], s=a*a+b*b;
+			if(s>9){ var k=3/Math.sqrt(s); m[i]=k*a*dy[i]; m[i+1]=k*b*dy[i]; }
+		}
+		d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
+		for(i=0;i<n-1;i++){ var h=dx[i]/3; d+=' C'+(p[i][0]+h).toFixed(1)+','+(p[i][1]+m[i]*h).toFixed(1)+' '+(p[i+1][0]-h).toFixed(1)+','+(p[i+1][1]-m[i+1]*h).toFixed(1)+' '+p[i+1][0].toFixed(1)+','+p[i+1][1].toFixed(1); }
+		return d;
+	}
+	// ===== 일별 매출 리스트 (E) =====
+	(function(){
+		var TODAY=new Date(2026,10,24), FIRST=new Date(2026,0,1);
+		var TG=[4878,4304,4877,5120,5495,5959,6479,6534,6219,6086,5869,6138];  // 월별 매출목표(천원) — 일 목표 기준(기존 대시보드 표)
+		var SHARE=[.46,.31,.23], WD=['일','월','화','수','목','금','토'];
+		function hs(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0)/4294967295; }
+		function pad(n){ return (n<10?'0':'')+n; }
+		function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+		function parse(v){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if(!m) return null; var d=new Date(+m[1],+m[2]-1,+m[3]); return (d.getMonth()===+m[2]-1)?d:null; }
+		function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+		// 일 매출/목표 (corp 0=전체는 3개 법인 합) — basis: 출고/마감, kind: 실출고일/마감일
+		function day(corp,d,basis,kind){
+			var tg=TG[d.getMonth()], v=0, t=0, c, f;
+			for(c=0;c<3;c++){ if(corp!==0 && corp!==c+1) continue; f=.86+.28*hs([c,ymd(d),basis,kind].join('|')); v+=Math.round(tg*SHARE[c]*f); t+=tg*SHARE[c]; }
+			return {v:v, t:t};
+		}
+		function work(d){ return d.getDay()!==0; }
+		function rows(corp,date,basis,kind){
+			var out=[], d=new Date(date), cum, c, x;
+			while(out.length<7 && d>=FIRST){
+				if(work(d)){
+					cum=0; c=new Date(d.getFullYear(),d.getMonth(),1);
+					for(; c<=d; c.setDate(c.getDate()+1)) if(work(c)) cum+=day(corp,c,basis,kind).v;
+					x=day(corp,d,basis,kind); out.push({d:new Date(d), v:x.v, cum:cum, p:x.v/x.t*100});
+				}
+				d.setDate(d.getDate()-1);
+			}
+			return out;
+		}
+		function table(rs,sel){
+			var h='<div class="d-ut"><table><thead><tr><th>날짜</th><th class="r">일매출</th><th class="r">누적매출</th><th>달성율</th></tr></thead><tbody>';
+			rs.forEach(function(r){
+				var st=r.p>=100?'ok':(r.p>=95?'warn':'err');
+				h+='<tr'+(ymd(r.d)===sel?' class="sel"':'')+'><td>'+ymd(r.d)+'<small class="in">('+WD[r.d.getDay()]+')</small></td><td class="r"><b>'+fmt(r.v)+'</b></td><td class="r">'+fmt(r.cum)+'</td><td class="bd"><span class="d-bdg '+st+'"><i></i>'+r.p.toFixed(1)+'%</span></td></tr>';
+			});
+			return h+'</tbody></table></div>';
+		}
+		$('.e-ds').each(function(){
+			var $c=$(this), corp=+$c.data('corp'), $in=$c.find('.e-date'), $nat=$c.find('.e-dnat'), cur=new Date(TODAY);
+			function render(){
+				var basis=$c.find('input[type=radio]:checked').val(), sel=ymd(cur);
+				$in.val(sel);
+				$c.find('.e-dst').each(function(i){ $(this).html(table(rows(corp,cur,basis,i),sel)); });
+				$c.find('.e-dsn').text('기준일 '+sel+' 이전 영업일 7일 (일요일 제외) · 기준 '+(basis==='ship'?'출고':'마감')+' · 누적 = 해당 월 1일부터');
+			}
+			function setDate(d){ if(!d){ $in.val(ymd(cur)); return; } if(d>TODAY) d=new Date(TODAY); if(d<FIRST) d=new Date(FIRST); cur=d; render(); }
+			$in.on('change', function(){ setDate(parse($.trim($in.val()))); }).on('keydown', function(e){ if(e.which===13){ e.preventDefault(); setDate(parse($.trim($in.val()))); } });
+			$c.find('.date-picker').on('click', function(){ $nat.val(ymd(cur)); try{ $nat[0].showPicker(); }catch(err){ $nat.css('pointer-events','auto').trigger('focus').trigger('click'); } });
+			$nat.on('change', function(){ setDate(parse($nat.val())); });
+			$c.find('input[type=radio]').on('change', render);
+			render();
+		});
+	})();
+	// ===== 매출합계 · 26년 계획 매출 (E) — 그래프: D타입 '입고·생산·출고 흐름' 콤보 차트 형식 =====
+	(function(){
+		// 개발 사이트 대시보드(꿈꾸는콩 탭) 기준 월별 값 — 단위 천원
+		var T=[2455077,2333572,2378152,2280336,2354680,2251847,2225571,2216964,2166303,2214511,1987036,2051151];   // 매출목표
+		var A=[2399431,1950208,2235348,2074738,2074786,2029590,2129123,2416823,1972780,2148076,1596385];                               // 매출실적 (1~11월, 11월은 24일 기준 집계 중)
+		var PT=[164066,195267,207120,165189,178482,142589,151503,124217,158437,204898,166255,153308];                   // 손익목표
+		var PA=[234008,87685,64866,63640,80025,72928,89632,163279,83972,92204,63177];                                                    // 손익현황 (1~11월, 11월은 집계 중)
+		var SH=[.46,.31,.23], CUR=10;
+		var PY=A.map(function(v,i){ return Math.round((i===CUR?T[i]:v)/(1.02+.08*(((i*37+11)%17)/16))); }).concat([Math.round(T[11]/1.05)]);   // 전년 동월 매출 (더미, 천원)
+		function hs(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0)/4294967295; }
+		function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+		function mm(n){ return fmt(n/1000); }                      // 천원 → 백만원
+		function sum(a){ return a.reduce(function(x,y){ return x+(y||0); },0); }
+		// 법인별 분할: 0=전체(원본), 1·2 = 비중×변동, 3 = 나머지(합계 일치)
+		function split(arr,corp,key){
+			if(corp===0) return arr.slice();
+			var part=function(c){ return arr.map(function(v,i){ return Math.round(v*SH[c]*(c===2?1:(.97+.06*hs([key,c,i].join('|'))))); }); };
+			if(corp<3) return part(corp-1);
+			var a=part(0), b=part(1); return arr.map(function(v,i){ return v-a[i]-b[i]; });
+		}
+		function niceStep(x){ var p=Math.pow(10,Math.floor(Math.log10(x))), n=x/p, st=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10; return st*p; }
+		function avg(a){ return a.length?sum(a)/a.length:0; }
+		// C타입 '월별 매출 목표·실적' 스타일 — 목표(회색)·실적(녹색) 짝막대, 이번 달 빗금+진행 중 강조, 월 달성률 행, 전년 동월 점선
+		var cid=0;
+		function chartC(t,a,py,aria){
+			var W=640,H=276,pl=46,pr=14,pt=28,base=216,n=12,cw=W-pl-pr,ch=base-pt,slot=cw/n,i,g=[],hi=0,id='eCh'+(cid++);
+			t.concat(a,py).forEach(function(v){ if(v>hi) hi=v; });
+			var st=niceStep(hi/1000/5), mx=st*Math.ceil(hi/1000/st-1e-9);
+			function Y(v){ return base-ch*(v/1000/mx); }
+			function X(k){ return pl+slot*(k+.5); }
+			g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(aria||'월별 매출 목표와 실적, 전년 동월 비교')+'"><defs><pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#61a630" stroke-width="2"/></pattern></defs>');
+			for(i=0;i<=Math.round(mx/st);i++){ var tv=st*i, y=base-ch*(tv/mx); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eaeaea"/><text x="'+(pl-8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#6d7683">'+fmt(tv)+'</text>'); }
+			g.push('<rect x="'+(X(CUR)-22.2).toFixed(1)+'" y="14" width="44.3" height="'+(base-14)+'" rx="6" fill="#f2f7f2"/><text x="'+X(CUR).toFixed(1)+'" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#353d4a">진행 중</text>');
+			for(i=0;i<n;i++){
+				var cx=X(i);
+				g.push('<rect x="'+(cx-16).toFixed(1)+'" y="'+Y(t[i]).toFixed(1)+'" width="14" height="'+(base-Y(t[i])).toFixed(1)+'" rx="'+Math.min(7,(base-Y(t[i]))/2).toFixed(1)+'" fill="#dfdfdf"><title>'+(i+1)+'월 · 목표 '+mm(t[i])+'</title></rect>');
+				if(i<a.length){
+					g.push('<rect x="'+(cx+2).toFixed(1)+'" y="'+Y(a[i]).toFixed(1)+'" width="14" height="'+(base-Y(a[i])).toFixed(1)+'" rx="'+Math.min(7,(base-Y(a[i]))/2).toFixed(1)+'" fill="'+(i===CUR?'url(#'+id+')" stroke="#353d4a" stroke-width="1.2':'#61a630')+'"><title>'+(i+1)+'월 · 실적 '+mm(a[i])+'</title></rect><text x="'+(cx+9).toFixed(1)+'" y="'+(Y(a[i])-4).toFixed(1)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="#353d4a" stroke="#fff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round">'+mm(a[i])+'</text>');
+					g.push('<text x="'+cx.toFixed(1)+'" y="248" text-anchor="middle" font-size="9" font-weight="700" fill="#353d4a">'+Math.round(pct(a[i],t[i]))+'%</text>');
+				}
+				g.push('<text x="'+cx.toFixed(1)+'" y="233" text-anchor="middle" font-size="10" fill="#6d7683">'+(i+1)+'월</text>');
+			}
+			g.push('<path d="'+eCurve(py.map(function(v,k){ return [X(k),Y(v)]; }))+'" fill="none" stroke="#5197ee" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>');
+			py.forEach(function(v,k){ g.push('<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="#fff" stroke="#5197ee" stroke-width="1.6"><title>'+(k+1)+'월 · 전년 동월 '+mm(v)+'</title></circle>'); });
+			g.push('<text x="40" y="248" text-anchor="end" font-size="9" fill="#6d7683">월 달성률</text></svg>');
+			return g.join('');
+		}
+		// B타입 '일별 매출' 스타일 — 면(그라데이션)+선, 흰 점·값 라벨(흰 테두리), 점선 평균 (목표는 가는 선)
+		var gid=0;
+		function chartArea(t,a,aria,CW,CH,col){ col=col||'#61a630';
+			var W=CW||640,H=CH||300,pl=48,pr=14,pt=26,pb=28,n=12,cw=W-pl-pr,ch=H-pt-pb,slot=cw/n,i,g=[],hi=0,id='eAg'+(gid++);
+			t.concat(a).forEach(function(v){ if(v>hi) hi=v; });
+			var st=niceStep(hi/4/1000), mx=st*Math.ceil(hi/1000/st-1e-9);
+			function Y(v){ return pt+ch*(1-v/1000/mx); }
+			function X(k){ return pl+slot*(k+.5); }
+			g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(aria||'월별 면·선 차트')+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".26"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>');
+			for(i=0;i<n;i++) g.push('<rect class="eb" data-m="'+i+'" x="'+(X(i)-slot/2+1).toFixed(1)+'" y="'+(pt-10)+'" width="'+(slot-2).toFixed(1)+'" height="'+(H-pt-2)+'" rx="6"/>');   // 마우스 오버 월 강조 띠
+			for(i=0;i<=Math.round(mx/st);i++){ var tv=st*i, y=pt+ch*(1-tv/mx); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#ECEDEF"/><text x="'+(pl-7)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#70737C">'+fmt(tv)+'</text>'); }
+			g.push('<path d="'+eCurve(t.map(function(v,k){ return [X(k),Y(v)]; }))+'" fill="none" stroke="#76adda" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>');
+			var cd=eCurve(a.map(function(v,k){ return [X(k),Y(v)]; }));
+			g.push('<path d="'+cd+' L'+X(a.length-1).toFixed(1)+','+Y(0).toFixed(1)+' L'+X(0).toFixed(1)+','+Y(0).toFixed(1)+' Z" fill="url(#'+id+')"/>');
+			g.push('<path d="'+cd+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>');
+			g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(avg(a)).toFixed(1)+'" y2="'+Y(avg(a)).toFixed(1)+'" stroke="#171717" stroke-width="1.3" stroke-dasharray="6 4"/>');
+			g.push('<text x="'+(pl+6)+'" y="'+(Y(avg(a))+13).toFixed(1)+'" font-size="9.5" font-weight="700" fill="#171717">평균 '+mm(avg(a))+'</text>');
+			a.forEach(function(v,k){ g.push('<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="5" fill="#fff" stroke="'+col+'" stroke-width="2.2"'+(k===CUR?' stroke-dasharray="3 2"':'')+'><title>'+(k+1)+'월 · 실적 '+mm(v)+'</title></circle><text x="'+X(k).toFixed(1)+'" y="'+(Y(v)-11).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#46474C" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+mm(v)+'</text>'); });
+			for(i=0;i<n;i++) g.push('<text class="ml" data-m="'+i+'" x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#70737C">'+(i+1)+'월</text>');
+			t.forEach(function(v,k){ g.push('<text class="mt" data-m="'+k+'" x="'+X(k).toFixed(1)+'" y="'+(Y(v)+(v>(a[k]||0)?-9:16)).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a86b8" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">목표 '+mm(v)+'</text>'); });
+			for(i=0;i<n;i++) g.push('<rect class="eh" data-m="'+i+'" x="'+(X(i)-slot/2).toFixed(1)+'" y="'+(pt-10)+'" width="'+slot.toFixed(1)+'" height="'+(H-pt-2)+'"/>');
+			g.push('</svg>');
+			return g.join('');
+		}
+		function pct(a,b){ return b?a/b*100:0; }
+		function badge(p){ return '<span class="d-bdg sm '+(p>=100?'ok':(p>=90?'warn':'err'))+'"><i></i>'+p.toFixed(1)+'%</span>'; }
+		function table(t,a,pt,pa){
+			var h='<div class="d-ut e-rv"><table><thead><tr><th>구분</th>', i, k;
+			for(i=1;i<=12;i++) h+='<th class="r">'+i+'월</th>';
+			h+='<th class="r tt">합계</th></tr></thead><tbody>';
+			function num(lbl,arr,tot,grp){ var r='<tr'+(grp?' class="grp"':'')+'><td>'+lbl+'</td>'; for(var i=0;i<12;i++) r+=(arr[i]==null?'<td class="r na">-</td>':'<td class="r">'+mm(arr[i])+'</td>'); return r+'<td class="r tt"><b>'+mm(tot)+'</b></td></tr>'; }
+			function rate(lbl,tg,ac,cum){
+				var r='<tr><td>'+lbl+'</td>', ct=0, ca=0, i;
+				for(i=0;i<12;i++){
+					if(i>=ac.length){ r+='<td class="'+(cum?'r':'bd')+' na">'+(cum?'-':'-')+'</td>'; ct+=tg[i]; continue; }
+					ct+=tg[i]; ca+=ac[i];
+					r+= cum ? '<td class="r">'+pct(ca,ct).toFixed(1)+'%</td>' : '<td class="bd">'+badge(pct(ac[i],tg[i]))+'</td>';
+				}
+				var p=pct(sum(ac),sum(tg));
+				return r+(cum?'<td class="r tt"><b>'+p.toFixed(1)+'%</b></td>':'<td class="bd tt">'+badge(p)+'</td>')+'</tr>';
+			}
+			h+=num('매출목표',t,sum(t))+num('매출실적',a.concat(new Array(12-a.length).fill(null)),sum(a))+rate('달성률',t,a,false)+rate('누적 달성률',t,a,true);
+			h+=num('손익목표',pt,sum(pt),true)+num('손익현황',pa.concat(new Array(12-pa.length).fill(null)),sum(pa))+rate('달성률',pt,pa,false)+rate('누적 달성률',pt,pa,true);
+			return h+'</tbody></table></div>';
+		}
+		// ===== 상단 KPI : 매출합계 · 경상이익 — 연 누계 + 이번달(11월) 목표, 달성률·목표 진도, 단위 백만원, 올라가는 모션 =====
+		var KP=[ {r:[6425077736,7436432565],p:[2713142210,2886321500]}, {r:[6425077736,7436432565],p:[2713142210,2886321500]}, {r:[8875524870,112200412350],p:[9232412350,15232412350]}, {r:[8875524870,112200412350],p:[9232412350,15232412350]} ];   // 연 누계 실적·목표 (원, 개발 사이트 기준값)
+		function kpiRender(){
+			var d0=new Date(2026,10,24), yd=Math.round((d0-new Date(2026,0,0))/864e5), yprog=yd/365*100, mprog=d0.getDate()/new Date(2026,11,0).getDate()*100;
+			function st(rate,prog){ return rate>=prog?'ok':(rate>=prog-10?'warn':'bad'); }
+			function one(name,sub,act,tgt,prog){
+				var rate=tgt?act/tgt*100:0, c=st(rate,prog);
+				return '<div class="e-kcp e-st-'+c+'"><div class="e-kct"><p class="e-kcn">'+name+'<small>'+sub+'</small></p><span class="e-rate"><i>달성률</i><b class="e-cu" data-to="'+rate.toFixed(1)+'" data-dec="1">0.0</b><small>%</small></span></div>'
+					+'<p class="e-kcv"><b class="e-cu" data-to="'+act+'" data-dec="0">0</b><small>백만원</small></p>'
+					+'<div class="e-bar"><span class="e-fill" data-w="'+Math.min(rate,100).toFixed(1)+'"></span><em style="left:'+Math.min(prog,100).toFixed(1)+'%" title="목표 진도 '+prog.toFixed(1)+'%"></em></div>'
+					+'<p class="e-kcf"><span>목표 <b>'+fmt(tgt)+'</b> 백만원</span><span>목표 진도 <b>'+prog.toFixed(1)+'%</b> · <b>'+(rate-prog>=0?'+':'−')+Math.abs(rate-prog).toFixed(1)+'%p</b></span></p></div>';
+			}
+			$('.e-kp').each(function(){
+				var corp=+$(this).data('corp'), k=KP[corp], q=function(v){ return Math.round(v/1e6); }, h='';
+				[['rev','매출합계',k.r,split(T,corp,'T')[CUR],split(A,corp,'A')[CUR]],['pro','경상이익',k.p,split(PT,corp,'PT')[CUR],split(PA,corp,'PA')[CUR]]].forEach(function(c){
+					h+='<div class="d-kpi w2 e-kc '+c[0]+'"><div class="e-kch"><i></i><p class="d-kl">'+c[1]+'</p><em>'+d0.getFullYear()+'.'+pad2(d0.getMonth()+1)+'.'+pad2(d0.getDate())+' 기준</em></div><div class="e-kcg">'
+						+one('연 누계', yd+' / 365일 경과', q(c[2][0]), q(c[2][1]), yprog)
+						+one('이번달 ('+(d0.getMonth()+1)+'월)', d0.getDate()+' / '+new Date(2026,11,0).getDate()+'일 경과 · 집계 중', Math.round(c[4]/1000), Math.round(c[3]/1000), mprog)
+						+'</div></div>';
+				});
+				$(this).html(h);
+			});
+		}
+		function pad2(n){ return (n<10?'0':'')+n; }
+		// 올라가는 모션 : 막대 폭 · 달성률 · 금액이 같은 진행값(0→1)으로 함께 올라감 (2.2초). 매출합계가 먼저, 경상이익은 1초 뒤 시작.
+		// 보이는 탭 기준, 탭 전환 때마다 다시 재생
+		function kpiAnimate(){
+			var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=2200, GAP=1000;
+			$('.e-kp').filter(function(){ return this.offsetParent!==null; }).each(function(){
+				$(this).find('.e-kc').each(function(ci){
+					$(this).find('.e-kcp').each(function(){
+						var cp=this, fill=cp.querySelector('.e-fill'), w=+fill.getAttribute('data-w'), nums=[].slice.call(cp.querySelectorAll('.e-cu'));
+						function paint(e){
+							fill.style.width=(w*e).toFixed(2)+'%';
+							nums.forEach(function(el){ var dec=+el.getAttribute('data-dec'); el.textContent=(+el.getAttribute('data-to')*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}); });
+						}
+						clearTimeout(cp.__to); cancelAnimationFrame(cp.__raf);
+						if(reduce){ paint(1); return; }
+						paint(0);
+						cp.__to=setTimeout(function(){
+							var t0=null;
+							function step(ts){ if(t0===null) t0=ts; var p=Math.min((ts-t0)/DUR,1); paint(1-Math.pow(1-p,3)); if(p<1) cp.__raf=requestAnimationFrame(step); }
+							cp.__raf=requestAnimationFrame(step);
+						}, ci*GAP);
+					});
+				});
+			});
+		}
+		kpiRender(); kpiAnimate();
+		$(document).on('click', '.dashboard-e [data-content="menu"]', function(){ if($(this).closest('.e-pg,.e-ds').length) return; setTimeout(kpiAnimate, 30); });
+		$('.e-rg').each(function(){
+			var corp=+$(this).data('corp'), t=split(T,corp,'T'), a=split(A,corp,'A'), py=split(PY,corp,'PY'), cm=sum(t.slice(0,a.length)), ac=sum(a), pp=sum(py.slice(0,CUR)), yo=pp?(sum(a.slice(0,CUR))/pp-1)*100:0;
+			$(this).find('.e-rg-c').html(chartC(t,a,py,'2026년도 월별 매출 목표와 실적, 전년 동월 비교')
+				+'<div class="d-legend"><span><i class="lt"></i>월 목표</span><span><i class="gn"></i>월 실적</span><span><i class="hatch"></i>이번 달(진행 중)</span><span><i class="dashl"></i>전년 동월 매출</span></div>'
+				+'<ul class="d-inline"><li><span>1~11월 목표 누계</span><b>'+mm(cm)+'</b></li><li><span>실적 누계</span><b>'+mm(ac)+'</b></li><li><span>목표 대비</span><b>'+pct(ac,cm).toFixed(1)+'%</b></li><li><span>전년 동기 대비 (1~10월)</span><b>'+(yo>=0?'▲ ':'▼ ')+Math.abs(yo).toFixed(1)+'%</b></li></ul>'
+				+'<p class="d-note">11월(빗금)은 24일 기준 집계 중 · 월 달성률 = 실적 ÷ 목표 · 단위 백만원</p>');
+		});
+		$('.e-rt').each(function(){
+			var $c=$(this), corp=+$c.data('corp'), t=split(T,corp,'T'), a=split(A,corp,'A'), pt=split(PT,corp,'PT'), pa=split(PA,corp,'PA');
+			var lg=function(n,v,c){ c=c||'#61a630'; return '<div class="d-legend"><span><i class="ln" style="background:'+c+'"></i>'+n+'실적</span><span><i class="ln" style="background:#76adda"></i>'+n+'목표</span><span><i class="ln" style="background:#171717"></i>평균(1~11월) '+mm(v)+'</span></div>'; };
+			$c.find('.e-rt-c').html(table(t,a,pt,pa))
+				.on('mouseover', 'td, th', function(){
+					var $tb=$(this).closest('table'), i=$(this).index();
+					$tb.find('.hl').removeClass('hl cur');
+					if(i<1||i>12) return;                       // 구분·합계 열은 제외, 1~12월만 강조
+					$tb.find('tr').each(function(){ $(this).children().eq(i).addClass('hl'); });
+					$(this).addClass('cur');
+				})
+				.on('mouseleave', function(){ $(this).find('.hl').removeClass('hl cur'); });
+			$c.find('.e-rt-g').html('<div><div class="e-rgh"><p class="d-sh">매출 목표 vs 실적<small>(백만원)</small></p>'+lg('매출',avg(a))+'</div>'+chartArea(t,a,'월별 매출 목표와 실적',900,190)+'</div><div><div class="e-rgh"><p class="d-sh">손익 목표 vs 현황<small>(백만원)</small></p>'+lg('손익',avg(pa),'#f3b83f')+'</div>'+chartArea(pt,pa,'월별 손익 목표와 현황',900,190,'#f3b83f')+'</div>');
+			// 그래프 보기 : 마우스 오버한 월을 매출·손익 두 그래프에서 함께 강조 (띠 + 월 라벨 + 목표값)
+			var gEl=$c.find('.e-rt-g')[0];
+			function hlMonth(m){ [].forEach.call(gEl.querySelectorAll('.eb,.ml,.mt'), function(el){ el.classList.toggle('on', m>=0 && +el.getAttribute('data-m')===m); }); }
+			$(gEl).on('mouseover', '.eh', function(){ hlMonth(+this.getAttribute('data-m')); }).on('mouseleave', function(){ hlMonth(-1); });
+			$c.find('.e-rtv button').on('click', function(){
+				var v=$(this).data('v');
+				$c.find('.e-rtv button').removeClass('on'); $(this).addClass('on');
+				$c.find('.e-rt-c').toggle(v==='list'); $c.find('.e-rt-g').css('display', v==='chart'?'flex':'none');
+			});
+		});
+		// 26년 손익지표 — 항목별(원부자재 등) 월 금액, 단위 천원 (개발 사이트 꿈꾸는콩 1~8월 + 9~11월 더미, 11월은 집계 중)
+		var ITEMS=[['원부자재',[1210398,952034,1118202,1046852,1008069,1014889,1088757,1149735,1110796,1083953,845876]],
+			['직접인건비',[259213,230266,235259,213047,221035,211697,219841,272298,225949,224788,175420]],
+			['기계가동비',[172127,162353,152589,146270,161461,183365,189676,222166,168538,173939,135609]],
+			['수선소모품비',[165426,124253,148158,147018,130206,114103,135596,138443,144855,143041,111622]],
+			['간접인건비',[89028,93712,96244,98382,105080,100222,101940,107228,100687,97293,75852]],
+			['비통제성경비',[35680,26038,25670,39958,27414,28510,33134,28548,29241,29475,22980]],
+			['기타경비',[93820,84357,90915,74879,76288,76154,81830,75425,78113,82153,64049]],
+			['판매관리비',[99336,38206,146405,119918,76740,36840,83420,71347,79891,88833,69320]]];
+		function lineChart(v){
+			var W=640,H=236,pl=52,pr=12,pt=24,pb=28,n=12,cw=W-pl-pr,ch=H-pt-pb,slot=cw/n,i,g=[],hi=0;
+			v.forEach(function(x){ if(x>hi) hi=x; });
+			var st=niceStep(hi/4/1000), mx=st*Math.ceil(hi/1000/st-1e-9), dec=st<1?(st<.1?2:1):0;
+			function Y(x){ return pt+ch*(1-x/1000/mx); }
+			g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="2026년 손익지표 월별 금액">');
+			g.push('<rect x="'+(pl+slot*CUR+1)+'" y="'+(pt-4)+'" width="'+(slot-2)+'" height="'+(ch+4)+'" rx="6" fill="#f2f7f2"/>');
+			for(i=0;i<=Math.round(mx/st);i++){ var tv=st*i, y=pt+ch*(1-tv/mx); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eaeaea"/><text x="'+(pl-7)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#6d7683">'+tv.toLocaleString('en-US',{maximumFractionDigits:dec})+'</text>'); }
+			for(i=0;i<n;i++) g.push('<text x="'+(pl+slot*(i+.5)).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#6d7683">'+(i+1)+'월</text>');
+			g.push('<path d="'+eCurve(v.map(function(x,k){ return [pl+slot*(k+.5),Y(x)]; }))+'" fill="none" stroke="#f3b83f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+			v.forEach(function(x,k){ g.push('<circle cx="'+(pl+slot*(k+.5)).toFixed(1)+'" cy="'+Y(x).toFixed(1)+'" r="3" fill="#fff" stroke="#f3b83f" stroke-width="1.7"><title>'+(k+1)+'월 · '+mm(x)+'</title></circle><text x="'+(pl+slot*(k+.5)).toFixed(1)+'" y="'+(Y(x)-9).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#46474C" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+mm(x)+'</text>'); });
+			g.push('</svg>');
+			return g.join('');
+		}
+		$('.e-pg').each(function(){
+			var $c=$(this), corp=+$c.data('corp'), cur=0, sales=sum(split(A,corp,'A')),
+				data=ITEMS.map(function(it,k){ return split(it[1],corp,'I'+k); });
+			function render(){
+				var v=data[cur], tot=sum(v);
+				$c.find('.e-pg-tabs button').removeClass('on').eq(cur).addClass('on');
+				$c.find('.e-pg-c').html(lineChart(v)
+					+'<div class="d-legend"><span><i class="ln" style="background:#f3b83f"></i>'+ITEMS[cur][0]+'</span></div>'
+					+'<ul class="d-inline"><li><span>누계 (1~11월)</span><b>'+mm(tot)+'</b></li><li><span>월 평균</span><b>'+mm(tot/v.length)+'</b></li><li><span>매출 대비 비중</span><b>'+pct(tot,sales).toFixed(1)+'%</b></li></ul>'
+					+'<p class="d-note">▣ 연한 배경 = 이번 달(11월) · 11월은 24일 기준 집계 중</p>');
+			}
+			$c.find('.e-pg-tabs button').on('click', function(){ cur=$(this).index(); render(); });
+			render();
+		});
+	})();
+	// ===== 원자재 사용량 (E) — 기준일 포함 최근 7일 · 품목 N종(PRODUCTS만 고치면 표·그래프 자동 반영) · 법인 0=전체(3개 법인 합) =====
+	(function(){
+		// 품목 목록 — 3개든 6개든 이 배열만 바꾸면 됨 (b = 하루 기준 원료사용량 kg, 생략 시 자동 산정)
+		var PRODUCTS=[{n:'테스트 상품001A',b:14200},{n:'테스트 상품002A',b:9600},{n:'테스트 상품003A',b:5200}];
+		var NP=PRODUCTS.length, TODAY=new Date(2026,10,24), FIRST=new Date(2026,0,1), SH=[.46,.31,.23], WD=['일','월','화','수','목','금','토'];
+				function hs(str){ var h=2166136261; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } h^=h>>>15; h=Math.imul(h,2246822507); h^=h>>>13; h=Math.imul(h,3266489909); h^=h>>>16; return (h>>>0)/4294967295; }
+		function pad(n){ return (n<10?'0':'')+n; }
+		function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+		function parse(v){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||''); if(!m) return null; var d=new Date(+m[1],+m[2]-1,+m[3]); return d.getMonth()===+m[2]-1?d:null; }
+		function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+		function base(p){ return PRODUCTS[p].b || Math.round(3000+hs('b'+PRODUCTS[p].n)*12000); }
+		function niceStep(x){ var p=Math.pow(10,Math.floor(Math.log10(x))), q=x/p, st=q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10; return st*p; }
+		// 법인 c(0~2)의 하루·품목 p 값: 사용량 · 생산량 · 불량(kg)
+		function one(c,d,p){
+			var k=[c,ymd(d),p].join('|'), wk=d.getDay()===0?.35:1;
+			var use=Math.round(base(p)*SH[c]*(.86+.28*hs('u'+k))*wk), y=.905+.055*hs('y'+k), prod=Math.round(use*y), def=prod*(.005+.02*hs('d'+k));
+			return {use:use, prod:prod, def:def};
+		}
+		function cell(corp,d,p){
+			var u=0,q=0,f=0,c,x;
+			for(c=0;c<3;c++){ if(corp!==0&&corp!==c+1) continue; x=one(c,d,p); u+=x.use; q+=x.prod; f+=x.def; }
+			return {use:u, prod:q, def:f};
+		}
+		function val(x,k){ return k==='use'?x.use:k==='prod'?x.prod:k==='yld'?(x.use?x.prod/x.use*100:0):(x.prod?x.def/x.prod*100:0); }
+		function days(end){ var out=[],i,d; for(i=0;i<7;i++){ d=new Date(end); d.setDate(d.getDate()-i); out.push(d); } return out; }   // 최신 → 과거
+		function yb(y){ return '<span class="d-bdg sm '+(y>=92?'ok':(y>=90?'warn':'err'))+'"><i></i>'+y.toFixed(1)+'%</span>'; }
+		function cells(x){ var y=x.use?x.prod/x.use*100:0, r=x.prod?x.def/x.prod*100:0; return '<td class="r gl">'+fmt(x.use)+'</td><td class="r">'+fmt(x.prod)+'</td><td class="bd">'+yb(y)+'</td><td class="r">'+r.toFixed(1)+'%</td>'; }
+		function table(corp,end){
+			var h='<div class="d-ut"><table style="min-width:'+(120+NP*340)+'px"><thead><tr><th rowspan="2" class="fc">구분</th>', p, i, d, ds=days(end), tot=[], body='';
+			for(p=0;p<NP;p++){ tot.push({use:0,prod:0,def:0}); h+='<th class="g gl" colspan="4">'+PRODUCTS[p].n+'</th>'; }
+			h+='</tr><tr>';
+			for(p=0;p<NP;p++) h+='<th class="r gl">원료사용량</th><th class="r">생산량</th><th class="r">수율</th><th class="r">불량율</th>';
+			h+='</tr></thead><tbody>';
+			for(i=0;i<7;i++){
+				d=ds[i]; body+='<tr><td class="fc">'+ymd(d)+'<small class="in">('+WD[d.getDay()]+')</small></td>';
+				for(p=0;p<NP;p++){ var x=cell(corp,d,p); tot[p].use+=x.use; tot[p].prod+=x.prod; tot[p].def+=x.def; body+=cells(x); }
+				body+='</tr>';
+			}
+			body+='<tr class="tot"><td class="fc">합계</td>'; for(p=0;p<NP;p++) body+=cells(tot[p]); body+='</tr>';
+			return h+body+'</tbody></table></div>';
+		}
+		// 그래프 : 품목 탭(전체 + 품목별) → 좌) 원료사용량·생산량 짝막대(kg) / 우) 수율·불량율 이중축 선(%)
+		function series(corp,end,pi){
+			return days(end).reverse().map(function(d){
+				var x={d:d,use:0,prod:0,def:0}, p, c;
+				for(p=0;p<NP;p++){ if(pi>=0&&pi!==p) continue; c=cell(corp,d,p); x.use+=c.use; x.prod+=c.prod; x.def+=c.def; }
+				return x;
+			});
+		}
+		var KG={w:640,h:280,pl:58,pr:14,pt:26,pb:34};
+		function xlab(g,xs,W,H,pl,slot){ xs.forEach(function(x,i){ g.push('<text x="'+(pl+slot*(i+.5)).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" font-size="10.5" fill="'+(x.d.getDay()===0?'#e23131':'#8181A5')+'">'+pad(x.d.getMonth()+1)+'-'+pad(x.d.getDate())+' ('+WD[x.d.getDay()]+')</text>'); }); }
+		function chartKg(xs,aria){
+			var W=KG.w,H=KG.h,pl=KG.pl,pr=KG.pr,pt=KG.pt,pb=KG.pb,cw=W-pl-pr,ch=H-pt-pb,slot=cw/7,g=[],hi=0,i;
+			xs.forEach(function(x){ hi=Math.max(hi,x.use,x.prod); });
+			var st=niceStep(hi/4), mx=st*Math.ceil(hi/st-1e-9);
+			function Y(v){ return pt+ch*(1-v/mx); }
+			g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">');
+			for(i=0;i<=Math.round(mx/st);i++){ var tv=st*i, y=Y(tv); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#EEEEEE"/><text x="'+(pl-8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#8181A5">'+fmt(tv)+'</text>'); }
+			xs.forEach(function(x,k){
+				[['use',x.use,'#76adda','원료사용량'],['prod',x.prod,'#61a630','생산량']].forEach(function(b,j){
+					var bw=28, x0=pl+slot*(k+.5)-bw-2+j*(bw+4), y1=Y(b[1]), h=Math.max(Y(0)-y1,2);
+					g.push('<rect x="'+x0.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="'+Math.min(bw/2,h/2).toFixed(1)+'" fill="'+b[2]+'"><title>'+ymd(x.d)+' · '+b[3]+' '+fmt(b[1])+'kg</title></rect><text x="'+(x0+bw/2).toFixed(1)+'" y="'+(y1-4).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="600" fill="#464A5F">'+fmt(b[1])+'</text>');
+				});
+			});
+			xlab(g,xs,W,H,pl,slot);
+			g.push('</svg>'); return g.join('');
+		}
+		function scale(vals,minGap,pad){ var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), st=niceStep(Math.max(hi-lo,hi*minGap)/4), bot=Math.floor((lo-(pad?st*.7:0))/st-1e-9)*st, top=Math.ceil(hi/st+1e-9)*st; if(top-bot<st*2) top=bot+st*2; return {st:st,bot:bot,top:top,n:Math.round((top-bot)/st)}; }
+		function chartRate(xs,aria){
+			var W=KG.w,H=KG.h,pl=KG.pl,pt=KG.pt,pb=KG.pb,pr=KG.pl,cw=W-pl-pr,ch=H-pt-pb,slot=cw/7,g=[],i;
+			var yl=xs.map(function(x){ return val(x,'yld'); }), dl=xs.map(function(x){ return val(x,'def'); });
+			var A=scale(yl,.03,true), B=scale(dl,.2), n=Math.max(A.n,B.n);
+			function YA(v){ return pt+ch*(1-(v-A.bot)/(A.top-A.bot)); }
+			function YB(v){ return pt+ch*(1-(v-B.bot)/(B.top-B.bot)); }
+			function L(v){ return (Math.abs(v%1)>1e-9?v.toFixed(1):v)+'%'; }
+			g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+aria+'">');
+			for(i=0;i<=A.n;i++){ var ya=YA(A.bot+A.st*i); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ya.toFixed(1)+'" y2="'+ya.toFixed(1)+'" stroke="#EEEEEE"/><text x="'+(pl-8)+'" y="'+(ya+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#4c8225">'+L(A.bot+A.st*i)+'</text>'); }
+			for(i=0;i<=B.n;i++){ var yb2=YB(B.bot+B.st*i); g.push('<text x="'+(W-pr+8)+'" y="'+(yb2+3.5).toFixed(1)+'" font-size="10" fill="#c2574d">'+L(B.bot+B.st*i)+'</text>'); }
+			// 수율 = 막대 (좌축, 눈금 최저값부터), 불량율 = 선 (우축)
+			yl.forEach(function(v,k){
+				var bw=34, x0=pl+slot*(k+.5)-bw/2, y1=YA(v), h=Math.max(YA(A.bot)-y1,2);
+				g.push('<rect x="'+x0.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="'+Math.min(bw/2,h/2).toFixed(1)+'" fill="#61a630"><title>'+ymd(xs[k].d)+' · 수율 '+v.toFixed(1)+'%</title></rect><text x="'+(x0+bw/2).toFixed(1)+'" y="'+(YA(A.bot)-8).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff">'+v.toFixed(1)+'%</text>');
+			});
+			g.push('<path d="'+eCurve(dl.map(function(v,k){ return [pl+slot*(k+.5),YB(v)]; }))+'" fill="none" stroke="#e0736a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>');
+			dl.forEach(function(v,k){ var cx=pl+slot*(k+.5), cy=YB(v); g.push('<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="4.5" fill="#fff" stroke="#e0736a" stroke-width="2.2"><title>'+ymd(xs[k].d)+' · 불량율 '+v.toFixed(1)+'%</title></circle><text x="'+cx.toFixed(1)+'" y="'+(cy-10).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#46474C" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+v.toFixed(1)+'%</text>'); });
+			xlab(g,xs,W,H,pl,slot);
+			g.push('</svg>'); return g.join('');
+		}
+		function graph(corp,end,pi){
+			var xs=series(corp,end,pi), nm=pi<0?'전체 품목':PRODUCTS[pi].n, tabs='<button type="button" data-p="-1"'+(pi<0?' class="on"':'')+'>전체 품목</button>', p;
+			for(p=0;p<NP;p++) tabs+='<button type="button" data-p="'+p+'"'+(p===pi?' class="on"':'')+'>'+PRODUCTS[p].n+'</button>';
+			var lgk='<div class="d-legend"><span><i style="background:#76adda"></i>원료사용량</span><span><i style="background:#61a630"></i>생산량</span></div>';
+			var lgr='<div class="d-legend"><span><i style="background:#61a630"></i>수율 (좌축)</span><span><i class="ln" style="background:#e0736a"></i>불량율 (우축)</span></div>';
+			return '<div class="e-pg-tabs e-mut" role="group" aria-label="품목 선택">'+tabs+'</div>'
+				+'<div class="e-mug-w"><div><div class="e-rgh"><p class="d-sh">원료사용량 · 생산량<small>(kg)</small></p>'+lgk+'</div>'+chartKg(xs,nm+' 일자별 원료사용량과 생산량')+'</div>'
+				+'<div><div class="e-rgh"><p class="d-sh">수율 · 불량율<small>(%)</small></p>'+lgr+'</div>'+chartRate(xs,nm+' 일자별 수율과 불량율')+'</div></div>'
+				+'<p class="d-note">'+nm+' · 기준일 '+ymd(end)+' 포함 최근 7일 · 수율 = 생산량 ÷ 원료사용량, 불량율 = 불량 ÷ 생산량 · 수율 막대는 좌축 최저 눈금부터 표시 · 일요일(빨강)은 가동량 축소</p>';
+		}
+		$('.e-mu').each(function(){
+			var $c=$(this), corp=+$c.data('corp'), $in=$c.find('.e-date'), $nat=$c.find('.e-dnat'), cur=new Date(TODAY), view='list', pi=-1;
+			function render(){
+				$in.val(ymd(cur));
+				if(view==='list') $c.find('.e-mu-c').html(table(corp,cur)).show(); else $c.find('.e-mu-c').hide();
+				if(view==='chart') $c.find('.e-mu-g').html(graph(corp,cur,pi)).css('display','block'); else $c.find('.e-mu-g').css('display','none');
+			}
+			function setDate(d){ if(!d){ $in.val(ymd(cur)); return; } if(d>TODAY) d=new Date(TODAY); if(d<FIRST) d=new Date(FIRST); cur=d; render(); }
+			$in.on('change', function(){ setDate(parse($.trim($in.val()))); }).on('keydown', function(e){ if(e.which===13){ e.preventDefault(); setDate(parse($.trim($in.val()))); } });
+			$c.find('.date-picker').on('click', function(){ $nat.val(ymd(cur)); try{ $nat[0].showPicker(); }catch(err){ $nat.css('pointer-events','auto').trigger('focus').trigger('click'); } });
+			$nat.on('change', function(){ setDate(parse($nat.val())); });
+			$c.find('.e-muv button').on('click', function(){ view=$(this).data('v'); $c.find('.e-muv button').removeClass('on'); $(this).addClass('on'); render(); });
+			$c.on('click', '.e-mut button', function(){ pi=+$(this).data('p'); render(); });
+			render();
+		});
+	})();
+	// 새로고침 : 아이콘 회전 후 페이지를 다시 불러오고, 보던 법인 탭은 그대로 복원
+	// 상단 탭 활성 배경(인디케이터) 위치 — 클릭·리사이즈·로드 때 갱신, 첫 배치는 애니메이션 없이
+	function eTabInd(){
+		var it=$('.dashboard-e .tabs-underLine .tab-items')[0], a=it && $(it).children('button.active')[0];
+		if(!a) return;
+		it.style.setProperty('--ix', a.offsetLeft+'px'); it.style.setProperty('--iw', a.offsetWidth+'px');
+	}
+	eTabInd(); setTimeout(function(){ $('.dashboard-e .tabs-underLine .tab-items').addClass('ready'); }, 60);
+	$(window).on('load resize', eTabInd);
+	$(document).on('click', '.dashboard-e .tab-items > button', function(){ setTimeout(eTabInd, 0); });
+	var eMenus=function(){ return $('.dashboard-e [data-content="menu"]').filter(function(){ return !$(this).closest('.e-pg,.e-ds').length; }); };
+	$('#e-refresh').on('click', function(){
+		var $b=$(this); if($b.hasClass('spin')) return;
+		try{ sessionStorage.setItem('eTab', String(eMenus().index(eMenus().filter('.active')))); }catch(err){}
+		$b.addClass('spin'); setTimeout(function(){ location.reload(); }, 600);
+	});
+	$(window).on('load', function(){
+		var i=-1; try{ i=parseInt(sessionStorage.getItem('eTab'),10); sessionStorage.removeItem('eTab'); }catch(err){}
+		if(i>0) setTimeout(function(){ eMenus().eq(i).trigger('click'); }, 150);
+	});
+	$('#e-asof').text('기준 ' + t.getFullYear() + '.' + String(t.getMonth()+1).padStart(2,'0') + '.' + String(t.getDate()).padStart(2,'0'));
+});
+</script>
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

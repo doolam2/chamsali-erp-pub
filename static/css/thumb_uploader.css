@@ -1,0 +1,28 @@
+/* 썸네일형 사진 업로더 (고장수리 / 설비품목 공용)
+ * 사용: <div class="thumb-uploader" data-name="photo_before" data-max="4"></div>
+ *       + static/js/thumb_uploader.js
+ */
+.thumb-uploader{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.thumb-uploader .thumb-slot{width:80px}
+.thumb-uploader .thumb-box{box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;width:80px;height:80px;border:1px dashed #c9ccd3;border-radius:6px;background:#f7f8fa;overflow:hidden;cursor:pointer}
+.thumb-uploader .thumb-box:hover{border-color:#61a630}
+.thumb-uploader .thumb-box .thumb-cam{width:26px;height:26px;fill:none;stroke:#9aa0a8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thumb-uploader .thumb-box:hover .thumb-cam{stroke:#61a630}
+.thumb-uploader .thumb-box input[type=file]{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thumb-uploader .thumb-box img{display:none;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.thumb-uploader .thumb-slot.has-img .thumb-box{border-style:solid;border-color:#e3e6ea;cursor:default}
+.thumb-uploader .thumb-slot.has-img .thumb-box img{display:block}
+.thumb-uploader .thumb-slot.has-img .thumb-box .thumb-cam{display:none}
+.thumb-uploader .thumb-btns{display:none;margin-top:6px;gap:4px}
+.thumb-uploader .thumb-slot.has-img .thumb-btns{display:flex}
+.thumb-uploader .thumb-btns button{flex:1;display:flex;align-items:center;justify-content:center;height:24px;padding:0;color:#555;background:#fff;border:1px solid #d5d8de;border-radius:4px;cursor:pointer}
+.thumb-uploader .thumb-btns button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.thumb-uploader .thumb-btns button:hover{border-color:#61a630;color:#4c8225}
+.thumb-uploader .thumb-btns button.t-del:hover{border-color:#d9534f;color:#d9534f}
+.thumb-uploader .thumb-count{width:100%;font-size:12px;color:#8a8f98}
+
+/* 크게보기 */
+.thumb-lightbox{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.72);align-items:center;justify-content:center}
+.thumb-lightbox.on{display:flex}
+.thumb-lightbox img{max-width:88vw;max-height:86vh;border-radius:6px;background:#fff}
+.thumb-lightbox .lb-close{position:absolute;right:24px;top:18px;width:40px;height:40px;font-size:30px;line-height:36px;color:#fff;background:transparent;border:0;cursor:pointer}

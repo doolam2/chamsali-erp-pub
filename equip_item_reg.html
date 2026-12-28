@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content" class="no-search-area">
+	<div class="table-wrap pos-r">
+		<div class="table-hd">
+			<h3>설비품목 등록</h3><br>
+			<h4>기본정보</h4>
+		</div>
+		<table class="th-left">
+			<caption>기본정보</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col"><span class="essential"><label for="equip_name">설비품목명</label></span></th>
+					<td><input title="설비품목명 입력" class="w100-per" name="equip_name" type="text" id="equip_name"></td>
+					<th scope="col">설비코드</th>
+					<td><span class="txt-color-sub">등록 시 자동 생성됩니다.</span></td>
+				</tr>
+				<tr>
+					<th scope="col">카테고리</th>
+					<td colspan="3"><div class="label-with-input">
+							<select name="level1" id="level1" title="1차 카테고리"><option value="" selected>선택</option><option>카테고리A</option><option>카테고리B</option><option>카테고리C</option></select>
+							<select name="level2" id="level2" title="2차 카테고리"><option value="">선택</option></select>
+							<select name="level3" id="level3" title="3차 카테고리"><option value="">선택</option></select>
+							<a href="#popup-category-setting" class="btn-function is-line-point"><span>카테고리 관리</span></a>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="maker_name">제조사</label></th>
+					<td><div class="flexAlign">
+							<input type="hidden" name="maker_id" id="maker_id" value="">
+							<input type="text" id="maker_name" title="제조사 검색" placeholder="제조사 검색" readonly>
+							<a href="#popup-manufacturer-find" class="btn-function is-line-point"><span>제조사 검색</span></a>
+						</div></td>
+					<th scope="col"><label for="model_name">모델명</label></th>
+					<td><input title="모델명 입력" class="w100-per" name="model_name" type="text" id="model_name"></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="spec">규격</label></th>
+					<td><input title="규격 입력" class="w100-per" name="spec" type="text" id="spec"></td>
+					<th scope="col"><label for="unit_id">단위</label></th>
+					<td><select id="unit_id" title="단위" name="unit_id"><option value="EA" selected>EA</option></select></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="price">구입단가</label></th>
+					<td><div class="flex-align-center">
+							<input title="구입단가 입력" name="price" type="text" id="price" class="numeric-only" style="width:100px">
+							<span>원</span>
+						</div></td>
+					<th scope="col"><label for="client_name">구매처</label></th>
+					<td><div class="input-cover-full-btn"><input id="client_id" name="client_id" type="hidden" value="">
+							<div class="item"><input title="구매처 입력" readonly name="client_name" type="text" id="client_name">
+							</div>
+							<a href="#popup-account-find" class="btn-function is-line-point"><span>거래처 조회</span></a>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="buy_at">설비구입일자</label></th>
+					<td><div class="input-date">
+							<input class="date" title="설비구입일자 입력" autocomplete="off" name="buy_at" id="buy_at" type="text" value="2026-11-26"><button class="date-picker" type="button"></button>
+						</div></td>
+					<th scope="col"><label for="warranty">보증기간/점검주기</label></th>
+					<td><div class="flex-align-center">
+							<input type="text" id="warranty" name="warranty" title="보증기간 입력" class="numeric-only" style="width:100px">
+							<span>개월</span>
+							<span style="margin:0 10px">/</span>
+							<input type="text" id="check_cycle" name="check_cycle" title="점검주기 입력" class="numeric-only" style="width:100px">
+							<span>일</span>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col">사용여부</th>
+					<td><div class="option-box">
+							<label><input checked name="use_yn" type="radio" value="Y"><span>사용</span></label>
+							<label><input name="use_yn" type="radio" value="N"><span>미사용</span></label>
+						</div></td>
+					<th scope="col"><label for="use_purpose">사용 용도</label></th>
+					<td><input type="text" id="use_purpose" name="use_purpose" title="사용 용도 입력" placeholder="사용 용도 입력" style="width:100%"></td>
+				</tr>
+				<tr>
+					<th scope="col">사진등록</th>
+					<td colspan="3">
+						<div class="thumb-uploader" data-name="photo" data-max="4"></div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<div class="table-hd mt-20">
+			<h4>카테고리별 상세정보</h4>
+		</div>
+		<table class="th-left">
+			<caption>카테고리별 상세정보</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col"><label for="capacity">처리능력</label></th>
+					<td><div class="flex-align-center">
+							<input title="처리능력 입력" name="capacity" type="text" id="capacity" class="numeric-only" style="width:160px">
+							<span>kg/h</span>
+						</div></td>
+					<th scope="col"><label for="power_use">소비전력</label></th>
+					<td><div class="flex-align-center">
+							<input title="소비전력 입력" name="power_use" type="text" id="power_use" class="numeric-only" style="width:160px">
+							<span>kW</span>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="power_src">전원</label></th>
+					<td><div class="flex-align-center">
+							<input title="전원 입력" name="power_src" type="text" id="power_src" class="numeric-only" style="width:160px">
+							<span>v / 상</span>
+						</div></td>
+					<th scope="col"><label for="dimension">외형치수(WxDxH)</label></th>
+					<td><div class="flex-align-center">
+							<input title="외형치수 입력" name="dimension" type="text" id="dimension" class="numeric-only" style="width:160px">
+							<span>mm</span>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="weight">중량</label></th>
+					<td><div class="flex-align-center">
+							<input title="중량 입력" name="weight" type="text" id="weight" class="numeric-only" style="width:160px">
+							<span>kg</span>
+						</div></td>
+					<th scope="col"><label for="material">주요재질</label></th>
+					<td><input title="주요재질 입력" class="w100-per" name="material" type="text" id="material"></td>
+				</tr>
+			</tbody>
+		</table>
+		<div class="table-hd mt-20">
+			<h4>재고정보</h4>
+		</div>
+		<table class="th-left">
+			<caption>재고정보</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col"><label for="stock_qty">현재고</label></th>
+					<td><div class="flex-align-center">
+							<input title="현재고 입력" name="stock_qty" type="text" id="stock_qty" class="numeric-only" style="width:100px" value="0">
+							<span>EA</span>
+						</div></td>
+					<th scope="col"><label for="safe_qty">안전재고</label></th>
+					<td><div class="flex-align-center">
+							<input title="안전재고 입력" name="safe_qty" type="text" id="safe_qty" class="numeric-only" style="width:100px" value="0">
+							<span>EA</span>
+						</div></td>
+				</tr>
+				<tr>
+					<th scope="col"><label for="warehouse_id">보관창고</label></th>
+					<td><select id="warehouse_id" title="보관창고" name="warehouse_id"><option value="" selected>선택</option><option>테스트 창고A</option><option>테스트 창고B</option><option>테스트 창고C</option></select></td>
+					<th scope="col"><label for="location">보관위치</label></th>
+					<td><input title="보관위치 입력" class="w100-per" name="location" type="text" id="location"></td>
+				</tr>
+			</tbody>
+		</table>
+
+<!-- 적용법인 생산라인 섹션 (사용 안 함)
+		<div class="table-hd mt-20">
+			<h4>적용법인 생산라인</h4>
+		</div>
+		<table class="th-left">
+			<caption>적용법인 생산라인</caption>
+			<colgroup>
+				<col style="width:200px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col">
+						<div class="option-box">
+							<label><input type="checkbox" class="corp-chk" name="corporate_id[]" value="1" data-corp="1"><span>참살이(주)</span></label>
+						</div>
+					</th>
+					<td>
+						<div class="option-box corp-lines" data-corp="1">
+							<label><input type="checkbox" name="line_id[1][]" value="1" disabled><span>생산라인1</span></label>
+							<label><input type="checkbox" name="line_id[1][]" value="2" disabled><span>생산라인2</span></label>
+							<label><input type="checkbox" name="line_id[1][]" value="3" disabled><span>생산라인3</span></label>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="col">
+						<div class="option-box">
+							<label><input type="checkbox" class="corp-chk" name="corporate_id[]" value="2" data-corp="2"><span>콩살이(주)</span></label>
+						</div>
+					</th>
+					<td>
+						<div class="option-box corp-lines" data-corp="2">
+							<label><input type="checkbox" name="line_id[2][]" value="1" disabled><span>생산라인1</span></label>
+							<label><input type="checkbox" name="line_id[2][]" value="2" disabled><span>생산라인2</span></label>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th scope="col">
+						<div class="option-box">
+							<label><input type="checkbox" class="corp-chk" name="corporate_id[]" value="3" data-corp="3"><span>참살이에프에스(주)</span></label>
+						</div>
+					</th>
+					<td>
+						<div class="option-box corp-lines" data-corp="3">
+							<label><input type="checkbox" name="line_id[3][]" value="1" disabled><span>생산라인1</span></label>
+							<label><input type="checkbox" name="line_id[3][]" value="2" disabled><span>생산라인2</span></label>
+							<label><input type="checkbox" name="line_id[3][]" value="3" disabled><span>생산라인3</span></label>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+-->
+	</div>
+
+	<div class="area-button is-page-end">
+		<a href="equip_item_list.html" class="btn-confirm is-line">목록</a>
+		<a href="#;" class="btn-confirm is-fill">등록</a>
+	</div>
+</div>
+
+<div class="layers type-normal" id="popup-category-setting" style="width:440px;">
+	<div class="layer-header"><strong>카테고리 관리</strong></div>
+	<div class="layer-contents">
+
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="category" title="카테고리명 입력자리" placeholder="등록할 카테고리명"></div>
+			<button type="button" class="btn-function is-line-black"><span>카테고리 등록</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<ul id="treeDemo" class="ztree"></ul>
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill layer-cancel">등록</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-manufacturer-find" style="width:440px;">
+	<div class="layer-header"><strong>제조사 검색</strong></div>
+	<div class="layer-contents">
+
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="s_maker" name="s_maker" title="제조사 입력자리" placeholder="검색할 제조사명"></div>
+			<button type="button" class="btn-function is-line-black"><span>제조사 검색</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top" id="maker_list_table">
+					<caption>제조사 리스트</caption>
+					<colgroup>
+						<col style="width:40px">
+						<col style="width:auto">
+						<col style="width:50px">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">제조사명</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>1</td>
+							<td class="dir-flow">테스트 제조사001A</td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+						<tr>
+							<td>2</td>
+							<td class="dir-flow">테스트 제조사002A</td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill layer-cancel">닫기</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<div class="layers type-normal" id="popup-account-find" style="width:440px;">
+	<div class="layer-header"><strong>거래처 조회</strong></div>
+	<div class="layer-contents">
+
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="s_client" title="거래처 검색 입력자리" placeholder="검색할 거래처명"></div>
+			<button type="button" class="btn-function is-line-black"><span>거래처 검색</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top" id="client_table">
+					<caption>거래처 리스트</caption>
+					<colgroup>
+						<col style="width:40px">
+						<col style="width:auto">
+						<col style="width:50px">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row">No</th>
+							<th scope="row">거래처명</th>
+							<th scope="row">선택</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>1</td>
+							<td class="dir-flow"><span class="check-change"> 테스트 거래처A</span></td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+						<tr>
+							<td>2</td>
+							<td class="dir-flow"><span class="check-change"> 테스트 거래처B</span></td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+						<tr>
+							<td>3</td>
+							<td class="dir-flow"><span class="check-change"> 테스트 거래처C</span></td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+						<tr>
+							<td>4</td>
+							<td class="dir-flow"><span class="check-change"> 테스트 거래처D</span></td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+						<tr>
+							<td>5</td>
+							<td class="dir-flow"><span class="check-change"> 테스트 거래처E</span></td>
+							<td><a href="#;" class="check-change underline-gray">선택</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script type="text/javascript">
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_equip.html');
+		$('#gnb .gnb-equip').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb-equip-item').addClass('active');
+		}, 100);
+
+	});
+	// 적용법인 선택 시 해당 법인의 생산라인 선택 활성화
+	$('.corp-chk').on('change', function(){
+		var $lines = $('.corp-lines[data-corp="' + $(this).data('corp') + '"] input[type=checkbox]');
+		if ($(this).is(':checked')) {
+			$lines.prop('disabled', false);
+		} else {
+			$lines.prop('checked', false).prop('disabled', true);
+		}
+	});
+	var setting = {
+			view: {
+					addHoverDom: addHoverDom,
+					removeHoverDom: removeHoverDom,
+					selectedMulti: false
+			},
+			check: {
+					enable: true
+			},
+			data: {
+					simpleData: {
+							enable: true
+					}
+			},
+			edit: {
+					enable: true
+			}
+	};
+
+	var zNodes =[
+			{ id:1, pId:0, name:"카테고리A", nocheck:true, open:true},
+			{ id:11, pId:1, name:"하위A", nocheck:true, open:true},
+			{ id:12, pId:1, name:"하위B", nocheck:true, open:true},
+			{ id:2, pId:0, name:"카테고리B", nocheck:true, open:true},
+			{ id:21, pId:2, name:"하위A", nocheck:true, open:true},
+			{ id:3, pId:0, name:"카테고리C", nocheck:true, open:true}
+	];
+
+	$(document).ready(function(){
+			$.fn.zTree.init($("#treeDemo"), setting, zNodes);
+	});
+
+	var newCount = 131 + 1;
+	function addHoverDom(treeId, treeNode) {
+			var sObj = $("#" + treeNode.tId + "_span");
+			if (treeNode.editNameFlag || $("#addBtn_"+treeNode.tId).length>0) return;
+			var addStr = "<span class='button add' id='addBtn_" + treeNode.tId
+					+ "' title='add node' onfocus='this.blur();'></span>";
+			sObj.after(addStr);
+			var btn = $("#addBtn_"+treeNode.tId);
+			if (btn) btn.bind("click", function(){
+					var zTree = $.fn.zTree.getZTreeObj("treeDemo");
+					zTree.addNodes(treeNode, {id:(newCount), pId:treeNode.id, nocheck:true, name:"new node" + (newCount++)});
+					return false;
+			});
+	};
+	function removeHoverDom(treeId, treeNode) {
+			$("#addBtn_"+treeNode.tId).unbind().remove();
+	};
+</script>
+<script src="./static/js/jquery.ztree.all.min.js"></script>
+<link rel="stylesheet" type="text/css" href="./static/css/metroStyle.css">
+<link rel="stylesheet" type="text/css" href="./static/css/thumb_uploader.css">
+<script src="./static/js/thumb_uploader.js"></script>
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

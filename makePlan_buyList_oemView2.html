@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+	<!-- Content -->
+<div id="content" class="no-search-area">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<h3>완제품(계열사) 발주 상세</h3>
+			</div>
+			<div class="right">
+				<div class="label-with-input">
+					<label>상태</label>
+					<input type="text" value="대기" disabled>
+				</div>
+				<a href="#popup-print" class="btn-function is-fill-point ml-10">발주서 인쇄</a>
+			</div>
+		</div>
+		<table class="th-left">
+			<caption>등록</caption>
+			<colgroup>
+				<col style="width:150px">
+				<col style="width:auto">
+				<col style="width:150px">
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<th scope="col">법인</th>
+					<td colspan="3">참살이(주)</td>
+				</tr>
+				<tr>
+					<th scope="col">발주일자</th>
+					<td>2026-10-13 09:30:00</td>
+					<th scope="col">발주번호</th>
+					<td>PUR1000004</td>
+				</tr>
+				<tr>
+					<th scope="col">거래법인</th>
+					<td>참살이에프에스(주)</td>
+					<th scope="col">입고요청일자</th>
+					<td>2026-10-13</td>
+				</tr>
+				<tr>
+					<th scope="col">담당자</th>
+					<td>강감찬</td>
+					<th scope="col">연락처</th>
+					<td>010-1234-5678</td>
+				</tr>
+				<tr>
+					<th scope="col">발주메모</th>
+					<td colspan="3">발주메모 출력</td>
+				</tr>
+				<tr>
+					<th scope="col">발주총액</th>
+					<td colspan="3">112,000 원</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="table-wrap mt-20">
+		<table class="th-top">
+			<caption>리스트</caption>
+			<colgroup>
+				<col style="width:8%">
+				<col style="width:auto">
+				<col style="width:15%">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:10%">
+				<col style="width:15%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">NO</th>
+					<th scope="row">제품명</th>
+					<th scope="row">입고단가</th>
+					<th scope="row">수량</th>
+					<th scope="row">단위(박스)</th>
+					<th scope="row">입고총량</th>
+					<th scope="row">합계금액</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>2</td>
+					<td class="dir-flow">테스트 제품012A</td>
+					<td>1,000원</td>
+					<td>12</td>
+					<td>박스</td>
+					<td>12박스</td>
+					<td class="dir-reverse">12,000원</td>
+				</tr>
+				<tr>
+					<td>1</td>
+					<td class="dir-flow">테스트 제품011A</td>
+					<td>1,000원</td>
+					<td>100</td>
+					<td>박스</td>
+					<td>100박스</td>
+					<td class="dir-reverse">100,000원</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="area-button is-page-end">
+		<a href="makePlan_buyList_oemList2.html" class="btn-confirm is-line">목록</a>
+		<a href="makePlan_buyList_oemModify2.html" class="btn-confirm is-fill">수정</a>
+		<a href="#;" class="btn-confirm is-fill">승인등록</a>
+	</div>
+</div>
+
+
+<div class="layers type-normal" id="popup-print" style="width:1200px;">
+	<div class="layer-header "><strong class="v-hidden">구매발주서</strong></div>
+	<div class="layer-contents">
+	
+		<div class="reportSection active">
+			<div class="inner ">
+				
+				<div class="reportTable">
+					<table>
+						<colgroup>
+							<col style="width:73%">
+							<col style="width:27%">
+						</colgroup>
+						<tbody>
+							<tr>
+								<td colspan="2">
+
+									<div class="reportTable">
+										<table>
+											<colgroup>
+												<col style="width:34%">
+												<col style="width:32%">
+												<col style="width:34%">
+											</colgroup>
+											<tbody>
+												<tr>
+													<td style=" vertical-align:top;">
+														<table class="custom-orderTable002" style="margin-top:30px; width:80%">
+															<colgroup>
+																<col style="width:80%">
+																<col style="width:20%">
+															</colgroup>
+															<tbody>
+																<tr>
+																	<td class="bdBottom">거래처명A</td>
+																	<td class="bdBottom"><strong>귀중</strong></td>
+																</tr>
+																<tr height="50">
+																	<td colspan="2">( 전화번호: 010-1234-5544 팩스번호: -- )</td>
+																</tr>
+																<tr>
+																	<td class="bdBottom"></td>
+																	<td class="bdBottom"><strong>귀하</strong></td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+													<td align="center" style=" vertical-align:top;" height="130">
+														<div class="custom-orderTableHD"><strong>구 매 발 주 서</strong></div>
+													</td>
+													<td>
+														<table class="borderUse table-style-none custom-orderTable001" style="margin-top:30px">
+															<colgroup>
+																<col style="width:20%">
+																<col style="width:80%">
+															</colgroup>
+															<tbody>
+																<tr>
+																	<th style="text-align:left">사업장 : </th>
+																	<td>참살이에프에스 (123-56-78901)</td>
+																</tr>
+																<tr>
+																	<th style="text-align:left">사업장 : </th>
+																	<td>테스트</td>
+																</tr>
+																<tr height="40">
+																	<th style="text-align:left">주 소 : </th>
+																	<td>서울특별시 강남구 역삼로 156 태광빌딩 6층</td>
+																</tr>
+																<tr>
+																	<th style="text-align:left">전화번호 : </th>
+																	<td>02-0000-0000</td>
+																</tr>
+																<tr>
+																	<th style="text-align:left">팩스번호 : </th>
+																	<td>--</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</tr>
+												<tr height="40">
+													<td colspan="3">발주번호 : 21134234</td>
+												</tr>
+												<tr>
+													<td colspan="3">
+														
+														<table class="borderUse">
+															<colgroup>
+																<col style="width:4.93%">
+																<col style="width:11.9%">
+																<col style="width:17.01%">
+																<col style="width:9.86%">
+																<col style="width:5.1%">
+																<col style="width:8.33%">
+																<col style="width:14.63%">
+																<col style="width:14.63%">
+																<col style="width:13.61%">
+															</colgroup>
+															<thead>
+																<tr bgcolor="#d0d0d0">
+																	<th><strong>No.</strong></th>
+																	<th><strong>품번</strong></th>
+																	<th><strong>품명</strong></th>
+																	<th><strong>규격</strong></th>
+																	<th><strong>단위</strong></th>
+																	<th><strong>납기일</strong></th>
+																	<th><strong>발주수량</strong></th>
+																	<th><strong>단가</strong></th>
+																	<th><strong>합계금액</strong></th>
+																</tr>
+															</thead>
+															<tbody>
+																<tr>
+																	<td align="center">1</td>
+																	<td>90012741</td>
+																	<td>테스트 완제품104A</td>
+																	<td></td>
+																	<td></td>
+																	<td align="center">20261013</td>
+																	<td align="right"></td>
+																	<td align="right">1,600.00</td>
+																	<td align="right"></td>
+																</tr>
+																<tr>
+																	<td align="center">2</td>
+																	<td>90012741</td>
+																	<td>테스트 완제품105A</td>
+																	<td></td>
+																	<td></td>
+																	<td align="center">20261013</td>
+																	<td align="right">1,692.00</td>
+																	<td align="right">3,300.00</td>
+																	<td align="right">5,583,600</td>
+																</tr>
+																<tr>
+																	<td align="center">3</td>
+																	<td>90012741</td>
+																	<td>테스트 완제품106A</td>
+																	<td></td>
+																	<td></td>
+																	<td align="center">20261013</td>
+																	<td align="right"></td>
+																	<td align="right">4,400.00</td>
+																	<td align="right"></td>
+																</tr>
+																<tr>
+																	<td align="center"></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td align="center"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																</tr>
+																<tr>
+																	<td align="center"></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td align="center"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																</tr>
+																<tr>
+																	<td align="center"></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td></td>
+																	<td align="center"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																	<td align="right"></td>
+																</tr>
+																<tr>
+																	<td align="center" colspan="6" bgcolor="#d0d0d0">소계</td>
+																	<td align="right">2,644.00</td>
+																	<td align="right"></td>
+																	<td align="right">\ 9,772,400</td>
+																</tr>
+															</tbody>
+														</table>
+
+													</td>
+												</tr>
+												<tr>
+													<td colspan="3">
+
+														<table class="borderUse">
+															<colgroup>
+																<col style="width:11.05%">
+																<col style="width:32.65%">
+																<col style="width:13.44%">
+																<col style="width:42.86%">
+															</colgroup>
+															<tbody>
+																<tr class="hdBDnone">
+																	<td align="center" bgcolor="#d0d0d0">지불조건</td>
+																	<td></td>
+																	<td style="border-right:none">금액합계 : </td>
+																	<td align="right"><strong>\ 9,772,400</strong></td>
+																</tr>
+																<tr>
+																	<td align="center" bgcolor="#d0d0d0">납품조건</td>
+																	<td></td>
+																	<td colspan="2" rowspan="3" style="vertical-align:top; line-height:28px">
+																		<div>위와 같이 발주하오니 계약조건을 준수하여 납품하여 주시기 바랍니다.</div>
+																		<div style="text-align:center; font-size:14px"><strong>2026 년 10 월 13 일</strong></div>
+																		<div style="text-align:center; font-size:14px"><strong>발주 담당자명</strong></div>
+																	</td>
+																</tr>
+																<tr>
+																	<td align="center" bgcolor="#d0d0d0">운반조건</td>
+																	<td></td>
+																</tr>
+																<tr height="40">
+																	<td align="center">비고</td>
+																	<td></td>
+																</tr>
+															</tbody>
+														</table>
+
+													</td>
+												</tr>
+												<tr height="40">
+													<td colspan="3">단가부가세구분: VAT 포함</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+				</div>
+
+				<style>
+					.custom-orderTableHD {display:inline-block; padding-bottom:3px; border-bottom:3px solid #333; letter-spacing:3px;}
+					.custom-orderTableHD strong {display:block; border-bottom:1px solid #333; font-size:36px;}
+					.reportTable table.borderUse.custom-orderTable001 th,
+					.reportTable table.borderUse.custom-orderTable001 td {height: 20px; padding:0;}
+					.custom-orderTable002 {font-size: 14px; text-align: center;}
+					.custom-orderTable002 td {height: 30px; padding:5px;}
+					.custom-orderTable002 .bdBottom {border-bottom: 1px solid #333;}
+				</style>
+
+			</div>
+		</div>
+		
+	</div>
+	<div class="prtBox"><button class="btn-print" type="button"><i></i>프린트출력</button></div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_buy.html');
+		$('#gnb .gnb-order').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb02-buyList-oem').addClass('active');
+			$('#lnb .lnb02-buyList-oem-b').addClass('active');
+		}, 100);
+		
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

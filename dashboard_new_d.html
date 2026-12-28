@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content">
+	<div class="dashboard-main dashboard-d" data-ui="TabMenu">
+
+		<div class="pageHeader">
+			<div class="tabs-underLine">
+				<div class="tab-items"><button type="button" data-content="menu" class="active">종합 현황</button><button type="button" data-content="menu">기간별 분석</button><button type="button" data-content="menu">원자재 분석</button><button type="button" data-content="menu">법인별 비교</button></div>
+				<p class="text-sub date" id="d-asof"></p>
+			</div>
+		</div>
+
+		<!-- 공통 필터 바 : 모든 화면에 적용 -->
+		<div class="d-sticky"><div class="d-filter">
+			<div class="d-fg"><span class="d-fl">법인</span><div class="d-chips" id="f-corp"></div></div>
+			<div class="d-fg"><span class="d-fl">기간 단위</span><div class="d-seg" id="f-unit"><button type="button" data-u="day" class="on">일</button><button type="button" data-u="month">월</button><button type="button" data-u="year">연</button></div></div>
+			<div class="d-fg"><span class="d-fl">기준</span><div class="d-nav"><button type="button" id="f-prev" aria-label="이전">◀</button><b id="f-label"></b><button type="button" id="f-next" aria-label="다음">▶</button><button type="button" id="f-today" class="d-today">오늘</button></div></div>
+			<div class="d-fg"><span class="d-fl">비교</span><select id="f-cmp" aria-label="비교 기준"><option value="prev">전기 (전일·전월·전년)</option><option value="yoy">전년 동기</option><option value="none">비교 안 함</option></select></div>
+			<div class="d-fr"><span class="text-sub" id="f-asof"></span><button type="button" class="d-btn" id="f-refresh">새로고침</button></div>
+		</div></div>
+
+		<!-- ===== 1. 종합 현황 ===== -->
+		<div class="active" data-content="content">
+			<div class="d-head"><h3>핵심 지표</h3><p class="text-sub" id="t1-sub"></p></div>
+			<div class="d-kpis" id="k-sum"></div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">조치 필요 알림</h3><p class="text-sub">현재(오늘) 기준 · 선택한 법인 합계 · 숫자를 누르면 해당 목록으로 이동합니다</p></div></div><div class="d-alerts" id="a-sum"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s8"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">입고·생산·출고 흐름</h3><p class="text-sub" id="flow-sub"></p></div></div><div id="c-flow"></div></section>
+				<section class="dashboardBox d-card s4"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">오늘 출고·배차 현황</h3><p class="text-sub" id="dv-sub"></p></div></div><div id="c-deliv"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s5"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">재고 현황</h3><p class="text-sub" id="stk-sub"></p></div></div><div id="c-stock"></div></section>
+				<section class="dashboardBox d-card s7"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">법인별 비중</h3><p class="text-sub" id="shr-sub"></p></div></div><div id="c-share"></div></section>
+			</div>
+		</div>
+
+		<!-- ===== 2. 기간별 분석 ===== -->
+		<div data-content="content">
+			<div class="d-head"><h3>기간별 분석</h3><p class="text-sub" id="t2-sub"></p></div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">기간별 추이</h3><p class="text-sub">선택 기간 단위 · 전기/전년 비교선 (톤)</p></div><div class="box-function"><select id="sel-tm" aria-label="추이 지표"><option value="in">입고량</option><option value="prod" selected>생산량</option><option value="out">출고량</option></select></div></div><div id="c-trend"></div></section>
+				<section class="dashboardBox d-card s6"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">품목군별 생산·출고</h3><p class="text-sub">법인이 취급하는 품목군만 표시 (톤)</p></div><div class="box-function"><select id="sel-gm" aria-label="품목군 지표"><option value="prod" selected>생산량</option><option value="out">출고량</option></select></div></div><div id="c-group"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s6"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">수율 추이</h3><p class="text-sub">수율 = 완제품 생산량 ÷ 투입 원자재량 (%) · 하단: 품목별 수율 Top5</p></div></div><div id="c-yield"></div></section>
+				<section class="dashboardBox d-card s6"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">불량률 추이</h3><p class="text-sub">불량률 = 불량 ÷ (양품+불량) (%) · 하단: 불량 사유 Top5</p></div></div><div id="c-dfc"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">거래처별 납품</h3><p class="text-sub" id="cu-sub"></p></div></div><div id="c-cust"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">기간 비교 표</h3><p class="text-sub">지표 × 기간 · 합계/평균 열 포함</p></div><div class="box-function"><button type="button" class="d-btn" id="b-xls">엑셀 다운로드</button></div></div><div class="d-scroll" id="c-pivot"></div></section>
+			</div>
+		</div>
+
+		<!-- ===== 3. 원자재 분석 ===== -->
+		<div data-content="content">
+			<div class="d-head"><h3>원자재 분석</h3><p class="text-sub" id="t3-sub"></p><div class="d-tools"><div class="d-seg d-kind" id="f-kind"><button type="button" data-k="raw" class="on">원자재</button><button type="button" data-k="sub">부자재</button></div><select id="sel-item" aria-label="품목 선택"></select></div></div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">수불 요약</h3><p class="text-sub" id="bal-sub"></p></div></div><div id="c-bal"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s8"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">사용량 추이</h3><p class="text-sub" id="use-sub"></p></div></div><div id="c-use"></div></section>
+				<section class="dashboardBox d-card s4"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">사용량 순위</h3><p class="text-sub" id="top-sub"></p></div></div><div id="c-top"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s7"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">재고일수·안전재고</h3><p class="text-sub">품목별 설정 안전재고 기준 · 재고일수 = 현재고 ÷ 최근 30일 일평균 사용량</p></div></div><div id="c-days"></div></section>
+				<section class="dashboardBox d-card s5"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">이론 사용량 vs 실사용 (로스)</h3><p class="text-sub">이론 = 생산량 × BOM 구성비 · 로스 = 실사용 − 이론</p></div></div><div id="c-loss"></div></section>
+			</div>
+		</div>
+
+		<!-- ===== 4. 법인별 비교 ===== -->
+		<div data-content="content">
+			<div class="d-head"><h3>법인별 비교</h3><p class="text-sub" id="t4-sub"></p></div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s12"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">법인 스코어보드</h3><p class="text-sub" id="sb-sub"></p></div><div class="box-function"><button type="button" class="d-btn" id="b-xls2">엑셀 다운로드</button></div></div><div class="d-scroll" id="c-score"></div></section>
+			</div>
+			<div class="d-grid">
+				<section class="dashboardBox d-card s7"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">법인별 추이</h3><p class="text-sub">지표 1개를 법인별로 겹쳐서 비교</p></div><div class="box-function"><select id="sel-cm" aria-label="비교 지표"><option value="in">입고량 (톤)</option><option value="prod" selected>생산량 (톤)</option><option value="out">출고량 (톤)</option><option value="yld">수율 (%)</option><option value="dfc">불량률 (%)</option><option value="stk">재고금액 (억)</option><option value="ont">납품 준수율 (%)</option></select></div></div><div id="c-corptrend"></div></section>
+				<section class="dashboardBox d-card s5"><div class="box-head vCenter"><div class="box-title"><h3 class="sizeSmall">법인별 취급 품목 구성</h3><p class="text-sub">법인마다 입고·출고 품목이 다릅니다</p></div></div><div id="c-mix"></div></section>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<style>
+	/* ===== 대시보드D — 생산·재고·출고 통합 대시보드 (PRD: docs/PRD_dashboard.md) =====
+	   기존 대시보드 컴포넌트 재사용: .dashboard-main / .pageHeader+.tabs-underLine / .dashboardBox / .box-head / .box-title / .text-sub
+	   색: 포인트 #61a630 · 블루 #76adda · 회색 #aeb3ba · 진한 #353d4a · 오류 #e23131 · 글자 #353d4a / 보조 #6d7683 · 구분선 #eaeaea */
+	.dashboard-d { --ink:#353d4a; --sub:#6d7683; --line:#eaeaea; }
+	.dashboard-d .d-grid { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:30px; margin-top:30px; }
+	.dashboard-d .s4 { grid-column:span 4; } .dashboard-d .s5 { grid-column:span 5; } .dashboard-d .s6 { grid-column:span 6; } .dashboard-d .s7 { grid-column:span 7; } .dashboard-d .s8 { grid-column:span 8; } .dashboard-d .s12 { grid-column:span 12; }
+	.dashboard-d .d-card { min-width:0; }
+	.dashboard-d .d-card .box-head { margin-bottom:20px; }
+	.dashboard-d .box-title .text-sub { margin-top:2px; font-size:1.3rem; }
+	.dashboard-d small { font-size:1.2rem; font-weight:400; color:#868686; margin-left:2px; }
+	.dashboard-d .d-note { margin-top:12px; font-size:1.2rem; line-height:18px; color:#868686; }
+	.dashboard-d .d-chart { display:block; width:100%; height:auto; }
+	.dashboard-d select { height:34px; padding:0 30px 0 12px; border:1px solid #e2e2e2; border-radius:17px; background-color:#fff; color:var(--ink); font-size:1.3rem; }
+	/* 공통 필터 바 */
+	/* 필터 바 고정: #content 의 안쪽 여백(--cp)만큼 위로 붙이고, 그 위 14px 은 페이지 배경색으로 덮어 뒤로 지나가는 내용이 보이지 않게 함 */
+	.dashboard-d { --cp:30px; }
+	@media (max-width:1280px) { .dashboard-d { --cp:15px; } }
+	.dashboard-d .d-sticky { position:sticky; top:calc(var(--cp) * -1); z-index:30; margin-top:6px; padding-top:14px; background:#F5F6FA; }
+	.dashboard-d .d-filter { display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; padding:14px 20px; border-radius:10px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+	.dashboard-d .d-fg { display:flex; align-items:center; gap:10px; }
+	.dashboard-d .d-fl { font-size:1.2rem; font-weight:700; color:#868686; }
+	.dashboard-d .d-fr { display:flex; align-items:center; gap:12px; margin-left:auto; }
+	.dashboard-d .d-chips { display:flex; flex-wrap:wrap; gap:6px; }
+	.dashboard-d .d-chips button, .dashboard-d .d-seg button { height:32px; padding:0 14px; border:1px solid #e2e2e2; border-radius:16px; background:#fff; color:var(--sub); font-size:1.3rem; cursor:pointer; }
+	.dashboard-d .d-chips button.on { border-color:#61a630; background:#f2f7f2; color:#4c8225; font-weight:700; }
+	.dashboard-d .d-chips button i { display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:50%; }
+	.dashboard-d .d-seg { display:inline-flex; gap:4px; }
+	.dashboard-d .d-seg button { padding:0 18px; }
+	.dashboard-d .d-seg button.on { border-color:#61a630; background:#61a630; color:#fff; font-weight:700; }
+	.dashboard-d .d-nav { display:flex; align-items:center; gap:6px; }
+	.dashboard-d .d-nav button { height:32px; min-width:32px; padding:0 8px; border:1px solid #e2e2e2; border-radius:16px; background:#fff; color:var(--sub); font-size:1.2rem; cursor:pointer; }
+	.dashboard-d .d-nav button:disabled { opacity:.35; cursor:default; }
+	.dashboard-d .d-nav b { min-width:150px; text-align:center; font-size:1.5rem; font-weight:700; color:var(--ink); }
+	.dashboard-d .d-nav .d-today { padding:0 12px; margin-left:4px; }
+	.dashboard-d .d-btn { height:32px; padding:0 14px; border:1px solid #d5d5d5; border-radius:16px; background:#fff; color:var(--ink); font-size:1.3rem; cursor:pointer; }
+	.dashboard-d .d-btn:hover { border-color:#61a630; color:#4c8225; }
+	/* 섹션 머리말 */
+	.dashboard-d .d-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin-top:28px; }
+	.dashboard-d .d-head h3 { font-size:2.4rem; font-weight:600; }
+	.dashboard-d .d-tools { display:flex; align-items:center; gap:8px; margin-left:auto; }
+	/* KPI */
+	.dashboard-d .d-kpis { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:14px; margin-top:20px; }
+	.dashboard-d .d-kpi { padding:18px 18px 14px; border-radius:12px; background:#fff; min-width:0; }
+	.dashboard-d .d-kl { font-size:1.3rem; font-weight:500; color:#868686; }
+	.dashboard-d .d-kv { margin-top:6px; font-size:2.6rem; font-weight:700; letter-spacing:-.5px; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+	.dashboard-d .d-kv small { font-size:1.3rem; margin-left:3px; }
+	.dashboard-d .d-kd { display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; margin-top:6px; font-size:1.2rem; color:var(--sub); min-height:24px; }
+	.dashboard-d .d-spark { display:block; width:100%; height:34px; margin-top:8px; }
+	.dashboard-d .d-chip { display:inline-block; padding:0 8px; border-radius:6px; font-size:1.2rem; font-weight:500; line-height:2.4rem; background:#f5f5f5; color:#6d7683; white-space:nowrap; }
+	.dashboard-d .d-chip.ok { border-radius:20px; background:#dffff3; color:#1f9d6b; box-shadow:inset 0 0 0 1px #4dd18c; }
+	.dashboard-d .d-chip.bad { background:#ffecec; color:#e23131; }
+	.dashboard-d .d-chip.warn { background:#fff4dc; color:#a56a00; }
+	/* 알림 */
+	.dashboard-d .d-alerts { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; }
+	.dashboard-d .d-alert { display:block; padding:16px 18px; border-radius:10px; background:#fafafa; border:1px solid transparent; color:var(--ink); text-decoration:none; transition:all .15s; }
+	.dashboard-d .d-alert:hover { border-color:#61a630; background:#f2f7f2; }
+	.dashboard-d .d-alert span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-d .d-alert b { display:block; margin-top:6px; font-size:2.8rem; font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-d .d-alert b small { font-size:1.3rem; }
+	.dashboard-d .d-alert.hot { background:#fff6f6; }
+	.dashboard-d .d-alert.hot b { color:#e23131; }
+	.dashboard-d .d-alert.zero b { color:#1f9d6b; }
+	/* 범례 · 요약 */
+	.dashboard-d .d-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-size:1.2rem; color:var(--sub); }
+	.dashboard-d .d-legend i { display:inline-block; width:12px; height:10px; margin-right:6px; border-radius:2px; vertical-align:-1px; }
+	.dashboard-d .d-legend i.ln { width:18px; height:2px; vertical-align:3px; border-radius:0; }
+	.dashboard-d .d-legend i.ds { width:18px; height:0; border-top:2px dashed #868686; background:none; vertical-align:3px; border-radius:0; }
+	.dashboard-d .d-inline { display:flex; flex-wrap:wrap; margin-top:16px; border-top:1px solid var(--line); }
+	.dashboard-d .d-inline li { flex:1 1 110px; padding:12px 14px 0 0; }
+	.dashboard-d .d-inline span { display:block; font-size:1.2rem; color:var(--sub); }
+	.dashboard-d .d-inline b { font-size:1.6rem; font-weight:700; font-variant-numeric:tabular-nums; }
+	/* 막대 */
+	.dashboard-d .d-bar { position:relative; height:8px; border-radius:4px; background:#dfdfdf; }
+	.dashboard-d .d-bar > i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:#4dd18c; }
+	.dashboard-d .d-bar > i.bl { background:#76adda; } .dashboard-d .d-bar > i.rd { background:#fc7777; } .dashboard-d .d-bar > i.gr { background:#aeb3ba; } .dashboard-d .d-bar > i.yl { background:#f3b83f; }
+	.dashboard-d .d-bar > em { position:absolute; top:-3px; bottom:-3px; width:2px; background:#353d4a; border-radius:1px; }
+	.dashboard-d .d-seg2 { display:flex; height:12px; border-radius:6px; overflow:hidden; background:#dfdfdf; }
+	.dashboard-d .d-seg2 i { display:block; height:100%; }
+	/* 배차 */
+	.dashboard-d .d-st li { display:grid; grid-template-columns:64px 1fr 40px; align-items:center; gap:10px; padding:7px 0; font-size:1.3rem; }
+	.dashboard-d .d-st li b { text-align:right; font-variant-numeric:tabular-nums; }
+	/* 배차 완료율 — 링 게이지(그려지는 모션) + 숫자 카운트업 */
+	.dashboard-d .d-dg { display:flex; align-items:center; gap:16px; margin-bottom:10px; padding:14px 18px; border-radius:12px; background:linear-gradient(135deg,#f4f9f5 0%,#e1f5e8 100%); box-shadow:inset 0 0 0 1px rgba(77,209,140,.28); }
+	.dashboard-d .d-dg svg { flex:none; width:78px; height:78px; overflow:visible; }
+	.dashboard-d .d-dg .arc { stroke-dasharray:var(--c); stroke-dashoffset:var(--c); animation:dArc 1.1s cubic-bezier(.22,.8,.3,1) .1s forwards; filter:drop-shadow(0 0 4px rgba(47,179,109,.45)); }
+	@keyframes dArc { to { stroke-dashoffset:var(--o); } }
+	@media (prefers-reduced-motion:reduce) { .dashboard-d .d-dg .arc { animation:none; stroke-dashoffset:var(--o); } }
+	.dashboard-d .d-dgt span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-d .d-dgt strong { display:block; margin-top:2px; font-size:3.4rem; font-weight:700; line-height:1.1; letter-spacing:-.5px; color:#1b7f4b; font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(77,209,140,.35); }
+	.dashboard-d .d-dgt em { display:block; margin-top:4px; font-style:normal; font-size:1.2rem; color:var(--sub); }
+	.dashboard-d .d-dgt em b { color:#e23131; }
+	/* 표 */
+	.dashboard-d .d-tbl { width:100%; border-collapse:collapse; font-size:1.3rem; font-variant-numeric:tabular-nums; }
+	.dashboard-d .d-tbl th, .dashboard-d .d-tbl td { padding:10px 10px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+	.dashboard-d .d-tbl th { font-weight:600; color:#868686; background:#fafafa; }
+	.dashboard-d .d-tbl th:first-child, .dashboard-d .d-tbl td:first-child { text-align:left; }
+	.dashboard-d .d-tbl td:first-child { font-weight:600; color:var(--ink); }
+	.dashboard-d .d-tbl tr.tot td { background:#fafafa; font-weight:700; }
+	.dashboard-d .d-tbl td small { display:block; margin:2px 0 0; }
+	.dashboard-d .d-tbl .up { color:#1f9d6b; } .dashboard-d .d-tbl .dn { color:#e23131; }
+	.dashboard-d .d-tbl td.lt, .dashboard-d .d-tbl th.lt { text-align:left; }
+	.dashboard-d .d-tbl .w-bar { width:140px; }
+	.dashboard-d .d-tbl th.col-on { background:#f2f7f2; color:#4c8225; }
+	.dashboard-d .d-tbl td.col-on { background:#fbfdfb; }
+	.dashboard-d .d-scroll { overflow-x:auto; }
+	/* Tables (Community) 시스템 — 테이블 + 상태 배지
+	   테이블: 흰 배경 · 1px #eaecf0 · r8 / 헤더 h44 #fcfcfd, 12/18 Medium #667085 / 셀 h44, 14/20 Regular #667085, 강조 Medium #101828, 구분선 #eaecf0
+	   배지: pill r16, 패딩 2/8/2/6, 점 6px, 12/18 Medium — Active(green) · Inactive(gray) · Blue / 오류·경고는 같은 토큰 계열(#fef3f2·#fffaeb) */
+	.dashboard-d .d-ut { overflow-x:auto; background:#fff; border:1px solid #eaecf0; border-radius:8px; }
+	.dashboard-d .d-ut table { width:100%; border-collapse:collapse; }
+	.dashboard-d .d-ut th { padding:12px 16px; background:#fcfcfd; border-bottom:1px solid #eaecf0; text-align:left; font-size:1.2rem; line-height:18px; font-weight:500; color:#667085; white-space:nowrap; }
+	.dashboard-d .d-ut td { padding:12px 16px; border-bottom:1px solid #eaecf0; text-align:left; font-size:1.4rem; line-height:20px; font-weight:400; color:#667085; white-space:nowrap; }
+	.dashboard-d .d-ut td { vertical-align:middle; }
+	.dashboard-d .d-ut td.bd { padding-top:11px; padding-bottom:11px; line-height:0; }
+	.dashboard-d .d-ut td:first-child { font-weight:500; color:#101828; }
+	.dashboard-d .d-ut td b { font-weight:600; color:#101828; }
+	.dashboard-d .d-ut td small.in { display:inline; margin-left:4px; }
+	.dashboard-d .d-ut td small { display:block; margin:0; font-size:1.2rem; font-weight:400; color:#868686; }
+	.dashboard-d .d-ut td small.up, .dashboard-d .d-ut td span.up, .dashboard-d .d-ut td .up { color:#1f9d6b; }
+	.dashboard-d .d-ut td small.dn, .dashboard-d .d-ut td span.dn, .dashboard-d .d-ut td .dn { color:#e23131; }
+	.dashboard-d .d-ut th.col-on { background:#f2f7f2; color:#4c8225; }
+	.dashboard-d .d-ut td.col-on { background:#fbfdfb; }
+	.dashboard-d .d-ut tr.tot td { background:#fcfcfd; font-weight:500; color:#101828; }
+	.dashboard-d .d-ut tbody tr:last-child td { border-bottom:0; }
+	.dashboard-d .d-cb { display:flex; align-items:center; gap:10px; }
+	.dashboard-d .d-cb .d-bar { flex:none; }
+	.dashboard-d .d-cb span { font-weight:500; color:#344054; font-variant-numeric:tabular-nums; }
+	.dashboard-d .d-sh { margin:18px 0 8px; font-size:1.3rem; font-weight:700; color:var(--ink); }
+	.dashboard-d .d-sh small { display:inline; margin-left:6px; font-size:1.2rem; font-weight:400; color:#868686; }
+	.dashboard-d .d-ut tr:last-child td { border-bottom:0; }
+	.dashboard-d .d-ut td.pri { font-weight:500; color:#101828; }
+	.dashboard-d .d-ut td.sec { font-weight:500; color:#344054; }
+	.dashboard-d .d-ut td.emp { padding:28px 16px; text-align:center; }
+	.dashboard-d .d-bdg { display:inline-flex; align-items:center; gap:6px; padding:2px 8px 2px 6px; border-radius:16px; font-size:1.2rem; line-height:18px; font-weight:500; white-space:nowrap; background:#f2f4f7; color:#364254; }
+	.dashboard-d .d-bdg i { flex:none; width:6px; height:6px; border-radius:50%; background:#6c778b; }
+	.dashboard-d .d-bdg.ok { background:#ecfdf3; color:#037847; } .dashboard-d .d-bdg.ok i { background:#14ba6d; }
+	.dashboard-d .d-bdg.gray { background:#f2f4f7; color:#364254; } .dashboard-d .d-bdg.gray i { background:#6c778b; }
+	.dashboard-d .d-bdg.blue { background:#f7faff; color:#0070ff; } .dashboard-d .d-bdg.blue i { background:#0070ff; }
+	.dashboard-d .d-bdg.warn { background:#fffaeb; color:#b54708; } .dashboard-d .d-bdg.warn i { background:#f79009; }
+	.dashboard-d .d-bdg.err { background:#fef3f2; color:#b42318; } .dashboard-d .d-bdg.err i { background:#f04438; }
+	/* 순위 리스트 */
+	.dashboard-d .d-rank li { display:flex; align-items:flex-start; gap:12px; padding:11px 0; border-top:1px solid var(--line); }
+	.dashboard-d .d-rank li:first-child { padding-top:0; border-top:0; }
+	.dashboard-d .d-rk { flex:none; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:#f2f7f2; font-size:1.2rem; font-weight:700; color:#4c8225; }
+	.dashboard-d .d-rb { flex:1; min-width:0; }
+	.dashboard-d .d-rt { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:1.4rem; }
+	.dashboard-d .d-rt span { font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-d .d-rs { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; font-size:1.2rem; color:var(--sub); }
+	/* 수불 요약 */
+	.dashboard-d .d-bal { display:flex; align-items:stretch; gap:10px; }
+	.dashboard-d .d-bal > div { flex:1; padding:16px 18px; border-radius:10px; background:#fafafa; min-width:0; }
+	.dashboard-d .d-bal > div.res { background:#f2f7f2; }
+	.dashboard-d .d-bal span { display:block; font-size:1.3rem; color:var(--sub); }
+	.dashboard-d .d-bal b { display:block; margin-top:6px; font-size:2.4rem; font-weight:700; font-variant-numeric:tabular-nums; }
+	.dashboard-d .d-bal b small { font-size:1.3rem; }
+	.dashboard-d .d-bal > em { flex:none; align-self:center; font-style:normal; font-size:2rem; font-weight:700; color:#aeb3ba; }
+	/* 법인 구성 */
+	.dashboard-d .d-mix { padding:14px 16px; margin-bottom:10px; border-radius:10px; background:#fafafa; }
+	.dashboard-d .d-mix:last-child { margin-bottom:0; }
+	.dashboard-d .d-mix h4 { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:1.4rem; font-weight:700; }
+	.dashboard-d .d-mix h4 i { width:10px; height:10px; border-radius:50%; }
+	.dashboard-d .d-mix p { margin-top:8px; font-size:1.2rem; line-height:1.6; color:var(--sub); }
+	.dashboard-d .d-mix p b { color:var(--ink); }
+	.dashboard-d .d-empty { padding:36px 0; text-align:center; color:#868686; font-size:1.3rem; }
+	@media (max-width:1240px) { .dashboard-d .d-kpis { grid-template-columns:repeat(4, minmax(0,1fr)); } .dashboard-d .d-alerts { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+	@media (max-width:1280px) { .dashboard-d .s4, .dashboard-d .s5, .dashboard-d .s6, .dashboard-d .s7, .dashboard-d .s8 { grid-column:span 12; } .dashboard-d .d-bal { flex-wrap:wrap; } }
+</style>
+
+<script>
+$(function(){
+	// LNB: 대시보드 메뉴 (outline/lnb_dashboard.html)
+	$('#lnb .lnb-wrap').load('outline/lnb_dashboard.html');
+	setTimeout(function(){ $('#lnb .lnb-dashboard-d').addClass('active'); }, 100);
+});
+</script>
+
+<script>
+/* ========================================================================
+   대시보드D 샘플 로직 — 더미 데이터를 날짜·법인 기준으로 결정적(deterministic)으로 생성합니다.
+   실서비스 연동 시 agg()/series() 가 읽는 일 단위 집계(dash_daily_*)를 API 응답으로 교체하면 화면은 그대로 동작합니다.
+   ======================================================================== */
+(function(){
+'use strict';
+var DAY = 864e5;
+function dn(y,m,d){ return Math.floor(Date.UTC(y,m-1,d)/DAY); }
+function dd(n){ var t=new Date(n*DAY); return {y:t.getUTCFullYear(), m:t.getUTCMonth()+1, d:t.getUTCDate(), w:t.getUTCDay()}; }
+function pad(n){ return n<10?'0'+n:''+n; }
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+function hash(a,b,c){ var h=Math.imul(a+1,374761393)^Math.imul(b+7,668265263)^Math.imul(c+13,1274126177); h=Math.imul(h^(h>>>13),1103515245); h^=h>>>16; return (h>>>0)/4294967296; }
+var WK = ['일','월','화','수','목','금','토'];
+var TODAY = dn(2026,11,24), START = dn(2020,12,31), N = TODAY-START+1, PART = .93; /* 오늘은 집계 중이라 일부 미반영(가정) */
+
+/* ---------- 기준정보 (더미) : 법인마다 취급 품목이 다릅니다 ---------- */
+var CORPS = [ {id:0,name:'참살이(주)',k:1,col:'#61a630'}, {id:1,name:'콩살이(주)',k:.62,col:'#76adda'}, {id:2,name:'참살이에프에스',k:.38,col:'#aeb3ba'} ];
+var GROUPS = [ {n:'테스트 상품류A',w:[.45,.5,0]}, {n:'테스트 상품류B',w:[.3,0,.55]}, {n:'테스트 상품류C',w:[.25,.3,.45]}, {n:'테스트 상품류D',w:[0,.2,0]} ];
+var CUST = [ {n:'테스트 거래처A',w:[.3,.25,0]}, {n:'테스트 거래처B',w:[.22,0,.35]}, {n:'테스트 거래처C',w:[.18,.3,.2]}, {n:'테스트 거래처D',w:[.12,.2,.25]}, {n:'테스트 거래처E',w:[.1,.15,.2]}, {n:'테스트 거래처F',w:[.08,.1,0]} ];
+var ITEMS = {
+	raw: [ {n:'테스트 원자재001A',r:[.34,.28,0],cover:9}, {n:'테스트 원자재002A',r:[.26,0,.4],cover:7}, {n:'테스트 원자재003A',r:[.18,.32,.3],cover:6}, {n:'테스트 원자재004A',r:[.12,.2,.3],cover:11}, {n:'테스트 원자재005A',r:[.1,.2,0],cover:8} ],
+	sub: [ {n:'테스트 부자재001A',r:[.4,.35,.3],cover:12}, {n:'테스트 부자재002A',r:[.3,0,.4],cover:8}, {n:'테스트 부자재003A',r:[.2,.4,.3],cover:5.5}, {n:'테스트 부자재004A',r:[.1,.25,0],cover:10} ]
+};
+var KINDS = ['raw','sub'], KNAME = {raw:'원자재',sub:'부자재'};
+var PAL = ['#61a630','#76adda','#aeb3ba','#353d4a','#b8dd9a'];
+/* 오늘(11/24) 출고 상태 [미배차, 배차, 상차, 배송중, 완료] — 법인별 */
+var TODAYD = [[2,5,3,4,9],[1,2,2,2,5],[0,1,1,1,3]], DELAYED = [1,1,0], EXPIRY = [3,2,2], INLATE = [1,0,1];
+var STNAME = ['미배차','배차','상차','배송중','완료'], STCOL = ['rd','yl','bl','gr',''], STBDG = ['err','warn','gray','blue','ok'];
+var VEH = [ {no:'차량 01',dr:'이순신',c:0,cu:3,st:3}, {no:'차량 02',dr:'안중근',c:0,cu:4,st:4}, {no:'차량 03',dr:'유관순',c:0,cu:2,st:2}, {no:'차량 04',dr:'장영실',c:1,cu:3,st:3}, {no:'차량 05',dr:'김유신',c:2,cu:2,st:1} ];
+
+/* ---------- 일 단위 더미 데이터 생성 (누적합 배열로 구간 합계를 O(1)에 계산) ---------- */
+function cum(a){ var c=new Float64Array(a.length+1); for(var i=0;i<a.length;i++) c[i+1]=c[i]+a[i]; return c; }
+function wk(d){ var w=dd(d).w; return w===0?.1:w===6?.45:1; }
+function wk2(d){ var w=dd(d).w; return w===0?.15:w===6?.5:1; }
+function season(d,ph){ var doy=d-dn(dd(d).y,1,1); return 1+.1*Math.sin(2*Math.PI*(doy-60+ph)/365); }
+var D = {prod:[],out:[],yp:[],dp:[],dtot:[],dok:[],fg:[],inf:{raw:[],sub:[]},use:{raw:[],sub:[]},th:{raw:[],sub:[]},stk:{raw:[],sub:[]},avg:{raw:[],sub:[]}};
+CORPS.forEach(function(co){
+	var c=co.id, k=co.k, prod=new Float64Array(N), yld=new Float64Array(N), yp=new Float64Array(N), dp=new Float64Array(N), out=new Float64Array(N), dtot=new Float64Array(N), dok=new Float64Array(N), fg=new Float64Array(N);
+	for (var t=0;t<N;t++){
+		var d=START+t, g=1+.06*((d-TODAY)/365), part=(d===TODAY?PART:1);
+		prod[t]=30*k*wk(d)*season(d,0)*g*(.9+.2*hash(c,1,d))*part;
+		out[t]=28.5*k*wk2(d)*season(d,20)*g*(.9+.2*hash(c,2,d))*part;
+		yld[t]=clamp(92.4+2.4*Math.sin(d/11+c*2)+2*(hash(c,3,d)-.5),88,96.5);
+		var df=clamp(.9+.35*Math.sin(d/17+c)+.5*(hash(c,4,d)-.5),.3,1.8);
+		yp[t]=yld[t]*prod[t]; dp[t]=df*prod[t];
+		dtot[t]=Math.round(out[t]*.8); dok[t]=Math.round(dtot[t]*clamp(.955+.07*(hash(c,5,d)-.5),.9,.995));
+		fg[t]=28.5*k*.79*(2.1+.5*Math.sin(2*Math.PI*d/29+c));
+	}
+	var ts=TODAY-START, sum=TODAYD[c].reduce(function(a,b){return a+b;},0); dtot[ts]=sum; dok[ts]=sum-DELAYED[c];
+	D.prod[c]=cum(prod); D.out[c]=cum(out); D.yp[c]=cum(yp); D.dp[c]=cum(dp); D.dtot[c]=cum(dtot); D.dok[c]=cum(dok); D.fg[c]=fg;
+	KINDS.forEach(function(kd){
+		D.inf[kd][c]=[]; D.use[kd][c]=[]; D.th[kd][c]=[]; D.stk[kd][c]=[]; D.avg[kd][c]=[];
+		ITEMS[kd].forEach(function(it,i){
+			var r=it.r[c], infA=new Float64Array(N), useA=new Float64Array(N), thA=new Float64Array(N), stk=new Float64Array(N), avg=0;
+			if (r>0){
+				avg=30*k*.79*(kd==='raw'?r/.924:.18*r);
+				var L=avg*it.cover, s=L;
+				for (var t=0;t<N;t++){
+					var d=START+t, use, th;
+					if (kd==='raw'){ use=prod[t]/(yld[t]/100)*r; th=prod[t]/.94*r; } else { use=prod[t]*.18*r*(1+(94-yld[t])/100*1.5); th=prod[t]*.18*r; }
+					var oth=use*.01, target=L*(1+.22*Math.sin(2*Math.PI*d/41+i*1.3+c));
+					var inf=dd(d).w===0?0:Math.max(0,use+oth+.3*(target-s)+(hash(c*10+i,6,d)-.5)*avg*.6);
+					s=s+inf-use-oth; useA[t]=use; thA[t]=th; infA[t]=inf; stk[t]=s;
+				}
+			}
+			D.inf[kd][c][i]=cum(infA); D.use[kd][c][i]=cum(useA); D.th[kd][c][i]=cum(thA); D.stk[kd][c][i]=stk; D.avg[kd][c][i]=avg;
+		});
+	});
+});
+
+/* ---------- 집계 함수 ---------- */
+function R(s,e){ if (s>TODAY||e<START) return null; return [Math.max(s,START)-START, Math.min(e,TODAY)-START]; }
+function cs(a,r){ return a[r[1]+1]-a[r[0]]; }
+function price(kd){ return kd==='raw'?1.3:2.4; }
+function stockQty(kd,c,i,t){ return D.stk[kd][c][i][t]; }
+function stockAmt(c,t){ var a=D.fg[c][t]*2.6; KINDS.forEach(function(kd){ ITEMS[kd].forEach(function(it,i){ a+=stockQty(kd,c,i,t)*price(kd); }); }); return a/100; }
+function agg(m,s,e,list){
+	var r=R(s,e); if (!r) return null; var a=0,b=0;
+	list.forEach(function(c){
+		if (m==='in'){ KINDS.forEach(function(kd){ ITEMS[kd].forEach(function(it,i){ a+=cs(D.inf[kd][c][i],r); }); }); }
+		else if (m==='prod') a+=cs(D.prod[c],r);
+		else if (m==='out') a+=cs(D.out[c],r);
+		else if (m==='yld'){ a+=cs(D.yp[c],r); b+=cs(D.prod[c],r); }
+		else if (m==='dfc'){ a+=cs(D.dp[c],r); b+=cs(D.prod[c],r); }
+		else if (m==='ont'){ a+=cs(D.dok[c],r); b+=cs(D.dtot[c],r); }
+		else if (m==='stk') a+=stockAmt(c,r[1]);
+	});
+	if (m==='yld'||m==='dfc') return b?a/b:null;
+	if (m==='ont') return b?a/b*100:null;
+	return a;
+}
+function gAgg(g,m,s,e,list){ var r=R(s,e); if(!r) return null; var a=0; list.forEach(function(c){ a+=GROUPS[g].w[c]*cs(D[m][c],r); }); return a; }
+function cuAgg(j,s,e,list){ var r=R(s,e); if(!r) return null; var a=0; list.forEach(function(c){ a+=CUST[j].w[c]*cs(D.out[c],r); }); return a; }
+function iSum(src,kd,i,s,e,list){ var r=R(s,e); if(!r) return null; var a=0; list.forEach(function(c){ if (ITEMS[kd][i].r[c]>0) a+=cs(D[src][kd][c][i],r); }); return a; }
+function iStk(kd,i,t,list){ var a=0; list.forEach(function(c){ if (ITEMS[kd][i].r[c]>0) a+=stockQty(kd,c,i,t); }); return a; }
+function iAvg30(kd,i,t,list){ var a=0; list.forEach(function(c){ if (ITEMS[kd][i].r[c]>0){ var u=D.use[kd][c][i], from=Math.max(0,t-29); a+=(u[t+1]-u[from])/(t+1-from); } }); return a; }
+function iSafe(kd,i,list){ var a=0; list.forEach(function(c){ a+=D.avg[kd][c][i]*5; }); return a; }
+function avail(kd,i,list){ return list.some(function(c){ return ITEMS[kd][i].r[c]>0; }); }
+
+/* ---------- 상태 · 기간 ---------- */
+var state = {corps:[0,1,2], unit:'day', anchor:TODAY, cmp:'prev', kind:'raw', item:-1};
+function bucketRange(day,unit){ var a=dd(day); if (unit==='day') return [day,day]; if (unit==='month') return [dn(a.y,a.m,1),dn(a.y,a.m+1,1)-1]; return [dn(a.y,1,1),dn(a.y+1,1,1)-1]; }
+function bucketEnd(day,unit){ return bucketRange(day,unit)[1]; }
+function shiftRange(s,e,unit,mode){
+	if (mode==='none') return null;
+	var a=dd(s), ns;
+	if (mode==='yoy'||unit==='year') ns=dn(a.y-1,a.m,a.d);
+	else if (unit==='month') ns=dn(a.y,a.m-1,1);
+	else ns=s-1;
+	var ne=Math.min(ns+(e-s), bucketEnd(ns,unit));
+	return [ns,ne];
+}
+function anchorRange(){ var r=bucketRange(state.anchor,state.unit); return {s:r[0], e:Math.min(r[1],TODAY), fe:r[1]}; }
+function cmpRange(){ var a=anchorRange(); return shiftRange(a.s,a.e,state.unit,state.cmp); }
+function cmpLabel(){ if (state.cmp==='none') return ''; if (state.cmp==='yoy') return '전년 동기'; return {day:'전일',month:'전월',year:'전년'}[state.unit]; }
+function dlabel(day){ var a=dd(day); return a.y+'. '+pad(a.m)+'. '+pad(a.d)+' ('+WK[a.w]+')'; }
+function periodLabel(){ var a=dd(state.anchor); if (state.unit==='day') return dlabel(state.anchor); if (state.unit==='month') return a.y+'년 '+a.m+'월'; return a.y+'년'; }
+function unitName(){ return {day:'일별',month:'월별',year:'연도별'}[state.unit]; }
+function buckets(){
+	var out=[], a=dd(state.anchor), i, b;
+	if (state.unit==='day'){ for (i=-13;i<=0;i++){ var day=state.anchor+i, x=dd(day); out.push({s:day,e:day,l:[pad(x.m)+'/'+pad(x.d),'('+WK[x.w]+')',x.w===0||x.w===6],cur:i===0}); } }
+	else if (state.unit==='month'){ for (i=1;i<=12;i++){ out.push({s:dn(a.y,i,1),e:dn(a.y,i+1,1)-1,l:[i+'월','',false],cur:i===a.m}); } }
+	else { for (i=-4;i<=0;i++){ var y=a.y+i; out.push({s:dn(y,1,1),e:dn(y+1,1,1)-1,l:[''+y,'',false],cur:i===0}); } }
+	out.forEach(function(b){ b.fut=b.s>TODAY; b.part=!b.fut&&b.e>TODAY||(b.s===TODAY&&b.e===TODAY); b.ce=Math.min(b.e,TODAY); });
+	return out;
+}
+function series(k,list,bks){ return bks.map(function(b){ return b.fut?null:agg(k,b.s,b.ce,list); }); }
+function cmpSeries(k,list,bks){ return bks.map(function(b){ if (b.fut) return null; var c=shiftRange(b.s,b.ce,state.unit,state.cmp); return c?agg(k,c[0],c[1],list):null; }); }
+
+/* ---------- 표시 형식 ---------- */
+function fmt(v,dec){ if (v==null||isNaN(v)) return '-'; return v.toLocaleString('ko-KR',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function ft(v){ return fmt(v, Math.abs(v)>=1000?0:1); }
+/* 숫자 카운트업 (모션 줄이기 설정 시 생략) */
+function countUp(sel){
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	$(sel).each(function(){
+		var el=this, v=parseFloat(el.getAttribute('data-v')), t0=null;
+		function step(ts){ if (!t0) t0=ts; var p=Math.min(1,(ts-t0)/900), e=1-Math.pow(1-p,3); el.textContent=fmt(v*e,1)+'%'; if (p<1) requestAnimationFrame(step); }
+		el.textContent='0.0%'; requestAnimationFrame(step);
+	});
+}
+var NM = {'in':'입고량','prod':'생산량','out':'출고량',yld:'수율',dfc:'불량률',stk:'재고금액',ont:'납품 준수율'}, UN = {'in':'톤',prod:'톤',out:'톤',yld:'%',dfc:'%',stk:'억',ont:'%'};
+function fv(k,v){ if (v==null) return '-'; if (k==='yld'||k==='ont') return fmt(v,1); if (k==='dfc') return fmt(v,2); if (k==='stk') return fmt(v,2); return ft(v); }
+function dchip(k,cur,cp){
+	if (state.cmp==='none') return '';
+	if (cur==null||cp==null||cp===0) return '<span class="d-chip">비교 데이터 없음</span>';
+	var rate=(k==='yld'||k==='dfc'||k==='ont'), diff=cur-cp, p=diff/cp*100, txt, good;
+	if (rate){ txt=(diff>=0?'▲ ':'▼ ')+fmt(Math.abs(diff),k==='dfc'?2:1)+'%p'; good=(k==='dfc')?diff<=0:diff>=0; if (Math.abs(diff)<.005) return '<span class="d-chip">변동 없음</span>'; }
+	else { txt=(p>=0?'▲ ':'▼ ')+fmt(Math.abs(p),1)+'%'; good=p>=0; }
+	return '<span class="d-chip '+(good?'ok':'bad')+'">'+txt+'</span>';
+}
+function dtxt(k,cur,cp){ if (state.cmp==='none'||cur==null||cp==null||cp===0) return ''; var rate=(k==='yld'||k==='dfc'||k==='ont'), diff=cur-cp, p=diff/cp*100; var up=rate?diff>=0:p>=0, good=(k==='dfc')?diff<=0:up; return '<small class="'+(good?'up':'dn')+'">'+(up?'▲ ':'▼ ')+(rate?fmt(Math.abs(diff),k==='dfc'?2:1)+'%p':fmt(Math.abs(p),1)+'%')+'</small>'; }
+
+/* ---------- 차트 (SVG) ---------- */
+function niceStep(x){ var p=Math.pow(10,Math.floor(Math.log10(x))), n=x/p, s=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10; return s*p; }
+function scale(lo,hi,range){
+	if (!isFinite(hi)||hi<=0&&!range) return {min:0,max:1,step:.25,steps:4};
+	if (range){ var span=(hi-lo)||Math.abs(hi)*.05||1, step=niceStep(span*1.6/4), min=Math.floor((lo-span*.3)/step)*step, steps=4; while (min+step*steps<hi+span*.1) steps++; return {min:min,max:min+step*steps,step:step,steps:steps}; }
+	var st=niceStep(hi/4), n=Math.max(1,Math.ceil(hi/st-1e-9)); return {min:0,max:st*n,step:st,steps:n};
+}
+function combo(o){
+	var lab2=o.labels.some(function(l){ return !!l[1]; }), W=o.w||640, H=o.h||236, pl=o.pl||48, pr=12, pt=14, pb=lab2?44:30, n=o.labels.length, bars=o.bars||[], lines=o.lines||[], i, j, hi=-Infinity, lo=Infinity;
+	for (i=0;i<n;i++){
+		if (o.stacked){ var s=0, any=false; bars.forEach(function(b){ if (b.v[i]!=null){ s+=b.v[i]; any=true; } }); if (any){ hi=Math.max(hi,s); lo=Math.min(lo,s); } }
+		else bars.forEach(function(b){ if (b.v[i]!=null){ hi=Math.max(hi,b.v[i]); lo=Math.min(lo,b.v[i]); } });
+		lines.forEach(function(l){ if (l.v[i]!=null){ hi=Math.max(hi,l.v[i]); lo=Math.min(lo,l.v[i]); } });
+	}
+	var sc=scale(lo,hi,o.range), cw=W-pl-pr, ch=H-pt-pb, slot=cw/n;
+	function Y(v){ return pt+ch*(1-(v-sc.min)/(sc.max-sc.min)); }
+	var dec=sc.step<1?(sc.step<.1?2:1):0, g=[];
+	g.push('<svg class="d-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(o.aria||'추이 차트')+'">');
+	if (o.cur!=null&&o.cur>=0) g.push('<rect x="'+(pl+slot*o.cur+1)+'" y="'+(pt-4)+'" width="'+(slot-2)+'" height="'+(ch+4)+'" rx="6" fill="#f2f7f2"/>');
+	for (i=0;i<=sc.steps;i++){ var v=sc.min+sc.step*i, y=Y(v); g.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eaeaea"/><text x="'+(pl-7)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="#6d7683">'+fmt(v,dec)+'</text>'); }
+	var nb=o.stacked?1:bars.length, gw=Math.min(slot*.7, o.stacked?44:24*Math.max(nb,1)), bw=gw/Math.max(nb,1);
+	for (i=0;i<n;i++){
+		var cx=pl+slot*(i+.5), lbl=o.labels[i], ttl=lbl[0]+(lbl[1]?' '+lbl[1]:'');
+		if (o.stacked){ var acc=0; bars.forEach(function(b){ var val=b.v[i]; if (val==null) return; var y1=Y(acc+val), y0=Y(acc); acc+=val; g.push('<rect x="'+(cx-gw/2).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+gw.toFixed(1)+'" height="'+Math.max(0,y0-y1).toFixed(1)+'" fill="'+b.c+'" opacity="'+(o.part&&o.part[i]?.55:1)+'"><title>'+ttl+' · '+b.n+' '+fmt(val,o.vdec==null?1:o.vdec)+'</title></rect>'); }); }
+		else bars.forEach(function(b,bi){ var val=b.v[i]; if (val==null) return; var y1=Y(Math.max(val,sc.min)), y0=Y(sc.min), pr2=o.part&&o.part[i]; g.push('<rect x="'+(cx-gw/2+bi*bw+1).toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+Math.max(2,bw-2).toFixed(1)+'" height="'+Math.max(0,y0-y1).toFixed(1)+'" rx="2" fill="'+b.c+'" opacity="'+(pr2?.5:(b.o||1))+'"'+(pr2?' stroke="'+b.c+'" stroke-dasharray="3 2"':'')+'><title>'+ttl+' · '+b.n+' '+fmt(val,o.vdec==null?1:o.vdec)+'</title></rect>'); });
+		g.push('<text x="'+cx.toFixed(1)+'" y="'+(H-(lab2?24:10))+'" text-anchor="middle" font-size="'+(n>12?9.5:10.5)+'" fill="#6d7683">'+lbl[0]+'</text>');
+		if (lbl[1]) g.push('<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="9.5" fill="'+(lbl[2]?'#e23131':'#6d7683')+'">'+lbl[1]+'</text>');
+	}
+	lines.forEach(function(l){
+		var seg=[], segs=[];
+		for (i=0;i<n;i++){ if (l.v[i]==null){ if (seg.length) segs.push(seg); seg=[]; } else seg.push([pl+slot*(i+.5), Y(l.v[i]), i]); }
+		if (seg.length) segs.push(seg);
+		segs.forEach(function(sg){ if (sg.length>1) g.push('<polyline points="'+sg.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="none" stroke="'+l.c+'" stroke-width="'+(l.dash?1.6:2)+'"'+(l.dash?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>'); if (!l.dash) sg.forEach(function(p){ var lb=o.labels[p[2]]; g.push('<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sg.length>14?2.2:3)+'" fill="#fff" stroke="'+l.c+'" stroke-width="1.7"><title>'+lb[0]+(lb[1]?' '+lb[1]:'')+' · '+l.n+' '+fmt(l.v[p[2]],o.vdec==null?1:o.vdec)+'</title></circle>'); }); });
+	});
+	g.push('</svg>');
+	return g.join('');
+}
+function legend(a){ return '<div class="d-legend">'+a.map(function(x){ return '<span><i class="'+(x.t||'')+'" style="'+(x.t==='ds'?'':'background:'+x.c)+(x.t==='ds'?';border-color:'+x.c:'')+'"></i>'+x.n+'</span>'; }).join('')+'</div>'; }
+function spark(v){
+	var pts=[], lo=Infinity, hi=-Infinity; v.forEach(function(x){ if (x!=null){ lo=Math.min(lo,x); hi=Math.max(hi,x); } });
+	if (!isFinite(lo)) return '';
+	var W=120,H=34,n=v.length, span=(hi-lo)||1;
+	v.forEach(function(x,i){ if (x!=null) pts.push([4+(W-8)*i/Math.max(1,n-1), 4+(H-8)*(1-(x-lo)/span)]); });
+	var last=pts[pts.length-1];
+	return '<svg class="d-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="none" stroke="#61a630" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.6" fill="#61a630"/></svg>';
+}
+function seg(parts){ var tot=parts.reduce(function(a,p){ return a+p.v; },0)||1; return '<div class="d-seg2">'+parts.map(function(p){ return '<i style="width:'+(p.v/tot*100).toFixed(1)+'%;background:'+p.c+'" title="'+p.n+' '+fmt(p.v/tot*100,1)+'%"></i>'; }).join('')+'</div>'; }
+function names(list){ return list.length===CORPS.length?'전체 법인':list.map(function(c){ return CORPS[c].name; }).join(', '); }
+
+/* ---------- 1. 종합 현황 ---------- */
+var KP = ['in','prod','out','yld','dfc','stk','ont'];
+function rSum(){
+	var L=state.corps, bks=buckets(), a=anchorRange(), cr=cmpRange(), cl=cmpLabel();
+	$('#t1-sub').text(periodLabel()+' · '+names(L)+(cl?' · '+cl+' 대비':'')+' (톤·%·억)');
+	$('#k-sum').html(KP.map(function(k){
+		var cur=agg(k,a.s,a.e,L), cp=cr?agg(k,cr[0],cr[1],L):null;
+		return '<div class="d-kpi"><p class="d-kl">'+NM[k]+(k==='stk'?' (기말)':'')+'</p><p class="d-kv">'+fv(k,cur)+'<small>'+UN[k]+'</small></p><p class="d-kd">'+(cl&&state.cmp!=='none'?cl+' ':'')+dchip(k,cur,cp)+'</p>'+spark(series(k,L,bks))+'</div>';
+	}).join(''));
+	/* 알림 */
+	var tix=TODAY-START, under=0, ex=0, nd=0, dl=0, il=0;
+	L.forEach(function(c){ KINDS.forEach(function(kd){ ITEMS[kd].forEach(function(it,i){ if (it.r[c]>0&&stockQty(kd,c,i,tix)<D.avg[kd][c][i]*5) under++; }); }); ex+=EXPIRY[c]; nd+=TODAYD[c][0]; dl+=DELAYED[c]; il+=INLATE[c]; });
+	var al=[['안전재고 미달',under,'품목','base_safeStock_list.html'],['유통기한 임박 (7일 이내)',ex,'건','base_expirationDate_list.html'],['미배차 출고',nd,'건','makePlan_unstoringList_list.html'],['납품 지연',dl,'건','makePlan_unstoringList_list.html'],['입고 예정 지연',il,'건','makePlan_storingList_list.html']];
+	$('#a-sum').html(al.map(function(x){ return '<a class="d-alert '+(x[1]>0?'hot':'zero')+'" href="'+x[3]+'"><span>'+x[0]+'</span><b>'+x[1]+'<small>'+x[2]+'</small></b></a>'; }).join(''));
+	/* 흐름 */
+	var lbl=bks.map(function(b){ return b.l; }), si=series('in',L,bks), sp=series('prod',L,bks), so=series('out',L,bks), part=bks.map(function(b){ return b.part; }), cur=bks.findIndex(function(b){ return b.cur; });
+	$('#flow-sub').text(unitName()+' · '+(state.unit==='day'?'최근 14일':state.unit==='month'?a_year()+'년 12개월':'최근 5개년')+' · 단위 톤');
+	var tot=agg('in',bks[0].s,a.e,L);
+	$('#c-flow').html(combo({labels:lbl,bars:[{n:'생산',c:'#61a630',v:sp}],lines:[{n:'입고',c:'#76adda',v:si},{n:'출고',c:'#353d4a',v:so}],cur:cur,part:part,lab2:state.unit==='day',aria:'입고 생산 출고 흐름'})
+		+legend([{n:'생산',c:'#61a630'},{n:'입고',c:'#76adda',t:'ln'},{n:'출고',c:'#353d4a',t:'ln'}])
+		+'<ul class="d-inline"><li><span>표시 구간 입고</span><b>'+ft(agg('in',bks[0].s,bks[bks.length-1].ce,L))+' 톤</b></li><li><span>표시 구간 생산</span><b>'+ft(agg('prod',bks[0].s,bks[bks.length-1].ce,L))+' 톤</b></li><li><span>표시 구간 출고</span><b>'+ft(agg('out',bks[0].s,bks[bks.length-1].ce,L))+' 톤</b></li><li><span>출고 ÷ 생산</span><b>'+fmt(agg('out',bks[0].s,bks[bks.length-1].ce,L)/agg('prod',bks[0].s,bks[bks.length-1].ce,L)*100,1)+'%</b></li></ul>'
+		+(bks.some(function(b){ return b.part; })?'<p class="d-note">▣ 점선 테두리 막대 = 집계 중인 기간 (오늘 09:41 기준)</p>':''));
+	/* 배차 */
+	var st=[0,0,0,0,0]; L.forEach(function(c){ TODAYD[c].forEach(function(v,i){ st[i]+=v; }); });
+	var all=st.reduce(function(x,y){ return x+y; },0), mx=Math.max.apply(null,st)||1;
+	$('#dv-sub').text(dlabel(TODAY)+' · '+names(L));
+	var rows=VEH.filter(function(v){ return L.indexOf(v.c)>-1; });
+	function gauge(){
+		var rate=all?(all-st[0])/all*100:0, C=2*Math.PI*34, off=C*(1-rate/100), col=rate>=90?'#2fb36d':rate>=75?'#f3b83f':'#f04438';
+		return '<div class="d-dg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="#d6ecde" stroke-width="8"/><circle class="arc" cx="40" cy="40" r="34" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" transform="rotate(-90 40 40)" style="--c:'+C.toFixed(1)+';--o:'+off.toFixed(1)+'"/></svg><div class="d-dgt"><span>배차 완료율 (미배차 제외)</span><strong data-v="'+rate.toFixed(1)+'">'+fmt(rate,1)+'%</strong><em>전체 '+all+'건 중 '+(all-st[0])+'건 배차 · 미배차 <b>'+st[0]+'건</b></em></div></div>';
+	}
+	$('#c-deliv').html(gauge()+'<ul class="d-st">'+st.map(function(v,i){ return '<li><span>'+STNAME[i]+'</span><div class="d-bar"><i class="'+STCOL[i]+'" style="width:'+(v/mx*100).toFixed(0)+'%"></i></div><b>'+v+'</b></li>'; }).join('')+'</ul>'
+		+'<div class="d-ut" style="margin-top:12px"><table><thead><tr><th>차량</th><th>기사</th><th>납품처</th><th>상태</th></tr></thead><tbody>'+(rows.length?rows.map(function(v){ return '<tr><td class="pri">'+v.no+'</td><td>'+v.dr+'</td><td class="sec">'+v.cu+'곳</td><td class="bd"><span class="d-bdg '+STBDG[v.st]+'"><i></i>'+STNAME[v.st]+'</span></td></tr>'; }).join(''):'<tr><td colspan="4" class="emp">배차된 차량이 없습니다.</td></tr>')+'</tbody></table></div>');
+	countUp('#c-deliv .d-dgt strong');
+	/* 재고 */
+	var t=Math.min(a.e,TODAY)-START, rows2=[];
+	['raw','sub'].forEach(function(kd){ var q=0,u=0,am=0; ITEMS[kd].forEach(function(it,i){ q+=iStk(kd,i,t,L); u+=iAvg30(kd,i,t,L); }); am=q*price(kd)/100; rows2.push({n:KNAME[kd],q:q,d:u?q/u:null,am:am}); });
+	var fq=0,fo=0; L.forEach(function(c){ fq+=D.fg[c][t]; var u=D.out[c], f=Math.max(0,t-29); fo+=(u[t+1]-u[f])/(t+1-f); }); rows2.push({n:'완제품',q:fq,d:fo?fq/fo:null,am:fq*2.6/100});
+	$('#stk-sub').text(dlabel(Math.min(a.e,TODAY))+' 기말 · '+names(L));
+	$('#c-stock').html('<div class="d-ut"><table><thead><tr><th>구분</th><th>재고량(톤)</th><th>재고금액(억)</th><th>재고일수</th><th>상태</th></tr></thead><tbody>'+rows2.map(function(r){ var fg=r.n==='완제품', b=r.d<(fg?1:5)?['err','부족']:r.d<(fg?2:7.5)?['warn','주의']:['ok','양호']; return '<tr><td class="pri">'+r.n+'</td><td>'+ft(r.q)+'</td><td>'+fmt(r.am,2)+'</td><td class="sec">'+fmt(r.d,1)+'일</td><td class="bd"><span class="d-bdg '+b[0]+'"><i></i>'+b[1]+'</span></td></tr>'; }).join('')+'</tbody></table></div><p class="d-note">▣ 재고일수 = 현재고 ÷ 최근 30일 일평균 사용량(원·부자재) 또는 일평균 출고량(완제품) · 상태 기준: 원·부자재 5일 미만 부족 / 7.5일 미만 주의, 완제품 1일 미만 부족 / 2일 미만 주의</p>');
+	/* 법인 비중 */
+	$('#shr-sub').text(periodLabel()+' · 선택한 법인 기준');
+	function share(k,lab){ var vals=L.map(function(c){ return {n:CORPS[c].name,c:CORPS[c].col,v:agg(k,a.s,a.e,[c])||0}; }), tt=vals.reduce(function(x,y){ return x+y.v; },0)||1;
+		return '<div style="margin-bottom:18px"><p style="margin-bottom:8px;font-size:1.3rem;font-weight:700">'+lab+' <small>합계 '+fv(k,tt)+' '+UN[k]+'</small></p>'+seg(vals)+'<div class="d-legend">'+vals.map(function(p){ return '<span><i style="background:'+p.c+'"></i>'+p.n+' '+fmt(p.v/tt*100,1)+'% <small>('+fv(k,p.v)+')</small></span>'; }).join('')+'</div></div>'; }
+	$('#c-share').html(share('prod','생산량')+share('out','출고량')+share('stk','재고금액')+(L.length===1?'<p class="d-note">▣ 법인 1개만 선택되어 100%로 표시됩니다. 비교하려면 법인을 추가로 선택하세요.</p>':''));
+}
+function a_year(){ return dd(state.anchor).y; }
+
+/* ---------- 2. 기간별 분석 ---------- */
+function rPeriod(){
+	var L=state.corps, bks=buckets(), lbl=bks.map(function(b){ return b.l; }), part=bks.map(function(b){ return b.part; }), cur=bks.findIndex(function(b){ return b.cur; }), a=anchorRange(), cl=cmpLabel();
+	$('#t2-sub').text(unitName()+' · '+periodLabel()+' 기준 · '+names(L));
+	var tm=$('#sel-tm').val(), cmpv=cmpSeries(tm,L,bks), tv=series(tm,L,bks);
+	var sumA=0,cntA=0,mxI=-1; tv.forEach(function(v,i){ if (v!=null){ sumA+=v; cntA++; if (mxI<0||v>tv[mxI]) mxI=i; } });
+	$('#c-trend').html(combo({labels:lbl,bars:[{n:NM[tm],c:'#61a630',v:tv}],lines:state.cmp==='none'?[]:[{n:cl,c:'#868686',v:cmpv,dash:true}],cur:cur,part:part,lab2:state.unit==='day',aria:NM[tm]+' 추이'})
+		+legend([{n:NM[tm],c:'#61a630'}].concat(state.cmp==='none'?[]:[{n:cl+' (비교선)',c:'#868686',t:'ds'}]))
+		+'<ul class="d-inline"><li><span>표시 구간 합계</span><b>'+ft(sumA)+' 톤</b></li><li><span>'+unitName()+' 평균</span><b>'+ft(cntA?sumA/cntA:0)+' 톤</b></li><li><span>최고 기간</span><b>'+(mxI>=0?bks[mxI].l[0]+(bks[mxI].l[1]?' '+bks[mxI].l[1]:''):'-')+'</b></li></ul>');
+	/* 품목군 */
+	var gm=$('#sel-gm').val(), gs=[];
+	GROUPS.forEach(function(g,gi){ if (L.some(function(c){ return g.w[c]>0; })) gs.push({n:g.n,c:PAL[gs.length],v:bks.map(function(b){ return b.fut?null:gAgg(gi,gm,b.s,b.ce,L); })}); });
+	var gt=gs.map(function(x){ var r=0; x.v.forEach(function(v,i){ if (v!=null&&bks[i].cur) r=v; }); return r; }), gsum=gt.reduce(function(x,y){ return x+y; },0)||1;
+	$('#c-group').html(combo({labels:lbl,bars:gs,stacked:true,cur:cur,part:part,lab2:state.unit==='day',aria:'품목군별 '+NM[gm]})+legend(gs.map(function(x,i){ return {n:x.n+' '+fmt(gt[i]/gsum*100,0)+'%',c:x.c}; }))+'<p class="d-note">▣ 범례 비율은 '+periodLabel()+' 기준 구성비입니다.</p>');
+	/* 수율·불량률 */
+	var ys=series('yld',L,bks), ds=series('dfc',L,bks), rt=series('ont',L,bks);
+	$('#c-yield').html(combo({h:190,labels:lbl,lines:[{n:'수율',c:'#61a630',v:ys}],range:true,cur:cur,lab2:state.unit==='day',aria:'수율 추이',vdec:1})+yieldTopHtml(a,cmpRange(),L));
+	$('#c-dfc').html(combo({h:190,labels:lbl,bars:[{n:'불량률',c:'#fc7777',v:ds}],cur:cur,part:part,lab2:state.unit==='day',aria:'불량률 추이',vdec:2})
+		+'<p class="d-sh">불량 사유 Top5 <small>'+periodLabel()+'</small></p>'+ut('<tr><th>순위</th><th>불량 사유</th><th>불량 수량(kg)</th><th>비중</th></tr>',defectRows(a,L)));
+
+	/* 거래처 */
+	var cr=cmpRange(), cu=[];
+	CUST.forEach(function(c,j){ if (L.some(function(x){ return c.w[x]>0; })){ var v=cuAgg(j,a.s,a.e,L), cp=cr?cuAgg(j,cr[0],cr[1],L):null; cu.push({n:c.n,v:v,cp:cp,ot:clamp(.93+.07*hash(j,9,a.s%97+L.length),.9,.995)*100}); } });
+	cu.sort(function(x,y){ return (y.v||0)-(x.v||0); });
+	var ct=cu.reduce(function(x,y){ return x+(y.v||0); },0)||1, cmx=cu.length?cu[0].v||1:1;
+	$('#cu-sub').text(periodLabel()+' 출고 기준 · 납품 준수율 = 지정일 내 납품 건수 ÷ 전체 납품 건수');
+	$('#c-cust').html(ut('<tr><th>순위</th><th>거래처</th><th>출고량(톤)</th><th>비중</th><th>납품 준수율</th><th>'+(cmpLabel()||'비교')+' 대비</th></tr>',cu.map(function(x,i){ var b=x.ot>=97?['ok','양호']:x.ot>=94.5?['warn','주의']:['err','미흡']; return '<tr><td class="pri">'+(i+1)+'</td><td class="sec">'+x.n+'</td><td>'+ft(x.v)+'</td><td><div class="d-cb"><div class="d-bar" style="width:90px"><i style="width:'+(x.v/cmx*100).toFixed(0)+'%"></i></div><span>'+fmt(x.v/ct*100,1)+'%</span></div></td><td class="bd"><span class="d-bdg '+b[0]+'"><i></i>'+fmt(x.ot,1)+'%</span></td><td>'+dspan('out',x.v,x.cp)+'</td></tr>'; }).join('')));
+	/* 피벗 */
+	var ks=['in','prod','out','yld','dfc','stk','ont'], all=agg;
+	var th='<tr><th>지표</th>'+bks.map(function(b){ return '<th class="'+(b.cur?'col-on':'')+'">'+b.l[0]+(b.l[1]?' '+b.l[1]:'')+'</th>'; }).join('')+'<th>합계/평균</th></tr>';
+	var tb=ks.map(function(k){ var v=series(k,L,bks), total=agg(k,bks[0].s,bks[bks.length-1].ce,L), lab=NM[k]+' ('+UN[k]+')'+(k==='stk'?' ·기말':''); return '<tr><td>'+lab+'</td>'+v.map(function(x,i){ return '<td class="'+(bks[i].cur?'col-on':'')+'">'+fv(k,x)+'</td>'; }).join('')+'<td><b>'+fv(k,total)+'</b> <small class="in">'+((k==='in'||k==='prod'||k==='out')?'합계':k==='stk'?'기말':'가중평균')+'</small></td></tr>'; }).join('');
+	$('#c-pivot').html(ut(th,tb));
+}
+/* Tables 스타일 표 */
+function ut(head, body){ return '<div class="d-ut"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'; }
+function dspan(k,cur,cp){ return (dtxt(k,cur,cp)||'<span>-</span>').replace('<small','<span').replace('</small>','</span>'); }
+var PRODS=[{n:'테스트 상품001A',g:0,w:.5},{n:'테스트 상품002A',g:0,w:.3},{n:'테스트 상품003A',g:0,w:.2},{n:'테스트 상품004A',g:1,w:.45},{n:'테스트 상품005A',g:1,w:.35},{n:'테스트 상품006A',g:1,w:.2},{n:'테스트 상품007A',g:2,w:.4},{n:'테스트 상품008A',g:2,w:.35},{n:'테스트 상품009A',g:2,w:.25},{n:'테스트 상품010A',g:3,w:.4},{n:'테스트 상품011A',g:3,w:.35},{n:'테스트 상품012A',g:3,w:.25}];
+function yieldTop(a,cr,L){
+	var base=agg('yld',a.s,a.e,L), bc=cr?agg('yld',cr[0],cr[1],L):null, rows=[];
+	if (base==null) return rows;
+	PRODS.forEach(function(p,i){
+		if (!L.some(function(c){ return GROUPS[p.g].w[c]>0; })) return;
+		var off=(hash(i,21,0)-.5)*5.4, y=clamp(base+off+(hash(i,22,a.s%53)-.5)*.8,86,99.2), yc=bc==null?null:clamp(bc+off+(hash(i,23,cr[0]%53)-.5)*.8,86,99.2);
+		rows.push({n:p.n,g:GROUPS[p.g].n,q:(gAgg(p.g,'prod',a.s,a.e,L)||0)*p.w,y:y,d:yc==null?null:y-yc});
+	});
+	rows.sort(function(x,y){ return y.y-x.y; });
+	return rows.slice(0,5);
+}
+function yieldTopHtml(a,cr,L){
+	var rows=yieldTop(a,cr,L);
+	return '<p class="d-sh">품목별 수율 Top5 <small>'+periodLabel()+'</small></p>'+ut('<tr><th>순위</th><th>품목</th><th>품목군</th><th>생산량(톤)</th><th>수율</th><th>'+(cmpLabel()||'비교')+' 대비</th></tr>',
+		rows.length?rows.map(function(r,i){ var b=r.y>=92?['ok','양호']:r.y>=90?['warn','주의']:['err','부족'];
+			return '<tr><td class="pri">'+(i+1)+'</td><td class="sec">'+r.n+'</td><td>'+r.g+'</td><td>'+ft(r.q)+'</td><td class="bd"><span class="d-bdg '+b[0]+'"><i></i>'+fmt(r.y,1)+'%</span></td><td>'+(r.d==null?'-':'<span class="'+(r.d>=0?'up':'dn')+'">'+(r.d>=0?'▲ ':'▼ ')+fmt(Math.abs(r.d),1)+'%p</span>')+'</td></tr>'; }).join(''):'<tr><td colspan="6" class="emp">데이터가 없습니다.</td></tr>')
+		+'<p class="d-note">▣ 수율 상태 기준: 92% 이상 양호 / 90% 이상 주의 / 미만 부족</p>';
+}
+function defectRows(a,L){
+	var tot=(agg('dfc',a.s,a.e,L)||0)/100*(agg('prod',a.s,a.e,L)||0)*1000, sh=[.34,.26,.18,.14,.08], nm=['포장 불량','중량 미달','이물 검출','외관 불량','기타'], j=hash(a.s%101,L.length,3)-.5;
+	var w=sh.map(function(s,i){ return Math.max(.03,s+(i%2?-1:1)*j*.06); }), ws=w.reduce(function(x,y){ return x+y; },0);
+	return nm.map(function(n,i){ var p=w[i]/ws; return '<tr><td class="pri">'+(i+1)+'</td><td class="sec">'+n+'</td><td>'+ft(tot*p)+'</td><td><div class="d-cb"><div class="d-bar" style="width:90px"><i class="rd" style="width:'+(p*100/.4*100>100?100:p*100/.4*100).toFixed(0)+'%"></i></div><span>'+fmt(p*100,1)+'%</span></div></td></tr>'; }).join('');
+}
+
+/* ---------- 3. 원자재 분석 ---------- */
+function rMat(){
+	var L=state.corps, kd=state.kind, bks=buckets(), a=anchorRange(), cr=cmpRange(), cl=cmpLabel(), lbl=bks.map(function(b){ return b.l; }), part=bks.map(function(b){ return b.part; }), cur=bks.findIndex(function(b){ return b.cur; });
+	var idx=[]; ITEMS[kd].forEach(function(it,i){ if (avail(kd,i,L)) idx.push(i); });
+	if (state.item>=0&&idx.indexOf(state.item)<0) state.item=-1;
+	var sel=state.item, pick=sel>=0?[sel]:idx;
+	var opt='<option value="-1">'+KNAME[kd]+' 전체 합계</option>'+idx.map(function(i){ return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+ITEMS[kd][i].n+'</option>'; }).join('');
+	if ($('#sel-item').data('sig')!==opt+sel){ $('#sel-item').html(opt).val(String(sel)).data('sig',opt+sel); }
+	$('#t3-sub').text(periodLabel()+' · '+names(L)+' · '+KNAME[kd]+(sel>=0?' · '+ITEMS[kd][sel].n:''));
+	/* 수불 */
+	function sumI(src,s,e){ var t=0; pick.forEach(function(i){ t+=iSum(src,kd,i,s,e,L)||0; }); return t; }
+	var s0=a.s-1, open=0, close=0; pick.forEach(function(i){ open+=(s0>=START)?iStk(kd,i,s0-START,L):0; close+=iStk(kd,i,a.e-START,L); });
+	var inn=sumI('inf',a.s,a.e), use=sumI('use',a.s,a.e), oth=use*.01;
+	$('#bal-sub').text(periodLabel()+' · 기초재고 + 입고 − 사용 − 기타출고 = 기말재고 (톤) · 사용 = 생산 투입 출고');
+	$('#c-bal').html('<div class="d-bal"><div><span>기초재고</span><b>'+ft(open)+'<small>톤</small></b></div><em>+</em><div><span>입고</span><b>'+ft(inn)+'<small>톤</small></b></div><em>−</em><div><span>사용 (생산 투입)</span><b>'+ft(use)+'<small>톤</small></b></div><em>−</em><div><span>기타 출고·폐기</span><b>'+ft(oth)+'<small>톤</small></b></div><em>=</em><div class="res"><span>기말재고</span><b>'+ft(close)+'<small>톤</small></b></div></div>'+(a.fe>TODAY?'<p class="d-note">▣ 집계 중인 기간입니다. 기말재고는 '+dlabel(a.e)+' 기준입니다.</p>':''));
+	/* 사용량 추이 */
+	$('#use-sub').text(unitName()+' · '+(sel>=0?ITEMS[kd][sel].n:KNAME[kd]+' 품목별 누적')+' · 톤');
+	var bars, lines=[], leg;
+	if (sel>=0){ var uv=bks.map(function(b){ return b.fut?null:iSum('use',kd,sel,b.s,b.ce,L); }); bars=[{n:'사용량',c:'#61a630',v:uv}]; if (state.cmp!=='none'){ lines=[{n:cl,c:'#868686',dash:true,v:bks.map(function(b){ if (b.fut) return null; var c=shiftRange(b.s,b.ce,state.unit,state.cmp); return c?iSum('use',kd,sel,c[0],c[1],L):null; })}]; } leg=[{n:'사용량',c:'#61a630'}].concat(lines.length?[{n:cl+' (비교선)',c:'#868686',t:'ds'}]:[]); }
+	else { bars=idx.map(function(i,k){ return {n:ITEMS[kd][i].n,c:PAL[k%5],v:bks.map(function(b){ return b.fut?null:iSum('use',kd,i,b.s,b.ce,L); })}; }); if (state.cmp!=='none'){ lines=[{n:cl+' 합계',c:'#868686',dash:true,v:bks.map(function(b){ if (b.fut) return null; var c=shiftRange(b.s,b.ce,state.unit,state.cmp); if (!c) return null; var t=0; idx.forEach(function(i){ t+=iSum('use',kd,i,c[0],c[1],L)||0; }); return t; })}]; } leg=bars.map(function(b){ return {n:b.n,c:b.c}; }).concat(lines.length?[{n:cl+' 합계 (비교선)',c:'#868686',t:'ds'}]:[]); }
+	var shr=L.map(function(c){ var v=0; pick.forEach(function(i){ if (ITEMS[kd][i].r[c]>0) v+=cs(D.use[kd][c][i],R(a.s,a.e)); }); return {n:CORPS[c].name,c:CORPS[c].col,v:v}; }), stt=shr.reduce(function(x,y){ return x+y.v; },0)||1;
+	$('#c-use').html(combo({labels:lbl,bars:bars,lines:lines,stacked:sel<0,cur:cur,part:part,lab2:state.unit==='day',aria:'사용량 추이'})+legend(leg)
+		+'<p style="margin:18px 0 8px;font-size:1.3rem;font-weight:700">법인별 사용 비중 <small>'+periodLabel()+' · '+(sel>=0?ITEMS[kd][sel].n:KNAME[kd]+' 전체')+'</small></p>'+seg(shr)+'<div class="d-legend">'+shr.map(function(p){ return '<span><i style="background:'+p.c+'"></i>'+p.n+' '+fmt(p.v/stt*100,1)+'% <small>('+ft(p.v)+'톤)</small></span>'; }).join('')+'</div>');
+	/* 순위 */
+	var tops=idx.map(function(i){ return {i:i,v:iSum('use',kd,i,a.s,a.e,L)||0,cp:cr?iSum('use',kd,i,cr[0],cr[1],L):null}; }).sort(function(x,y){ return y.v-x.v; }), tt=tops.reduce(function(x,y){ return x+y.v; },0)||1, tmx=tops.length?tops[0].v||1:1;
+	$('#top-sub').text(periodLabel()+' 사용량 순 (톤)');
+	$('#c-top').html('<ul class="d-rank">'+tops.map(function(x,r){ return '<li><span class="d-rk">'+(r+1)+'</span><div class="d-rb"><div class="d-rt"><b>'+ITEMS[kd][x.i].n+'</b><span>'+ft(x.v)+'<small>톤</small></span></div><div class="d-bar"><i style="width:'+(x.v/tmx*100).toFixed(0)+'%"></i></div><p class="d-rs"><span>비중 '+fmt(x.v/tt*100,1)+'%</span>'+dchip('out',x.v,x.cp)+'</p></div></li>'; }).join('')+'</ul>');
+	/* 재고일수 */
+	var t=a.e-START;
+	$('#c-days').html(ut('<tr><th>품목</th><th>현재고(톤)</th><th>안전재고(톤)</th><th>일평균 사용(톤)</th><th>재고일수</th><th>상태</th></tr>',idx.map(function(i){ var q=iStk(kd,i,t,L), sf=iSafe(kd,i,L), av=iAvg30(kd,i,t,L), dy=av?q/av:0, stt=q<sf?['미달','err','rd']:q<sf*1.3?['주의','warn','yl']:['정상','ok','']; return '<tr><td class="pri">'+ITEMS[kd][i].n+'</td><td>'+ft(q)+'</td><td>'+ft(sf)+'</td><td>'+fmt(av,1)+'</td><td><div class="d-cb"><div class="d-bar" style="width:90px"><i class="'+stt[2]+'" style="width:'+clamp(dy/16*100,2,100).toFixed(0)+'%"></i><em style="left:'+clamp(5/16*100,0,100)+'%"></em></div><span class="sec2">'+fmt(dy,1)+'일</span></div></td><td class="bd"><span class="d-bdg '+stt[1]+'"><i></i>'+stt[0]+'</span></td></tr>'; }).join(''))+'<p class="d-note">▣ 막대의 검은 선 = 안전재고(5일분) 위치 · '+dlabel(a.e)+' 기준</p>');
+	/* 로스 */
+	var tu=0,th=0, rows=idx.map(function(i){ var u=iSum('use',kd,i,a.s,a.e,L)||0, h=iSum('th',kd,i,a.s,a.e,L)||0; tu+=u; th+=h; return {i:i,u:u,h:h,l:u-h,p:h?(u-h)/h*100:0}; }), mxp=Math.max.apply(null,rows.map(function(r){ return Math.abs(r.p); }).concat([1]));
+	$('#c-loss').html(ut('<tr><th>품목</th><th>실사용</th><th>이론</th><th>로스</th><th>로스율</th></tr>',rows.map(function(r){ var b=r.p>7?['err']:r.p>4?['warn']:['ok']; return '<tr><td class="pri">'+ITEMS[kd][r.i].n+'</td><td>'+ft(r.u)+'</td><td>'+ft(r.h)+'</td><td><span class="'+(r.l>0?'dn':'up')+'">'+(r.l>0?'+':'')+fmt(r.l,1)+'</span></td><td class="bd"><span class="d-bdg '+b[0]+'"><i></i>'+(r.p>0?'+':'')+fmt(r.p,1)+'%</span></td></tr>'; }).join('')+'<tr class="tot"><td>합계</td><td>'+ft(tu)+'</td><td>'+ft(th)+'</td><td>'+(tu-th>0?'+':'')+fmt(tu-th,1)+'</td><td>'+fmt(th?(tu-th)/th*100:0,1)+'%</td></tr>')+'<p class="d-note">▣ 로스율 7% 초과 빨강 / 4% 초과 노랑. 이론 사용량은 품목별 BOM(구성비) 기준입니다.</p>');
+}
+
+/* ---------- 4. 법인별 비교 ---------- */
+function rCorp(){
+	var a=anchorRange(), cr=cmpRange(), cl=cmpLabel(), bks=buckets(), ALL=CORPS.map(function(c){ return c.id; });
+	$('#t4-sub').text(periodLabel()+' · 법인 필터와 관계없이 전체 법인을 나란히 비교합니다 (선택된 법인은 강조)');
+	$('#sb-sub').text(periodLabel()+(cl?' · '+cl+' 대비':'')+' · 법인 수가 늘어도 열이 추가됩니다');
+	function stockDays(c){ var t=a.e-START, q=0,u=0; KINDS.forEach(function(kd){ if (kd!=='raw') return; ITEMS[kd].forEach(function(it,i){ q+=iStk(kd,i,t,[c]); u+=iAvg30(kd,i,t,[c]); }); }); return u?q/u:null; }
+	var cols=CORPS.map(function(c){ return [c.id]; }).concat([ALL]);
+	var head='<tr><th>지표</th>'+CORPS.map(function(c){ return '<th class="'+(state.corps.indexOf(c.id)>-1?'col-on':'')+'">'+c.name+'</th>'; }).join('')+'<th>합계</th></tr>';
+	var body=KP.map(function(k){ return '<tr><td>'+NM[k]+' ('+UN[k]+')</td>'+cols.map(function(L,ci){ var v=agg(k,a.s,a.e,L), cp=cr?agg(k,cr[0],cr[1],L):null; return '<td class="'+(ci<CORPS.length&&state.corps.indexOf(ci)>-1?'col-on':'')+(ci===CORPS.length?'':'')+'">'+(ci===CORPS.length?'<b>'+fv(k,v)+'</b>':fv(k,v))+dtxt(k,v,cp)+'</td>'; }).join('')+'</tr>'; }).join('');
+	var dayrow='<tr><td>원자재 재고일수 (일)</td>'+CORPS.map(function(c){ return '<td class="'+(state.corps.indexOf(c.id)>-1?'col-on':'')+'">'+fmt(stockDays(c.id),1)+'</td>'; }).join('')+'<td><b>'+fmt((function(){ var t=a.e-START,q=0,u=0; ITEMS.raw.forEach(function(it,i){ q+=iStk('raw',i,t,ALL); u+=iAvg30('raw',i,t,ALL); }); return u?q/u:null; })(),1)+'</b></td></tr>';
+	$('#c-score').html(ut(head,body+dayrow));
+	/* 추이 */
+	var cm=$('#sel-cm').val(), lbl=bks.map(function(b){ return b.l; }), cur=bks.findIndex(function(b){ return b.cur; });
+	var lines=CORPS.map(function(c){ return {n:c.name,c:c.col,v:series(cm,[c.id],bks)}; });
+	lines[0].c='#61a630';
+	$('#c-corptrend').html(combo({labels:lbl,lines:lines,cur:cur,lab2:state.unit==='day',range:(cm==='yld'||cm==='dfc'||cm==='ont'),vdec:(cm==='dfc'||cm==='stk')?2:1,aria:'법인별 '+NM[cm]+' 추이'})+legend(CORPS.map(function(c){ return {n:c.name,c:c.col,t:'ln'}; })));
+	/* 품목 구성 */
+	$('#c-mix').html(CORPS.map(function(c){
+		var gp=GROUPS.map(function(g,gi){ return {n:g.n,v:g.w[c.id],c:PAL[gi]}; }).filter(function(x){ return x.v>0; });
+		var raws=ITEMS.raw.filter(function(it){ return it.r[c.id]>0; }).map(function(it){ return it.n.replace('테스트 ',''); }), subs=ITEMS.sub.filter(function(it){ return it.r[c.id]>0; }).map(function(it){ return it.n.replace('테스트 ',''); });
+		return '<div class="d-mix"><h4><i style="background:'+c.col+'"></i>'+c.name+'</h4>'+seg(gp)+'<div class="d-legend">'+gp.map(function(p){ return '<span><i style="background:'+p.c+'"></i>'+p.n.replace('테스트 ','')+' '+fmt(p.v*100,0)+'%</span>'; }).join('')+'</div><p><b>입고 원자재 '+raws.length+'종</b> '+raws.join(', ')+'<br><b>부자재 '+subs.length+'종</b> '+subs.join(', ')+'</p></div>';
+	}).join('')+'<p class="d-note">▣ 출고 품목군 구성비와 입고 품목(원·부자재)이 법인마다 다릅니다.</p>');
+}
+
+/* ---------- 필터 바 · 이벤트 ---------- */
+function rFilter(){
+	var on=state.corps.length===CORPS.length;
+	$('#f-corp').html('<button type="button" data-c="all" class="'+(on?'on':'')+'">전체</button>'+CORPS.map(function(c){ return '<button type="button" data-c="'+c.id+'" class="'+(!on&&state.corps.indexOf(c.id)>-1?'on':'')+'"><i style="background:'+c.col+'"></i>'+c.name+'</button>'; }).join(''));
+	$('#f-unit button').removeClass('on').filter('[data-u='+state.unit+']').addClass('on');
+	var a=anchorRange(), r=bucketRange(state.anchor,state.unit), live=r[1]>TODAY||(state.unit==='day'&&state.anchor===TODAY);
+	$('#f-label').html(periodLabel()+(live?' <small style="color:#4c8225;font-weight:700">집계 중</small>':''));
+	var nxt=state.unit==='day'?state.anchor+1:dn(dd(state.anchor).y+(state.unit==='year'?1:0),dd(state.anchor).m+(state.unit==='month'?1:0),1);
+	$('#f-next').prop('disabled', (state.unit==='day'?nxt:(state.unit==='month'||state.unit==='year'?nxt:nxt))>TODAY);
+	$('#f-kind button').removeClass('on').filter('[data-k='+state.kind+']').addClass('on');
+}
+function render(){ rFilter(); rSum(); rPeriod(); rMat(); rCorp(); $('#f-asof').text('마지막 갱신 09:41'); }
+function move(dir){
+	var a=dd(state.anchor), n;
+	if (state.unit==='day') n=state.anchor+dir; else if (state.unit==='month') n=dn(a.y,a.m+dir,1); else n=dn(a.y+dir,1,1);
+	if (n>TODAY) n=TODAY; if (n<START+30) return; state.anchor=n; render();
+}
+$(document).on('click','.dashboard-d #f-corp button',function(){
+	var c=$(this).data('c');
+	if (c==='all') state.corps=CORPS.map(function(x){ return x.id; });
+	else { c=+c; if (state.corps.length===CORPS.length) state.corps=[c]; else { var i=state.corps.indexOf(c); if (i>-1){ if (state.corps.length>1) state.corps.splice(i,1); } else state.corps.push(c); state.corps.sort(); } }
+	render();
+});
+$(document).on('click','.dashboard-d #f-unit button',function(){ state.unit=$(this).data('u'); render(); });
+$(document).on('click','.dashboard-d #f-prev',function(){ move(-1); });
+$(document).on('click','.dashboard-d #f-next',function(){ move(1); });
+$(document).on('click','.dashboard-d #f-today',function(){ state.anchor=TODAY; render(); });
+$(document).on('click','.dashboard-d #f-refresh',function(){ render(); });
+$(document).on('change','.dashboard-d #f-cmp',function(){ state.cmp=this.value; render(); });
+$(document).on('change','.dashboard-d #sel-tm, .dashboard-d #sel-gm, .dashboard-d #sel-cm',function(){ render(); });
+$(document).on('change','.dashboard-d #sel-item',function(){ state.item=+this.value; render(); });
+$(document).on('click','.dashboard-d #f-kind button',function(){ state.kind=$(this).data('k'); state.item=-1; render(); });
+$(document).on('click','.dashboard-d #b-xls, .dashboard-d #b-xls2',function(){ alert('샘플 화면입니다. 실서비스에서는 현재 필터 조건 그대로 엑셀로 내려받습니다.'); });
+$('#d-asof').text('2026. 11. 24 기준 · 데이터 갱신 09:41');
+render();
+})();
+</script>
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

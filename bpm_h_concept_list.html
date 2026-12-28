@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		
+		<div class="multi-line">
+			<div class="label-with-input">
+				<!-- <select>
+					<option>전체품목</option>
+					<option>진행품목</option>
+					<option>보류품목</option>
+					<option>마감품목</option>
+				</select> -->
+				<select>
+					<option>전체</option>
+					<option>제품명</option>
+					<option>담당자</option>
+					<option>사업부</option>
+					<option>분석단위</option>
+				</select>
+				<input type="text" id="search-input" title="검색어 입력" placeholder="" style="width:255px">
+				<a class="btn-function is-line-point ml-10" href=""><span>검색하기</span></a>
+			</div>
+		</div>
+		
+		<!-- <div class="final-btn-area"><a class="btn-function is-fill-point" href="bpm_h_concept_reg.html"><span>아이디에이션 등록</span></a></div> -->
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="bpmPage">
+	<h3 class="bpm-hd v-hidden">컨셉</h3>
+	<!-- <div class="flow-board">
+		<div class="summary">
+			<span>요청 <em class="point-color">48</em></span>
+			<span>보류 <em class="point-color">32</em></span>
+			<span>승인 <em class="point-color">7</em></span>
+		</div>
+	</div> -->
+
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="right">
+				<select title="보기 수량 선택" class="no-line">
+					<option>10개씩 보기</option>
+					<option>10개씩 보기</option>
+				</select>
+			</div>
+		</div>
+		<table class="th-top">
+			<caption>리스트</caption>
+			<colgroup>
+				<col style="width:5%">
+				<col style="width:8%">
+				<col style="width:6%">
+				<col style="width:7%">
+				<col style="width:auto">
+				<col style="width:5%">
+				<col style="width:7%">
+				<col style="width:5%">
+				<col style="width:8%">
+				<col style="width:6%">
+				<col style="width:7%">
+				<col style="width:7%">
+				<col style="width:5%">
+				<col style="width:4%">
+				<col style="width:4%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">번호</th>
+					<th scope="row">사업부</th>
+					<th scope="row">제품분류</th>
+					<th scope="row">분석단위</th>
+					<th scope="row">제품명</th>
+					<th scope="row">목표출시월</th>
+					<th scope="row">목표액<br>(단위:백만)</th>
+					<th scope="row">레벨</th>
+					<th scope="row">담당PM</th>
+					<th scope="row">컨셉<br>보고자료</th>
+					<th scope="row">등록일</th>
+					<th scope="row">업무 보고월</th>
+					<th scope="row">진행단계</th>
+					<th scope="row">상태</th>
+					<th scope="row">수정</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>53</td>
+					<td>NFB_마케팅지원담당</td>
+					<td>전체 &gt; 카테고리A</td>
+					<td>꼬마김밥</td>
+					<td class="subject"><a href="bpm_h_concept_view.html" class="underline-gray">꼬꼬마김밥</a></td>
+					<td>2026-10-13</td>
+					<td class="price">100</td>
+					<td>1</td>
+					<td>홍길동</td>
+					<td><a href=""><i class="icon-down" title="다운로드"></i></a></td>
+					<td>2026-10-13</td>
+					<td>2026-10</td>
+					<td>컨셉</td>
+					<td>진행중</td>
+					<td><a href="bpm_h_concept_reg.html" class="underline-gray">수정</a></td>
+				</tr>
+				<tr>
+					<td>52</td>
+					<td>NFB_상온 CM</td>
+					<td>전체 &gt; 카테고리A</td>
+					<td>떡국</td>
+					<td class="subject"><a href="bpm_h_concept_view.html" class="underline-gray">건강 간식</a></td>
+					<td>2026-10-10</td>
+					<td class="price">1,000</td>
+					<td>2</td>
+					<td>홍길동</td>
+					<td></td>
+					<td>2026-10-10</td>
+					<td>2026-10</td>
+					<td>컨셉</td>
+					<td>진행중</td>
+					<td><a href="bpm_h_concept_reg.html" class="underline-gray">수정</a></td>
+				</tr>
+				<tr>
+					<td>51</td>
+					<td>NFB_면CM</td>
+					<td>전체 &gt; 카테고리A</td>
+					<td>대구류</td>
+					<td class="subject"><a href="bpm_h_concept_view.html" class="underline-gray">소재떡2종 (우리쌀한입떡볶이떡400g, 치즈떡볶이떡400g)</a></td>
+					<td>2026-10-10</td>
+					<td class="price">500</td>
+					<td>3</td>
+					<td>홍길동</td>
+					<td><a href=""><i class="icon-down" title="다운로드"></i></a></td>
+					<td>2026-10-10</td>
+					<td>2026-10</td>
+					<td>컨셉</td>
+					<td>진행중</td>
+					<td><a href="bpm_h_concept_reg.html" class="underline-gray">수정</a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="align-flex is-between mt-20">
+		<div class="item">
+	<div class="list-paginate">
+		<a href="#" class="prev">이전</a>
+		<a href="#" class="active">1</a>
+		<a href="#">2</a>
+		<a href="#">3</a>
+		<a href="#">4</a>
+		<span class="dots">...</span>
+		<a href="#">4</a>
+		<a href="#" class="next">다음</a>
+	</div>
+</div>
+<div class="item txt-color-sub">
+	Showing <strong>10 of 62</strong> Products
+</div>	</div>
+</div>
+
+<!-- 팝업 - 히스토리 -->
+<div class="layers type-normal" id="popup-history" style="width:800px;">
+	<div class="layer-header"><strong>보고 HISTORY</strong></div>
+	<div class="layer-contents">
+		
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top">
+					<caption>보고 HISTORY</caption>
+					<colgroup>
+						<col style="width:15%">
+						<col style="width:15%">
+						<col style="width:auto">
+						<col style="width:15%">
+					</colgroup>
+
+					<thead>
+						<tr>
+							<th scope="row">변경전</th>
+							<th scope="row">변경후</th>
+							<th scope="row">사유</th>
+							<th scope="row">등록일</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>2</td>
+							<td>4</td>
+							<td class="subject">기존제품 단순 변경으로 상품화방향 변경	</td>
+							<td>2026-10-07</td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+
+		</div><!-- //.inner-bg -->
+		<div class="align-flex is-between mt-20"></div>
+		
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_bpm.html');
+		$('#gnb .gnb-bpm').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .bpm-h-04').addClass('active');
+		}, 100);
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

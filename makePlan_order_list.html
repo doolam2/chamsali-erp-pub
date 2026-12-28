@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		<div class="multi-line">
+			<div class="label-with-input">
+				<label for="s_corporate">법인</label>
+				<select id="s_corporate" title="법인">
+					<option selected>참살이(주)</option>
+					<option>참살이에프에스(주)</option>
+					<option>콩살이(주)</option>
+				</select>
+			</div>
+			<div class="label-with-input">
+				<label>실출고일</label>
+				<div class="item">
+					<div class="input-date">
+						<input type="text" title="실출고일 입력" value="2026-10-13">
+						<button class="date-picker" type="button"></button>
+					</div>
+				</div>
+				<a class="btn-function is-line-point ml-10" href="" style="border-radius:5px"><span>검색하기</span></a>
+			</div>
+		</div>
+		<div class="final-btn-area"><a class="btn-function is-fill-point" href="#popup-goods-find"><span>생산제품추가</span></a></div>
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="oneline-search-area">
+
+	<div class="tabs" data-ui="TabMenu">
+		<div class="table-hd align-flex is-lr">
+			<div class="left">
+				<div class="tabs-type-basic">
+					<button type="button" data-content="menu" class="active">테스트 상품류A</button>
+					<button type="button" data-content="menu">테스트 상품류B</button>
+					<button type="button" data-content="menu">테스트 상품류C</button>
+					<button type="button" data-content="menu">테스트 상품류D</button>
+				</div>
+			</div>
+			<div class="right">
+				<a href="#" class="btn-function is-line-point ml-5">새로생산량생성</a>
+				<button id="rollback" type="button" class="btn-function is-fill-point ml-10" style="background-color:red; display:none">롤백</button>
+			</div>
+			<style>
+				.table-wrap .th-top tr.countSum.sub td {background:#fff}
+				.sendBtn-area {position: relative;}
+				.sendBtn-area .customSize {position:absolute; top:-40px; left:5px; width:90px; padding:0; font-size:12px; line-height:12px}
+				@media (max-width:1280px)  {
+					.table-wrap .th-top {padding-top: 40px;}
+				}
+			</style>
+		</div>
+
+		<div class="table-wrap mt-10 active" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:auto">
+					<col style="width:auto">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:100px">
+					<col style="width:100px">
+					<col style="width:5%">
+					<col style="width:10%">
+					<col style="width:6%">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">실출고일</th>
+						<th scope="row" rowspan="2">생산일</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">대표품목</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2" class="sendBtn-area">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p><a href="#" class="btn-function is-fill-gray customSize">생산계획전송</a></th>
+						<th scope="row" rowspan="2" class="sendBtn-area">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p><a href="#" class="btn-function is-fill-gray active customSize">변동수량전송</a></th>
+						<th scope="row" rowspan="2">예상재고량</th>
+						<th scope="row" colspan="2">원자재</th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+						<th scope="row">원자재명</th>
+						<th scope="row">소요량합계(kg)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A1</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>100</td>
+						<td>3,000</td>
+						<td>1,270</td>
+						<td>150</td>
+						<td>1,420</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1420" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1420" disabled style="width:60px"></td>
+						<td>1,680</td>
+						<td>테스트 원자재A</td>
+						<td>611</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A2</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>150</td>
+						<td>3,000</td>
+						<td>1,440</td>
+						<td>300</td>
+						<td>1,740</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1740" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1740" disabled style="width:60px"></td>
+						<td>1,410</td>
+						<td>테스트 원자재A</td>
+						<td>748</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A3</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>30</td>
+						<td>3,000</td>
+						<td>1,610</td>
+						<td>0</td>
+						<td>1,610</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1610" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1610" disabled style="width:60px"></td>
+						<td>1,420</td>
+						<td>테스트 원자재A</td>
+						<td>692</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A4</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>50</td>
+						<td>3,000</td>
+						<td>1,780</td>
+						<td>150</td>
+						<td>1,930</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1930" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1930" disabled style="width:60px"></td>
+						<td>1,120</td>
+						<td>테스트 원자재A</td>
+						<td>830</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>6,700</strong></td>
+						<td><strong>6,700</strong></td>
+						<td><strong>6,700</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B1</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>150</td>
+						<td>4,700</td>
+						<td>1,580</td>
+						<td>300</td>
+						<td>1,880</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1880" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1880" disabled style="width:60px"></td>
+						<td>2,970</td>
+						<td>테스트 원자재B</td>
+						<td>808</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B2</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>30</td>
+						<td>4,700</td>
+						<td>1,750</td>
+						<td>0</td>
+						<td>1,750</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1750" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1750" disabled style="width:60px"></td>
+						<td>2,980</td>
+						<td>테스트 원자재B</td>
+						<td>752</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B3</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>50</td>
+						<td>4,700</td>
+						<td>1,920</td>
+						<td>150</td>
+						<td>2,070</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2070" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2070" disabled style="width:60px"></td>
+						<td>2,680</td>
+						<td>테스트 원자재B</td>
+						<td>890</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B4</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>100</td>
+						<td>4,700</td>
+						<td>2,090</td>
+						<td>300</td>
+						<td>2,390</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2390" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2390" disabled style="width:60px"></td>
+						<td>2,410</td>
+						<td>테스트 원자재B</td>
+						<td>1,028</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>8,090</strong></td>
+						<td><strong>8,090</strong></td>
+						<td><strong>8,090</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C1</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>30</td>
+						<td>6,400</td>
+						<td>1,890</td>
+						<td>0</td>
+						<td>1,890</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1890" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1890" disabled style="width:60px"></td>
+						<td>4,540</td>
+						<td>테스트 원자재C</td>
+						<td>813</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C2</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>50</td>
+						<td>6,400</td>
+						<td>2,060</td>
+						<td>150</td>
+						<td>2,210</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2210" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2210" disabled style="width:60px"></td>
+						<td>4,240</td>
+						<td>테스트 원자재C</td>
+						<td>950</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C3</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>100</td>
+						<td>6,400</td>
+						<td>2,230</td>
+						<td>300</td>
+						<td>2,530</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2530" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2530" disabled style="width:60px"></td>
+						<td>3,970</td>
+						<td>테스트 원자재C</td>
+						<td>1,088</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C4</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>150</td>
+						<td>6,400</td>
+						<td>2,400</td>
+						<td>0</td>
+						<td>2,400</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2400" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2400" disabled style="width:60px"></td>
+						<td>4,150</td>
+						<td>테스트 원자재C</td>
+						<td>1,032</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>9,030</strong></td>
+						<td><strong>9,030</strong></td>
+						<td><strong>9,030</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D1</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>50</td>
+						<td>8,100</td>
+						<td>2,200</td>
+						<td>150</td>
+						<td>2,350</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2350" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2350" disabled style="width:60px"></td>
+						<td>5,800</td>
+						<td>테스트 원자재D</td>
+						<td>1,010</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D2</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>100</td>
+						<td>8,100</td>
+						<td>2,370</td>
+						<td>300</td>
+						<td>2,670</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2670" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2670" disabled style="width:60px"></td>
+						<td>5,530</td>
+						<td>테스트 원자재D</td>
+						<td>1,148</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D3</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>150</td>
+						<td>8,100</td>
+						<td>2,540</td>
+						<td>0</td>
+						<td>2,540</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2540" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2540" disabled style="width:60px"></td>
+						<td>5,710</td>
+						<td>테스트 원자재D</td>
+						<td>1,092</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D4</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>30</td>
+						<td>8,100</td>
+						<td>2,710</td>
+						<td>150</td>
+						<td>2,860</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2860" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2860" disabled style="width:60px"></td>
+						<td>5,270</td>
+						<td>테스트 원자재D</td>
+						<td>1,230</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>10,420</strong></td>
+						<td><strong>10,420</strong></td>
+						<td><strong>10,420</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E1</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>100</td>
+						<td>9,800</td>
+						<td>2,510</td>
+						<td>300</td>
+						<td>2,810</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2810" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2810" disabled style="width:60px"></td>
+						<td>7,090</td>
+						<td>테스트 원자재E</td>
+						<td>1,208</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E2</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>150</td>
+						<td>9,800</td>
+						<td>2,680</td>
+						<td>0</td>
+						<td>2,680</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2680" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2680" disabled style="width:60px"></td>
+						<td>7,270</td>
+						<td>테스트 원자재E</td>
+						<td>1,152</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E3</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>30</td>
+						<td>9,800</td>
+						<td>2,850</td>
+						<td>150</td>
+						<td>3,000</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3000" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3000" disabled style="width:60px"></td>
+						<td>6,830</td>
+						<td>테스트 원자재E</td>
+						<td>1,290</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E4</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>50</td>
+						<td>9,800</td>
+						<td>3,020</td>
+						<td>300</td>
+						<td>3,320</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3320" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3320" disabled style="width:60px"></td>
+						<td>6,530</td>
+						<td>테스트 원자재E</td>
+						<td>1,428</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>11,810</strong></td>
+						<td><strong>11,810</strong></td>
+						<td><strong>11,810</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="12"></td>
+						<td><strong>합 계</strong></td>
+						<td><strong>19,800kg<br>(450.0가마)</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:auto">
+					<col style="width:auto">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:100px">
+					<col style="width:100px">
+					<col style="width:5%">
+					<col style="width:10%">
+					<col style="width:6%">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">실출고일</th>
+						<th scope="row" rowspan="2">생산일</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">대표품목</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2" class="sendBtn-area">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p><a href="#" class="btn-function is-fill-gray customSize">생산계획전송</a></th>
+						<th scope="row" rowspan="2" class="sendBtn-area">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p><a href="#" class="btn-function is-fill-gray active customSize">변동수량전송</a></th>
+						<th scope="row" rowspan="2">예상재고량</th>
+						<th scope="row" colspan="2">원자재</th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+						<th scope="row">원자재명</th>
+						<th scope="row">소요량합계(kg)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A1</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>100</td>
+						<td>3,500</td>
+						<td>1,360</td>
+						<td>300</td>
+						<td>1,660</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1660" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1660" disabled style="width:60px"></td>
+						<td>1,940</td>
+						<td>테스트 원자재A</td>
+						<td>714</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A2</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>150</td>
+						<td>3,500</td>
+						<td>1,530</td>
+						<td>0</td>
+						<td>1,530</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1530" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1530" disabled style="width:60px"></td>
+						<td>2,120</td>
+						<td>테스트 원자재A</td>
+						<td>658</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A3</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>30</td>
+						<td>3,500</td>
+						<td>1,700</td>
+						<td>150</td>
+						<td>1,850</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1850" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1850" disabled style="width:60px"></td>
+						<td>1,680</td>
+						<td>테스트 원자재A</td>
+						<td>796</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A4</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>50</td>
+						<td>3,500</td>
+						<td>1,870</td>
+						<td>300</td>
+						<td>2,170</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2170" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2170" disabled style="width:60px"></td>
+						<td>1,380</td>
+						<td>테스트 원자재A</td>
+						<td>933</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>7,210</strong></td>
+						<td><strong>7,210</strong></td>
+						<td><strong>7,210</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B1</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>150</td>
+						<td>5,200</td>
+						<td>1,670</td>
+						<td>0</td>
+						<td>1,670</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1670" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1670" disabled style="width:60px"></td>
+						<td>3,680</td>
+						<td>테스트 원자재B</td>
+						<td>718</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B2</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>30</td>
+						<td>5,200</td>
+						<td>1,840</td>
+						<td>150</td>
+						<td>1,990</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1990" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1990" disabled style="width:60px"></td>
+						<td>3,240</td>
+						<td>테스트 원자재B</td>
+						<td>856</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B3</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>50</td>
+						<td>5,200</td>
+						<td>2,010</td>
+						<td>300</td>
+						<td>2,310</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2310" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2310" disabled style="width:60px"></td>
+						<td>2,940</td>
+						<td>테스트 원자재B</td>
+						<td>993</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B4</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>100</td>
+						<td>5,200</td>
+						<td>2,180</td>
+						<td>0</td>
+						<td>2,180</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2180" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2180" disabled style="width:60px"></td>
+						<td>3,120</td>
+						<td>테스트 원자재B</td>
+						<td>937</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>8,150</strong></td>
+						<td><strong>8,150</strong></td>
+						<td><strong>8,150</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C1</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>30</td>
+						<td>6,900</td>
+						<td>1,980</td>
+						<td>150</td>
+						<td>2,130</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2130" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2130" disabled style="width:60px"></td>
+						<td>4,800</td>
+						<td>테스트 원자재C</td>
+						<td>916</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C2</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>50</td>
+						<td>6,900</td>
+						<td>2,150</td>
+						<td>300</td>
+						<td>2,450</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2450" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2450" disabled style="width:60px"></td>
+						<td>4,500</td>
+						<td>테스트 원자재C</td>
+						<td>1,054</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C3</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>100</td>
+						<td>6,900</td>
+						<td>2,320</td>
+						<td>0</td>
+						<td>2,320</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2320" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2320" disabled style="width:60px"></td>
+						<td>4,680</td>
+						<td>테스트 원자재C</td>
+						<td>998</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C4</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>150</td>
+						<td>6,900</td>
+						<td>2,490</td>
+						<td>150</td>
+						<td>2,640</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2640" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2640" disabled style="width:60px"></td>
+						<td>4,410</td>
+						<td>테스트 원자재C</td>
+						<td>1,135</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>9,540</strong></td>
+						<td><strong>9,540</strong></td>
+						<td><strong>9,540</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D1</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>50</td>
+						<td>8,600</td>
+						<td>2,290</td>
+						<td>300</td>
+						<td>2,590</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2590" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2590" disabled style="width:60px"></td>
+						<td>6,060</td>
+						<td>테스트 원자재D</td>
+						<td>1,114</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D2</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>100</td>
+						<td>8,600</td>
+						<td>2,460</td>
+						<td>0</td>
+						<td>2,460</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2460" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2460" disabled style="width:60px"></td>
+						<td>6,240</td>
+						<td>테스트 원자재D</td>
+						<td>1,058</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D3</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>150</td>
+						<td>8,600</td>
+						<td>2,630</td>
+						<td>150</td>
+						<td>2,780</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2780" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2780" disabled style="width:60px"></td>
+						<td>5,970</td>
+						<td>테스트 원자재D</td>
+						<td>1,195</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D4</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>30</td>
+						<td>8,600</td>
+						<td>2,800</td>
+						<td>300</td>
+						<td>3,100</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3100" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3100" disabled style="width:60px"></td>
+						<td>5,530</td>
+						<td>테스트 원자재D</td>
+						<td>1,333</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>10,930</strong></td>
+						<td><strong>10,930</strong></td>
+						<td><strong>10,930</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E1</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>100</td>
+						<td>10,300</td>
+						<td>2,600</td>
+						<td>0</td>
+						<td>2,600</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2600" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2600" disabled style="width:60px"></td>
+						<td>7,800</td>
+						<td>테스트 원자재E</td>
+						<td>1,118</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E2</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>150</td>
+						<td>10,300</td>
+						<td>2,770</td>
+						<td>150</td>
+						<td>2,920</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2920" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2920" disabled style="width:60px"></td>
+						<td>7,530</td>
+						<td>테스트 원자재E</td>
+						<td>1,256</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E3</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>30</td>
+						<td>10,300</td>
+						<td>2,940</td>
+						<td>300</td>
+						<td>3,240</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3240" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3240" disabled style="width:60px"></td>
+						<td>7,090</td>
+						<td>테스트 원자재E</td>
+						<td>1,393</td>
+					</tr>
+					<tr>
+						<td>2026-10-13</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E4</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>50</td>
+						<td>10,300</td>
+						<td>3,110</td>
+						<td>0</td>
+						<td>3,110</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3110" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3110" disabled style="width:60px"></td>
+						<td>7,240</td>
+						<td>테스트 원자재E</td>
+						<td>1,337</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>11,870</strong></td>
+						<td><strong>11,870</strong></td>
+						<td><strong>11,870</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="12"></td>
+						<td><strong>합 계</strong></td>
+						<td><strong>20,512kg<br>(466.2가마)</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:auto">
+					<col style="width:auto">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:100px">
+					<col style="width:100px">
+					<col style="width:5%">
+					<col style="width:10%">
+					<col style="width:6%">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">생산시작일</th>
+						<th scope="row" rowspan="2">생산일</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">대표품목</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2" class="sendBtn-area">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p><a href="#" class="btn-function is-fill-gray customSize">생산계획전송</a></th>
+						<th scope="row" rowspan="2" class="sendBtn-area">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p><a href="#" class="btn-function is-fill-gray active customSize">변동수량전송</a></th>
+						<th scope="row" rowspan="2">예상재고량</th>
+						<th scope="row" colspan="2">원자재</th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+						<th scope="row">원자재명</th>
+						<th scope="row">소요량합계(kg)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A1</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>100</td>
+						<td>4,000</td>
+						<td>1,450</td>
+						<td>0</td>
+						<td>1,450</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1450" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1450" disabled style="width:60px"></td>
+						<td>2,650</td>
+						<td>테스트 원자재A</td>
+						<td>624</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A2</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>150</td>
+						<td>4,000</td>
+						<td>1,620</td>
+						<td>150</td>
+						<td>1,770</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1770" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1770" disabled style="width:60px"></td>
+						<td>2,380</td>
+						<td>테스트 원자재A</td>
+						<td>761</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A3</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>30</td>
+						<td>4,000</td>
+						<td>1,790</td>
+						<td>300</td>
+						<td>2,090</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2090" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2090" disabled style="width:60px"></td>
+						<td>1,940</td>
+						<td>테스트 원자재A</td>
+						<td>899</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A4</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>50</td>
+						<td>4,000</td>
+						<td>1,960</td>
+						<td>0</td>
+						<td>1,960</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1960" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1960" disabled style="width:60px"></td>
+						<td>2,090</td>
+						<td>테스트 원자재A</td>
+						<td>843</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>7,270</strong></td>
+						<td><strong>7,270</strong></td>
+						<td><strong>7,270</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B1</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>150</td>
+						<td>5,700</td>
+						<td>1,760</td>
+						<td>150</td>
+						<td>1,910</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1910" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1910" disabled style="width:60px"></td>
+						<td>3,940</td>
+						<td>테스트 원자재B</td>
+						<td>821</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B2</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>30</td>
+						<td>5,700</td>
+						<td>1,930</td>
+						<td>300</td>
+						<td>2,230</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2230" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2230" disabled style="width:60px"></td>
+						<td>3,500</td>
+						<td>테스트 원자재B</td>
+						<td>959</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B3</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>50</td>
+						<td>5,700</td>
+						<td>2,100</td>
+						<td>0</td>
+						<td>2,100</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2100" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2100" disabled style="width:60px"></td>
+						<td>3,650</td>
+						<td>테스트 원자재B</td>
+						<td>903</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B4</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>100</td>
+						<td>5,700</td>
+						<td>2,270</td>
+						<td>150</td>
+						<td>2,420</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2420" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2420" disabled style="width:60px"></td>
+						<td>3,380</td>
+						<td>테스트 원자재B</td>
+						<td>1,041</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>8,660</strong></td>
+						<td><strong>8,660</strong></td>
+						<td><strong>8,660</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C1</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>30</td>
+						<td>7,400</td>
+						<td>2,070</td>
+						<td>300</td>
+						<td>2,370</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2370" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2370" disabled style="width:60px"></td>
+						<td>5,060</td>
+						<td>테스트 원자재C</td>
+						<td>1,019</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C2</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>50</td>
+						<td>7,400</td>
+						<td>2,240</td>
+						<td>0</td>
+						<td>2,240</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2240" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2240" disabled style="width:60px"></td>
+						<td>5,210</td>
+						<td>테스트 원자재C</td>
+						<td>963</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C3</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>100</td>
+						<td>7,400</td>
+						<td>2,410</td>
+						<td>150</td>
+						<td>2,560</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2560" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2560" disabled style="width:60px"></td>
+						<td>4,940</td>
+						<td>테스트 원자재C</td>
+						<td>1,101</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C4</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>150</td>
+						<td>7,400</td>
+						<td>2,580</td>
+						<td>300</td>
+						<td>2,880</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2880" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2880" disabled style="width:60px"></td>
+						<td>4,670</td>
+						<td>테스트 원자재C</td>
+						<td>1,238</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>10,050</strong></td>
+						<td><strong>10,050</strong></td>
+						<td><strong>10,050</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D1</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>50</td>
+						<td>9,100</td>
+						<td>2,380</td>
+						<td>0</td>
+						<td>2,380</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2380" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2380" disabled style="width:60px"></td>
+						<td>6,770</td>
+						<td>테스트 원자재D</td>
+						<td>1,023</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D2</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>100</td>
+						<td>9,100</td>
+						<td>2,550</td>
+						<td>150</td>
+						<td>2,700</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2700" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2700" disabled style="width:60px"></td>
+						<td>6,500</td>
+						<td>테스트 원자재D</td>
+						<td>1,161</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D3</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>150</td>
+						<td>9,100</td>
+						<td>2,720</td>
+						<td>300</td>
+						<td>3,020</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3020" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3020" disabled style="width:60px"></td>
+						<td>6,230</td>
+						<td>테스트 원자재D</td>
+						<td>1,299</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D4</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>30</td>
+						<td>9,100</td>
+						<td>2,890</td>
+						<td>0</td>
+						<td>2,890</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2890" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2890" disabled style="width:60px"></td>
+						<td>6,240</td>
+						<td>테스트 원자재D</td>
+						<td>1,243</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>10,990</strong></td>
+						<td><strong>10,990</strong></td>
+						<td><strong>10,990</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E1</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>100</td>
+						<td>10,800</td>
+						<td>2,690</td>
+						<td>150</td>
+						<td>2,840</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2840" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2840" disabled style="width:60px"></td>
+						<td>8,060</td>
+						<td>테스트 원자재E</td>
+						<td>1,221</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E2</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>150</td>
+						<td>10,800</td>
+						<td>2,860</td>
+						<td>300</td>
+						<td>3,160</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3160" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3160" disabled style="width:60px"></td>
+						<td>7,790</td>
+						<td>테스트 원자재E</td>
+						<td>1,359</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E3</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>30</td>
+						<td>10,800</td>
+						<td>3,030</td>
+						<td>0</td>
+						<td>3,030</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3030" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3030" disabled style="width:60px"></td>
+						<td>7,800</td>
+						<td>테스트 원자재E</td>
+						<td>1,303</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E4</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>50</td>
+						<td>10,800</td>
+						<td>300</td>
+						<td>150</td>
+						<td>450</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="450" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="450" disabled style="width:60px"></td>
+						<td>10,400</td>
+						<td>테스트 원자재E</td>
+						<td>194</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>9,480</strong></td>
+						<td><strong>9,480</strong></td>
+						<td><strong>9,480</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="12"></td>
+						<td><strong>합 계</strong></td>
+						<td><strong>19,975kg<br>(454.0가마)</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="table-wrap mt-10" data-content="content">
+			<table class="th-top">
+				<caption>리스트</caption>
+				<colgroup>
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:auto">
+					<col style="width:auto">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:5%">
+					<col style="width:100px">
+					<col style="width:100px">
+					<col style="width:5%">
+					<col style="width:10%">
+					<col style="width:6%">
+				</colgroup>
+				<thead class="is-line">
+					<tr>
+						<th scope="row" rowspan="2">생산시작일</th>
+						<th scope="row" rowspan="2">생산일</th>
+						<th scope="row" rowspan="2">제품명</th>
+						<th scope="row" rowspan="2">대표품목</th>
+						<th scope="row" rowspan="2">적정재고</th>
+						<th scope="row" rowspan="2">현재고</th>
+						<th scope="row" colspan="2">주문수량</th>
+						<th scope="row" rowspan="2">주문합계</th>
+						<th scope="row" rowspan="2" class="sendBtn-area">생산량확정<p class="mt-5" style="font-size:1.1rem">(주문마감기준)</p><a href="#" class="btn-function is-fill-gray customSize">생산계획전송</a></th>
+						<th scope="row" rowspan="2" class="sendBtn-area">최종변동수량<p class="mt-5" style="font-size:1.1rem">(D 0 확정수량)</p><a href="#" class="btn-function is-fill-gray active customSize">변동수량전송</a></th>
+						<th scope="row" rowspan="2">예상재고량</th>
+						<th scope="row" colspan="2">원자재</th>
+					</tr>
+					<tr>
+						<th scope="row">직납수량</th>
+						<th scope="row">통합수량</th>
+						<th scope="row">원자재명</th>
+						<th scope="row">소요량합계(kg)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A1</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>100</td>
+						<td>4,500</td>
+						<td>1,540</td>
+						<td>150</td>
+						<td>1,690</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1690" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1690" disabled style="width:60px"></td>
+						<td>2,910</td>
+						<td>테스트 원자재A</td>
+						<td>727</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A2</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>150</td>
+						<td>4,500</td>
+						<td>1,710</td>
+						<td>300</td>
+						<td>2,010</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2010" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2010" disabled style="width:60px"></td>
+						<td>2,640</td>
+						<td>테스트 원자재A</td>
+						<td>864</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A3</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>30</td>
+						<td>4,500</td>
+						<td>1,880</td>
+						<td>0</td>
+						<td>1,880</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="1880" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="1880" disabled style="width:60px"></td>
+						<td>2,650</td>
+						<td>테스트 원자재A</td>
+						<td>808</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품A4</td>
+						<td class="dir-flow">테스트 대표품목A</td>
+						<td>50</td>
+						<td>4,500</td>
+						<td>2,050</td>
+						<td>150</td>
+						<td>2,200</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2200" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2200" disabled style="width:60px"></td>
+						<td>2,350</td>
+						<td>테스트 원자재A</td>
+						<td>946</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>7,780</strong></td>
+						<td><strong>7,780</strong></td>
+						<td><strong>7,780</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B1</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>150</td>
+						<td>6,200</td>
+						<td>1,850</td>
+						<td>300</td>
+						<td>2,150</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2150" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2150" disabled style="width:60px"></td>
+						<td>4,200</td>
+						<td>테스트 원자재B</td>
+						<td>924</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B2</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>30</td>
+						<td>6,200</td>
+						<td>2,020</td>
+						<td>0</td>
+						<td>2,020</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2020" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2020" disabled style="width:60px"></td>
+						<td>4,210</td>
+						<td>테스트 원자재B</td>
+						<td>869</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B3</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>50</td>
+						<td>6,200</td>
+						<td>2,190</td>
+						<td>150</td>
+						<td>2,340</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2340" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2340" disabled style="width:60px"></td>
+						<td>3,910</td>
+						<td>테스트 원자재B</td>
+						<td>1,006</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품B4</td>
+						<td class="dir-flow">테스트 대표품목B</td>
+						<td>100</td>
+						<td>6,200</td>
+						<td>2,360</td>
+						<td>300</td>
+						<td>2,660</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2660" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2660" disabled style="width:60px"></td>
+						<td>3,640</td>
+						<td>테스트 원자재B</td>
+						<td>1,144</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>9,170</strong></td>
+						<td><strong>9,170</strong></td>
+						<td><strong>9,170</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C1</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>30</td>
+						<td>7,900</td>
+						<td>2,160</td>
+						<td>0</td>
+						<td>2,160</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2160" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2160" disabled style="width:60px"></td>
+						<td>5,770</td>
+						<td>테스트 원자재C</td>
+						<td>929</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C2</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>50</td>
+						<td>7,900</td>
+						<td>2,330</td>
+						<td>150</td>
+						<td>2,480</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2480" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2480" disabled style="width:60px"></td>
+						<td>5,470</td>
+						<td>테스트 원자재C</td>
+						<td>1,066</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C3</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>100</td>
+						<td>7,900</td>
+						<td>2,500</td>
+						<td>300</td>
+						<td>2,800</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2800" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2800" disabled style="width:60px"></td>
+						<td>5,200</td>
+						<td>테스트 원자재C</td>
+						<td>1,204</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품C4</td>
+						<td class="dir-flow">테스트 대표품목C</td>
+						<td>150</td>
+						<td>7,900</td>
+						<td>2,670</td>
+						<td>0</td>
+						<td>2,670</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2670" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2670" disabled style="width:60px"></td>
+						<td>5,380</td>
+						<td>테스트 원자재C</td>
+						<td>1,148</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>10,110</strong></td>
+						<td><strong>10,110</strong></td>
+						<td><strong>10,110</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D1</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>50</td>
+						<td>9,600</td>
+						<td>2,470</td>
+						<td>150</td>
+						<td>2,620</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2620" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2620" disabled style="width:60px"></td>
+						<td>7,030</td>
+						<td>테스트 원자재D</td>
+						<td>1,127</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D2</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>100</td>
+						<td>9,600</td>
+						<td>2,640</td>
+						<td>300</td>
+						<td>2,940</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2940" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2940" disabled style="width:60px"></td>
+						<td>6,760</td>
+						<td>테스트 원자재D</td>
+						<td>1,264</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D3</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>150</td>
+						<td>9,600</td>
+						<td>2,810</td>
+						<td>0</td>
+						<td>2,810</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2810" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2810" disabled style="width:60px"></td>
+						<td>6,940</td>
+						<td>테스트 원자재D</td>
+						<td>1,208</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품D4</td>
+						<td class="dir-flow">테스트 대표품목D</td>
+						<td>30</td>
+						<td>9,600</td>
+						<td>2,980</td>
+						<td>150</td>
+						<td>3,130</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3130" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3130" disabled style="width:60px"></td>
+						<td>6,500</td>
+						<td>테스트 원자재D</td>
+						<td>1,346</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>11,500</strong></td>
+						<td><strong>11,500</strong></td>
+						<td><strong>11,500</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E1</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>100</td>
+						<td>11,300</td>
+						<td>2,780</td>
+						<td>300</td>
+						<td>3,080</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3080" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3080" disabled style="width:60px"></td>
+						<td>8,320</td>
+						<td>테스트 원자재E</td>
+						<td>1,324</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E2</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>150</td>
+						<td>11,300</td>
+						<td>2,950</td>
+						<td>0</td>
+						<td>2,950</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="2950" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="2950" disabled style="width:60px"></td>
+						<td>8,500</td>
+						<td>테스트 원자재E</td>
+						<td>1,268</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E3</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>30</td>
+						<td>11,300</td>
+						<td>3,120</td>
+						<td>150</td>
+						<td>3,270</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="3270" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="3270" disabled style="width:60px"></td>
+						<td>8,060</td>
+						<td>테스트 원자재E</td>
+						<td>1,406</td>
+					</tr>
+					<tr>
+						<td>2026-10-06</td>
+						<td>2026-10-13</td>
+						<td class="dir-flow">테스트 상품E4</td>
+						<td class="dir-flow">테스트 대표품목E</td>
+						<td>50</td>
+						<td>11,300</td>
+						<td>390</td>
+						<td>300</td>
+						<td>690</td>
+						<td><input type="text" class="ta-c" title="생산확정량 입력" value="690" style="width:60px"></td>
+						<td><input type="text" class="ta-c" title="최종변동수량 입력" value="690" disabled style="width:60px"></td>
+						<td>10,660</td>
+						<td>테스트 원자재E</td>
+						<td>297</td>
+					</tr>
+					<tr class="countSum sub">
+						<td colspan="8"></td>
+						<td><strong>9,990</strong></td>
+						<td><strong>9,990</strong></td>
+						<td><strong>9,990</strong></td>
+						<td colspan="3"></td>
+					</tr>
+					<tr class="countSum">
+						<td colspan="12"></td>
+						<td><strong>합 계</strong></td>
+						<td><strong>20,875kg<br>(474.4가마)</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="ta-r mt-20">
+		<div class="item"><a href="#" class="btn-function is-fill-point">Excel Download</a></div>
+	</div>
+</div>
+
+<div class="layers type-normal" id="popup-goods-find" style="width:440px;">
+	<div class="layer-header"><strong>제품 검색</strong></div>
+	<div class="layer-contents">
+
+		<div class="input-cover-full-btn">
+			<div class="item"><input type="text" id="s_product" title="제품 명 검색" placeholder="제품 명 검색"></div>
+			<button type="button" class="btn-function is-line-black"><span>검색</span></button>
+		</div>
+
+		<div class="inner-bg">
+			<div class="table-wrap">
+				<table class="th-top" id="product_table">
+					<caption>제품 리스트</caption>
+					<colgroup>
+						<col style="width:40px">
+						<col style="width:40px">
+						<col style="width:auto">
+					</colgroup>
+					<thead>
+						<tr>
+							<th scope="row"><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></th>
+							<th scope="row">순번</th>
+							<th scope="row">제품명</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+							<td>4</td>
+							<td class="dir-flow">테스트 상품064A</td>
+						</tr>
+						<tr>
+							<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+							<td>3</td>
+							<td class="dir-flow">테스트 상품063A</td>
+						</tr>
+						<tr>
+							<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+							<td>2</td>
+							<td class="dir-flow">테스트 상품062A</td>
+						</tr>
+						<tr>
+							<td><div class="option-box is-alone"><label><input type="checkbox"><span>선택</span></label></div></td>
+							<td>1</td>
+							<td class="dir-flow">테스트 상품061A</td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- //.table-wrap -->
+		</div><!-- //.inner-bg -->
+
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill">등록</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_order.html');
+		$('#gnb .gnb-makePlan').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb02-order').addClass('active');
+		}, 100);
+		
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

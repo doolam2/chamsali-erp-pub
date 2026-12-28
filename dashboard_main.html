@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Header Search -->
+<!-- <div class="header-search-area">
+  <div class="multi-line-wrap">
+    
+   <div class="label-with-input">
+      <label>년도</label>
+      <div class="item">
+        <select title="연도선택">
+          <option>2024</option>
+          <option>2025</option>
+          <option selected>2026</option>
+        </select>
+      </div>
+    </div>
+    
+  </div>
+</div> -->
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content">
+  <div class="dashboard-main" data-ui="TabMenu">
+    
+    <div class="pageHeader">
+      <div class="tabs-underLine">
+        <div class="tab-items">
+          <button type="button" data-content="menu" class="active">전체</button>
+          <button type="button" data-content="menu">참살이(주)</button>
+          <button type="button" data-content="menu">참살이에프에스</button>
+          <button type="button" data-content="menu">콩살이(주)</button>
+        </div>
+        <p class="text-sub date">2026. 10. 13</p>
+      </div>
+    </div>
+
+    <!-- 전체 -->
+    <div class="active" data-content="content">
+      <div class="dashboard-summary-head">
+        <div class="summary-head">
+          <h3>매출합계</h3>
+        </div>
+        <div class="box-count">
+          <div class="box-count-item">
+            <div class="card-item">
+              <div class="top">
+                <div>
+                  <p class="text-title">매출계획</p>
+                  <p class="text-num">7,436,432,565</p>
+                </div>
+                <div class="ta-r">
+                  <p class="text-title">달성률</p>
+                  <p class="per">86.4<small>%</small></p>
+                </div>
+              </div>
+              <div class="mid">
+                <p class="text-title">매출합계</p>
+                <p class="text-num">6,425,077,736</p>
+              </div>
+              <div class="bar"><div class="guage" style="width:86.4%"></div></div>
+            </div>
+          </div>
+          <div class="box-count-item">
+            <div class="card-item">
+              <div class="top">
+                <div>
+                  <p class="text-title">손익목표</p>
+                  <p class="text-num">2,886,321,500</p>
+                </div>
+                <div class="ta-r">
+                  <p class="text-title">달성률</p>
+                  <p class="per">94.0<small>%</small></p>
+                </div>
+              </div>
+              <div class="mid">
+                <p class="text-title">경상이익</p>
+                <p class="text-num">2,713,142,210</p>
+              </div>
+              <div class="bar"><div class="guage" style="width:94.0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <!-- <div class="dashboard-ui-smallTabs">
+            <button class="active">장려금</button>
+            <button>물류비</button>
+            <button>광고선전비</button>
+            <button>고정비</button>
+          </div> -->
+          <div class="input-date position-right">
+            <input type="text" value="2026-09-03">
+            <button class="date-picker" type="button"></button>
+          </div>
+          <div class="chartCover divide-75per">
+            <div class="per-75 graphBox">
+              <div class="graphBox-divideHalf">
+                <div class="dashboard-ui-smallTabs">
+                  <button class="active">매출합계</button>
+                </div>
+                <div><canvas id="chartBar" style="height:400px"></canvas></div>
+              </div>
+              <div class="graphBox-divideHalf">
+               <div class="dashboard-ui-smallTabs">
+                  <button class="active">장려금</button>
+                  <button>물류비</button>
+                  <button>광고선전비</button>
+                  <button>고정비</button>
+                  <button>원부자재</button>
+                  <button>직접인건비</button>
+                </div>
+                <div><canvas id="chartBar-sub" style="height:400px"></canvas></div>
+              </div>
+            </div>
+            <div class="planWeek" data-ui="TabMenu2">
+              <div class="comment">
+                <div class="sort">
+                  <em>기준</em>
+                  <div class="option-box">
+                    <label><input type="radio" name="sort0A" checked><span>출고</span></label>
+                    <label><input type="radio" name="sort0A"><span>마감</span></label>
+                  </div>
+                </div>
+                <span>(단위 : 천원)</span>
+                <div class="tabs-round">
+                  <button type="button" data-content="menu2" class="active">실출고일</button>
+                  <button type="button" data-content="menu2">마감일</button>
+                </div>
+              </div>
+              <div class="ui-table active" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-10-13</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-12</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-12</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-12</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-12</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-10</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-09</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ui-table" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-10-08</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-08</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-08</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-05</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-10-01</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-30</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-29</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">`
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <thead class="is-line">
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">1월</th>
+                    <th scope="col">2월</th>
+                    <th scope="col">3월</th>
+                    <th scope="col">4월</th>
+                    <th scope="col">5월</th>
+                    <th scope="col">6월</th>
+                    <th scope="col">7월</th>
+                    <th scope="col">8월</th>
+                    <th scope="col">9월</th>
+                    <th scope="col">10월</th>
+                    <th scope="col">11월</th>
+                    <th scope="col">12월</th>
+                    <th scope="col">합계</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>매출목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>매출실적</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>손익목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>손익현황</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+      
+        <div class="dashboardBox">
+      
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">원자재 사용량</h3>
+            </div>
+            <div class="box-function">
+              <div class="setCategoryGroup">
+                <select title="카테고리">
+                  <option selected>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                </select>
+              </div>
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="chartCover">
+            <canvas id="chartLine" style="height:300px"></canvas>
+          </div>
+  
+        </div>
+      </div>
+      <div class="dashboardBox-group half hide">
+        <div class="dashboardBox">
+      
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">불량율</h3>
+            </div>
+            <div class="box-function">
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="chartCover">
+            <canvas id="chartLineError" style="height:300px"></canvas>
+          </div>
+        </div>
+        <div class="dashboardBox">
+      
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">수율</h3>
+            </div>
+            <div class="box-function">
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="chartCover">
+            <canvas id="chartLineYield" style="height:300px"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 참살이(주) -->
+    <div data-content="content">
+      <div class="dashboard-summary-head">
+        <div class="summary-head">
+          <h3>매출합계</h3>
+          
+        </div>
+        <div class="box-count">
+          <div class="box-count-item">
+            <div class="card-item">
+              <div class="top">
+                <div>
+                  <p class="text-title">매출계획</p>
+                  <p class="text-num">7,436,432,565</p>
+                </div>
+                <div class="ta-r">
+                  <p class="text-title">달성률</p>
+                  <p class="per">86.4<small>%</small></p>
+                </div>
+              </div>
+              <div class="mid">
+                <p class="text-title">매출합계</p>
+                <p class="text-num">6,425,077,736</p>
+              </div>
+              <div class="bar"><div class="guage" style="width:86.4%"></div></div>
+            </div>
+          </div>
+          <div class="box-count-item">
+            <div class="card-item">
+              <div class="top">
+                <div>
+                  <p class="text-title">손익목표</p>
+                  <p class="text-num">2,886,321,500</p>
+                </div>
+                <div class="ta-r">
+                  <p class="text-title">달성률</p>
+                  <p class="per">94.0<small>%</small></p>
+                </div>
+              </div>
+              <div class="mid">
+                <p class="text-title">경상이익</p>
+                <p class="text-num">2,713,142,210</p>
+              </div>
+              <div class="bar"><div class="guage" style="width:94.0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <!-- <div class="dashboard-ui-smallTabs">
+            <button class="active">장려금</button>
+            <button>물류비</button>
+            <button>광고선전비</button>
+            <button>고정비</button>
+          </div> -->
+          <div class="input-date position-right">
+            <input type="text" value="2026-09-03">
+            <button class="date-picker" type="button"></button>
+          </div>
+          <div class="chartCover divide-75per">
+            <div class="per-75 graphBox">
+              <div class="graphBox-divideHalf">
+               <div class="dashboard-ui-smallTabs">
+                  <button class="active">매출합계</button>
+                </div>
+                <div><p style="font-size:3rem; background:#fafafa; height:400px; display:flex; justify-content: center; align-items:center; border:1px solid #eaeaea">차트 영역</p></div>
+              </div>
+              <div class="graphBox-divideHalf">
+                <div class="dashboard-ui-smallTabs">
+                  <button class="active">장려금</button>
+                  <button>물류비</button>
+                  <button>광고선전비</button>
+                  <button>고정비</button>
+                </div>
+                <div><p style="font-size:3rem; background:#fafafa; height:400px; display:flex; justify-content: center; align-items:center; border:1px solid #eaeaea">차트 영역</p></div>
+              </div>
+            </div>
+            <div class="planWeek" data-ui="TabMenu2">
+              <div class="comment">
+                <div class="sort">
+                  <em>기준</em>
+                  <div class="option-box">
+                    <label><input type="radio" name="sort0B" checked><span>출고</span></label>
+                    <label><input type="radio" name="sort0B"><span>마감</span></label>
+                  </div>
+                </div>
+                <span>(단위 : 천원)</span>
+                <div class="tabs-round">
+                  <button type="button" data-content="menu2" class="active">실출고일</button>
+                  <button type="button" data-content="menu2">마감일</button>
+                </div>
+              </div>
+              <div class="ui-table active" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-09-29</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-27</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-26</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-25</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-25</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-25</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-25</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ui-table" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-09-23</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-22</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-21</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-21</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-21</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-18</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-14</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <thead class="is-line">
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">1월</th>
+                    <th scope="col">2월</th>
+                    <th scope="col">3월</th>
+                    <th scope="col">4월</th>
+                    <th scope="col">5월</th>
+                    <th scope="col">6월</th>
+                    <th scope="col">7월</th>
+                    <th scope="col">8월</th>
+                    <th scope="col">9월</th>
+                    <th scope="col">10월</th>
+                    <th scope="col">11월</th>
+                    <th scope="col">12월</th>
+                    <th scope="col">합계</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>매출목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>매출실적</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>손익목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>손익현황</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">원자재 사용량</h3>
+            </div>
+            <div class="box-function">
+              <div class="setCategoryGroup">
+                <select title="카테고리">
+                  <option selected>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                </select>
+              </div>
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <caption>리스트</caption>
+                <colgroup>
+                  <col style="width:100px">
+                </colgroup>
+                <thead class="is-line">
+                  <tr>
+                    <th rowspan="2" scope="col">구분</th>
+                    <th colspan="4">테스트 상품029A</th>
+                    <th colspan="4">테스트 상품030A</th>
+                    <th colspan="4">테스트 상품031A</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>2026-09-13</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-09-12</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-09-12</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-09-10</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-09-09</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="holyday"><strong>2026-09-08</strong></th>
+                    <td colspan="12"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-09-08</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>합계</strong></th>
+                    <td>2,700</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,592</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,910</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 참살이에프에스 -->
+    <div data-content="content">
+      <div class="dashboard-summary-head">
+        <div class="summary-head">
+          <h3>매출합계</h3>
+          
+        </div>
+        <div class="box-count">
+          <div class="box-count-item">
+            <div class="group">
+              <div class="text-type">매출계획</div>
+              <div class="text-count">112,200,412,350</div>
+            </div>
+            <div class="group">
+              <div class="text-type">매출합계</div>
+              <div class="text-count">8,875,524,870</div>
+            </div>
+          </div>
+          <div class="box-count-item">
+            <div class="group">
+              <div class="text-type">손익목표</div>
+              <div class="text-count">15,232,412,350</div>
+            </div>
+            <div class="group">
+              <div class="text-type">경상이익</div>
+              <div class="text-count">9,232,412,350</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <div class="dashboard-ui-smallTabs">
+            <button class="active">장려금</button>
+            <button>물류비</button>
+            <button>광고선전비</button>
+            <button>고정비</button>
+          </div>
+          <div class="input-date position-right">
+            <input type="text" value="2026-09-03">
+            <button class="date-picker" type="button"></button>
+          </div>
+          <div class="chartCover divide-75per">
+            <div class="per-75">
+              <p style="font-size:3rem; background:#fafafa; height:400px; display:flex; justify-content: center; align-items:center; border:1px solid #eaeaea">차트 영역</p>
+            </div>
+            <div class="planWeek" data-ui="TabMenu2">
+              <div class="comment">
+                <div class="sort">
+                  <em>기준</em>
+                  <div class="option-box">
+                    <label><input type="radio" name="sort0C" checked><span>출고</span></label>
+                    <label><input type="radio" name="sort0C"><span>마감</span></label>
+                  </div>
+                </div>
+                <span>(단위 : 천원)</span>
+                <div class="tabs-round">
+                  <button type="button" data-content="menu2" class="active">실출고일</button>
+                  <button type="button" data-content="menu2">마감일</button>
+                </div>
+              </div>
+              <div class="ui-table active" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-09-08</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-08</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-06</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-05</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-04</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-04</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-09-04</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ui-table" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-09-01</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-28</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-27</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-26</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-26</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-24</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-23</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <thead class="is-line">
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">1월</th>
+                    <th scope="col">2월</th>
+                    <th scope="col">3월</th>
+                    <th scope="col">4월</th>
+                    <th scope="col">5월</th>
+                    <th scope="col">6월</th>
+                    <th scope="col">7월</th>
+                    <th scope="col">8월</th>
+                    <th scope="col">9월</th>
+                    <th scope="col">10월</th>
+                    <th scope="col">11월</th>
+                    <th scope="col">12월</th>
+                    <th scope="col">합계</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>매출목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>매출실적</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>손익목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>손익현황</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">원자재 사용량</h3>
+            </div>
+            <div class="box-function">
+              <div class="setCategoryGroup">
+                <select title="카테고리">
+                  <option selected>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                </select>
+              </div>
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <caption>리스트</caption>
+                <colgroup>
+                  <col style="width:100px">
+                </colgroup>
+                <thead class="is-line">
+                  <tr>
+                    <th rowspan="2" scope="col">구분</th>
+                    <th colspan="4">테스트 상품007B</th>
+                    <th colspan="4">테스트 상품008B</th>
+                    <th colspan="4">테스트 상품004C</th>
+                    <th colspan="4">테스트 상품005C</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>2026-08-22</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-22</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-22</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-22</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-20</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="holyday"><strong>2026-08-19</strong></th>
+                    <td colspan="16"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-18</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>합계</strong></th>
+                    <td>2,700</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,592</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,910</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,910</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 콩살이(주) -->
+    <div data-content="content">
+      <div class="dashboard-summary-head">
+        <div class="summary-head">
+          <h3>매출합계</h3>
+          
+        </div>
+        <div class="box-count">
+          <div class="box-count-item">
+            <div class="group">
+              <div class="text-type">매출계획</div>
+              <div class="text-count">112,200,412,350</div>
+            </div>
+            <div class="group">
+              <div class="text-type">매출합계</div>
+              <div class="text-count">8,875,524,870</div>
+            </div>
+          </div>
+          <div class="box-count-item">
+            <div class="group">
+              <div class="text-type">손익목표</div>
+              <div class="text-count">15,232,412,350</div>
+            </div>
+            <div class="group">
+              <div class="text-type">경상이익</div>
+              <div class="text-count">9,232,412,350</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <div class="dashboard-ui-smallTabs">
+            <button class="active">장려금</button>
+            <button>물류비</button>
+            <button>광고선전비</button>
+            <button>고정비</button>
+          </div>
+          <div class="input-date position-right">
+            <input type="text" value="2026-09-03">
+            <button class="date-picker" type="button"></button>
+          </div>
+          <div class="chartCover divide-75per">
+            <div class="per-75">
+              <p style="font-size:3rem; background:#fafafa; height:400px; display:flex; justify-content: center; align-items:center; border:1px solid #eaeaea">차트 영역</p>
+            </div>
+            <div class="planWeek" data-ui="TabMenu2">
+              <div class="comment">
+                <div class="sort">
+                  <em>기준</em>
+                  <div class="option-box">
+                    <label><input type="radio" name="sort0D" checked><span>출고</span></label>
+                    <label><input type="radio" name="sort0D"><span>마감</span></label>
+                  </div>
+                </div>
+                <span>(단위 : 천원)</span>
+                <div class="tabs-round">
+                  <button type="button" data-content="menu2" class="active">실출고일</button>
+                  <button type="button" data-content="menu2">마감일</button>
+                </div>
+              </div>
+              <div class="ui-table active" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-08-18</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-18</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-15</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-11</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-10</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-09</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-09</td>
+                      <td class="ta-r">6,138</td>
+                      <td class="ta-r">6,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ui-table" data-content="content2">
+                <table class="th-top">
+                  <colgroup>
+                    <col style="width:80px">
+                  </colgroup>
+                  <caption>리스트</caption>
+                  <thead class="is-line">
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">일매출</th>
+                      <th scope="col">누적매출</th>
+                      <th scope="col">달성율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ta-r">2026-08-07</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-06</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-05</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-05</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-05</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-05</td>
+                      <td class="ta-r">5,869</td>
+                      <td class="ta-r">5,869</td>
+                      <td><strong class="achievement-down">95.5%</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="ta-r">2026-08-03</td>
+                      <td class="ta-r">4,138</td>
+                      <td class="ta-r">4,138</td>
+                      <td><strong class="achievement-up">104.5%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <thead class="is-line">
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">1월</th>
+                    <th scope="col">2월</th>
+                    <th scope="col">3월</th>
+                    <th scope="col">4월</th>
+                    <th scope="col">5월</th>
+                    <th scope="col">6월</th>
+                    <th scope="col">7월</th>
+                    <th scope="col">8월</th>
+                    <th scope="col">9월</th>
+                    <th scope="col">10월</th>
+                    <th scope="col">11월</th>
+                    <th scope="col">12월</th>
+                    <th scope="col">합계</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>매출목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>매출실적</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="th-top">
+                <colgroup>
+                  <col style="width:80px">
+                </colgroup>
+                <caption>리스트</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>손익목표</strong></th>
+                    <td class="ta-r">4,878</td>
+                    <td class="ta-r">4,304</td>
+                    <td class="ta-r">4,877</td>
+                    <td class="ta-r">5,120</td>
+                    <td class="ta-r">5,495</td>
+                    <td class="ta-r">5,959</td>
+                    <td class="ta-r">6,479</td>
+                    <td class="ta-r">6,534</td>
+                    <td class="ta-r">6,219</td>
+                    <td class="ta-r">6,086</td>
+                    <td class="ta-r">5,869</td>
+                    <td class="ta-r">6,138</td>
+                    <td class="ta-r"><strong>67,958</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>손익현황</strong></th>
+                    <td class="ta-r">4,988</td>
+                    <td class="ta-r">4,635</td>
+                    <td class="ta-r">5,153</td>
+                    <td class="ta-r">5,106</td>
+                    <td class="ta-r">5,061</td>
+                    <td class="ta-r">5,663</td>
+                    <td class="ta-r">5,865</td>
+                    <td class="ta-r">6,252</td>
+                    <td class="ta-r">5,122</td>
+                    <td class="ta-r">5,578</td>
+                    <td class="ta-r">5,484</td>
+                    <td class="ta-r">6,091</td>
+                    <td class="ta-r"><strong>64,999</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-up">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-up">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-up">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>누적 달성률</strong></th>
+                    <td class="ta-r"><div class="achievement-down">102.3%</div></td>
+                    <td class="ta-r"><div class="achievement-down">107.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">105.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">92.1%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.0%</div></td>
+                    <td class="ta-r"><div class="achievement-down">90.5%</div></td>
+                    <td class="ta-r"><div class="achievement-down">95.7%</div></td>
+                    <td class="ta-r"><div class="achievement-down">82.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">91.6%</div></td>
+                    <td class="ta-r"><div class="achievement-down">93.4%</div></td>
+                    <td class="ta-r"><div class="achievement-down">99.2%</div></td>
+                    <td class="ta-r"><strong class="achievement-down">95.6%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboardBox-group">
+        <div class="dashboardBox">
+          <div class="box-head vCenter">
+            <div class="box-title">
+              <h3 class="sizeSmall">원자재 사용량</h3>
+            </div>
+            <div class="box-function">
+              <div class="setCategoryGroup">
+                <select title="카테고리">
+                  <option selected>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                  <option>전체 &gt; 카테고리A</option>
+                </select>
+              </div>
+              <div class="setDateGroup">
+                <select title="연도선택">
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option selected>2026</option>
+                </select>
+                <select title="월선택">
+                  <option>월별 전체</option>
+                  <option>01</option>
+                  <option>02</option>
+                  <option>03</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="box-head mt-30">
+            <div class="box-title">
+              <p class="text-sub">(단위 : 천원)</p>
+            </div>
+          </div>
+          <div class="ui-table mt-10">
+            <div class="table-wrap">
+              <table class="th-top">
+                <caption>리스트</caption>
+                <colgroup>
+                  <col style="width:100px">
+                </colgroup>
+                <thead class="is-line">
+                  <tr>
+                    <th rowspan="2" scope="col">구분</th>
+                    <th colspan="4">테스트 상품029A</th>
+                    <th colspan="4">테스트 상품030A</th>
+                    <th colspan="4">테스트 상품002D</th>
+                    <th colspan="4">테스트 상품003D</th>
+                    <th colspan="4">테스트 상품004D</th>
+                    <th colspan="4">테스트 상품005D</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                    <th scope="col">원료사용량</th>
+                    <th scope="col">생산량</th>
+                    <th scope="col">수율</th>
+                    <th scope="col">불량율</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><strong>2026-08-02</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-01</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-01</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-08-01</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-07-29</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="holyday"><strong>2026-07-25</strong></th>
+                    <td colspan="24"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>2026-07-24</strong></th>
+                    <td>450</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>432</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>485</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>466</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>411</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>490</td>
+                    <td>1,367</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><strong>합계</strong></th>
+                    <td>2,700</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,592</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,910</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,796</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,466</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                    <td>2,940</td>
+                    <td>8,202</td>
+                    <td><strong>304</strong>%</td>
+                    <td>0.31%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const chartMonths = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+const chartYTick = function(v){ return v.toLocaleString(); };
+
+// 26년 월별 매출 (단위: 백만원) - 실적은 10월까지 집계(10월은 진행 중)
+const barCtx = document.getElementById('chartBar');
+const myBarChart = new Chart(barCtx, {
+  type: 'line',
+  data: {
+    labels: chartMonths,
+    datasets: [{
+      label: '매출목표',
+      data: [580, 610, 680, 705, 735, 760, 790, 820, 840, 916, 930, 960],
+      tension: 0.3
+    },
+    {
+      label: '매출실적',
+      data: [520, 561, 628, 655, 671, 709, 718, 742, 759, 462, null, null],
+      tension: 0.3
+    }
+    ]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: '(단위 : 백만원)' },
+        ticks: { font: { size: 15 }, callback: chartYTick }
+      }
+    },
+    plugins: {
+      title: {
+      display: true,
+      text: '26년 계획 매출',
+    },
+    legend:{position: 'bottom'}
+    },
+    maintainAspectRatio :false
+  }
+});
+
+// 26년 월별 장려금 (단위: 백만원)
+const barCtxSub = document.getElementById('chartBar-sub');
+const myBarChartSub = new Chart(barCtxSub, {
+  type: 'bar',
+  data: {
+    labels: chartMonths,
+    datasets: [{
+      label: '장려금 계획',
+      data: [29, 31, 34, 35, 37, 38, 40, 41, 42, 46, 47, 48]
+    },
+    {
+      label: '장려금 실적',
+      data: [26, 30, 31, 36, 34, 39, 37, 38, 43, 24, null, null]
+    }
+    ]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: '(단위 : 백만원)' },
+        ticks: { font: { size: 15 }, callback: chartYTick }
+      }
+    },
+    plugins: {
+      title: {
+      display: true,
+      text: '26년 장려금 현황',
+    },
+    legend:{position: 'bottom'}
+    },
+    maintainAspectRatio :false
+  }
+});
+const lineCtx = document.getElementById('chartLine');
+const myLineChart = new Chart(lineCtx, {
+  type: 'line',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    
+    datasets: [{
+      label: '# of Votes',
+      fill: true,
+      lineTension: 0.2,
+      data: [7472, 3072, 2506, 7130, 6860, 33898, 8771],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    },
+    maintainAspectRatio :false
+  }
+});
+
+const lineCtx2 = document.getElementById('chartLine2');
+const myLineChart2 = new Chart(lineCtx2, {
+  type: 'line',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    
+    datasets: [{
+      label: '# of Votes',
+      fill: true,
+      lineTension: 0.2,
+      data: [7472, 3072, 2506, 7130, 6860, 33898, 8771],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    },
+    maintainAspectRatio :false
+  }
+});
+
+const lineCtxError = document.getElementById('chartLineError');
+const myLineChartError = new Chart(lineCtxError, {
+  type: 'line',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    
+    datasets: [{
+      label: '# of Votes',
+      fill: true,
+      lineTension: 0.2,
+      data: [7472, 3072, 2506, 7130, 6860, 7898, 8771],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    },
+    maintainAspectRatio :false
+  }
+});
+
+const lineCtxYield = document.getElementById('chartLineYield');
+const myLineChartYield = new Chart(lineCtxYield, {
+  type: 'bar',
+  data: {
+    labels: ['1', '2', '3', '4', '5', '6', '7'],
+    
+    datasets: [{
+      label: '카테고리별 원자재 투입량',
+      fill: true,
+      lineTension: 0.2,
+      data: [580, 595, 546, 567, 573, 587, 549],
+      borderWidth: 0
+    },
+    {
+      label: '최종생산량 확정 수량',
+      fill: true,
+      lineTension: 0.2,
+      data: [569, 593, 534, 560, 572, 582, 544],
+      borderWidth: 0
+    }
+    ]
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true
+      }
+    },
+    maintainAspectRatio :false,
+    plugins: {
+      legend:{position: 'bottom'}
+    },
+  }
+});
+
+
+$(function(){
+	// LNB: 대시보드 메뉴 (outline/lnb_dashboard.html). GNB 소속이 정해지면 $('#gnb .gnb-xxx').addClass('active'); 추가
+	$('#lnb .lnb-wrap').load('outline/lnb_dashboard.html');
+
+	setTimeout(function() {
+		$('#lnb .lnb-dashboard-main').addClass('active');
+	}, 100);
+	
+});
+
+
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

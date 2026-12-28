@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<!-- Content -->
+<div id="content" class="bpmPage hdGap">
+	
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr baseline">
+			<div class="left">
+				<h3>중부 내일 새벽까지 폭우..남부 비 차차 그쳐	</h3>
+			</div>
+			<div class="right">
+				<strong>작성자 :</strong> 홍길동
+			</div>
+		</div>
+		<table class="th-left">
+			<caption>창고정보 등록정보</caption>
+			<colgroup>
+				<col style="width:auto">
+			</colgroup>
+			<tbody>
+				<tr>
+					<td class="pd-20"><p class="sub-color"><strong>Research Data &gt; 기획조사  &gt; 테스트 상품 브랜드 큐브</strong></p></td>
+				</tr>
+				<tr>
+					<td class="pd-20">
+						<p>﻿세차게 쏟아지던 서울지역의 비는 약해졌습니다. </p>
+						<p>&nbsp;</p>
+						<p>지금은 충청과 강원, 경기 남부지역을 중심으로 비가 내리고 있고 강원북부지역에는 호우특보도 여전히 내려진 상황입니다.</p>
+						<p>&nbsp;</p>
+						<p>오늘 비는 중부지방에 집중됐습니다. 띠 형태로 발달한 강한 비구름이 비를 뿌리면서 경기남부와 충남 서해안지역에 폭우가 쏟아졌습니다.</p>
+						<p>&nbsp;</p>
+						<p>오늘 하루 동안에만 충남 서산에는 125, 경기도 수원에도 115밀리미터의 많은 양의 비가 쏟아졌습니다.</p>
+						<p>&nbsp;</p>
+						<p>앞으로도 비는 중부지방에 집중되겠습니다. 서울·경기와 강원지역 20에서 70밀리미터, 경기북부와 강원 북부지역에 최고 120밀리미터 가량의 비가 더 내릴 것으로 보입니다.</p>
+						<p>&nbsp;</p>
+						<p>특히 경기 남부와 강원 남부지방에는 호우 특보가 다시 내려질 가능성도 높고 중부지방 이처럼 비가 내리는 반면 남부지방의 비는 차차 잦아들고 있습니다.</p>
+						<p>&nbsp;</p>
+						<p>오늘 밤에는 서울·경기와 강원지역을 제외하고는 비가 대부분 그칠 것으로 보입니다.</p>
+						<p>&nbsp;</p>
+						<p>바다에서는 남해동부와 동해바다에서 물결 최고 3미터까지 높게 일 것으로 보입니다.</p>
+					</td>
+				</tr>
+				<tr>
+					<td class="pd-20">
+						<p class="pb-20"><strong>태그 </strong></p>
+						<p>소나기, 우산, 장화, 레인부츠</p>
+					</td>
+				</tr>
+				<tr>
+					<td class="pd-20">
+						<p class="pb-20"><strong>관련자료 </strong></p>
+						<div class="multi-line"><a href="" class="underline-gray">테스트 상품028A</a></div>
+						<div class="multi-line"><a href="" class="underline-gray">체중조절용 뮤즐리</a></div>
+						<div class="multi-line"><a href="" class="underline-gray">직화하오짜장</a></div>
+					</td>
+				</tr>
+				<tr>
+					<td class="pd-20">
+						<p class="pb-20"><strong>첨부파일 </strong></p>
+						<div class="multi-line"><a href="" class="underline-gray"><i class="icon-doc-hwp">한글파일</i>테스트 상품025A_final_2022010101.hwp</a></div>
+						<div class="multi-line"><a href="" class="underline-gray"><i class="icon-doc-pdf">PDF파일</i>테스트 상품025A_final_2022010101.pdf</a></div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div><!-- //.table-wrap -->
+
+	<div class="area-button is-page-end">
+		<a href="javascript:history.back();" class="btn-confirm is-line">목록</a>
+		<a href="" class="btn-confirm is-line">삭제</a>
+		<a href="" class="btn-confirm is-fill">수정</a>
+	</div>
+
+</div>
+
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_bpm.html');
+		$('#gnb .gnb-bpm').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .bpm-h-01').addClass('active');
+		}, 100);
+	});
+</script>
+
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

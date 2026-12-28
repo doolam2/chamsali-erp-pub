@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+	<meta name="format-detection" content="telephone=no, address=no, email=no">
+	<meta name="Keywords" content="">
+	<meta name="Description" content="">
+
+	<title>ERP</title>
+
+	<link rel="stylesheet" type="text/css" href="./static/css/common.css">
+	<link rel="stylesheet" type="text/css" href="./static/css/component.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/content.css">
+  <link rel="stylesheet" type="text/css" href="./static/css/ai_assistant.css">
+
+  <script src="./static/js/jquery-1.12.0.min.js"></script>
+	<script src="./static/js/ui.js"></script>
+  <script src="./static/js/ui_component.js"></script>
+  <script src="./static/js/ai_assistant.js"></script>
+
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>  
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css" />  
+  <script src="./static/js/jquery.mjs.nestedSortable.js"></script>  
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to Content</a>
+
+<!-- Header -->
+<header id="header">
+  <div class="top ">
+    <div class="left ">
+      <h1 class="logo-wrap">
+        <a href="base_memberID_list.html">
+          <img class="logo" src="./static/img/common/logo_csi.png" alt="로고">
+        </a>
+      </h1>
+      <nav id="gnb">
+        <ul class="">
+          <li class="gnb-base">
+            <a href="base_memberID_list.html">
+              <span>기초정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-lab">
+            <a href="makePlan_lab_list.html">
+              <span>연구소 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan2">
+            <a href="makePlan_order_list2.html">
+              <span>주문정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-makePlan">
+            <a href="makePlan_order_list.html">
+              <span>생산량 확정관리</span>
+            </a>
+          </li>
+          <li class="gnb-order">
+            <a href="makePlan_buyList_list.html">
+              <span>발주정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-make">
+            <a href="makePlan_make_list.html">
+              <span>생산정보관리</span>
+            </a>
+          </li>
+          <li class="gnb-storing">
+            <a href="makePlan_storingList_list.html">
+              <span>입출고정보 관리</span>
+            </a>
+          </li>
+          <li class="gnb-stock">
+            <a href="	stock_state_list.html">
+              <span>재고정보 관리</span>
+            </a>
+          </li>
+					<li class="gnb-quality">
+            <a href="	makePlan_quality_storing_list.html">
+              <span>품질 정보관리</span>
+            </a>
+          </li>
+					<li class="gnb-equip">
+            <a href="equip_item_list.html">
+              <span>설비관리</span>
+            </a>
+          </li>
+					<li class="gnb-monitoring">
+            <a href="monitoring_m_plc1.html">
+              <span>모니터링</span>
+            </a>
+          </li>
+					<!--<li class="gnb-print">
+            <a href="	print_list.html">
+              <span>출력물</span>
+            </a>
+          </li>-->
+					<li class="gnb-report">
+            <a href="	report_list_account01-1.html">
+              <span>보고서</span>
+            </a>
+          </li>
+					<!--<li class="gnb-bpm">
+            <a href="bpm_h_inteligence_list.html	">
+              <span>BPM</span>
+            </a>
+          </li>-->
+        </ul>
+      </nav>
+      <div class="right">
+        <div class="profile">
+          <button class="ai-launch" id="aiLaunch" title="AI 어시스턴트 슬라이드 열기">
+            <span class="ai-spark">✨</span> AI 어시스턴트
+          </button>
+          <div class="thumb"><img src="static/img/test/@face02.jpg" alt="프로필 사진"></div>
+          <p><strong>홍길동님,</strong>안녕하세요.</p>
+          <button class="logout" title="로그아웃"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="lnb">
+		<div class="lnb-wrap">
+			
+		</div>
+    <button class="btn-lnb-toggle fold">
+      <img class="btn-img" src="./static/img/common/btn_lnb_fold.png" alt="lnb영역 토글 버튼">
+    </button>
+  </nav>
+</header>
+<!-- //Header -->
+
+<!-- AI 어시스턴트 : 우측 슬라이드 패널 -->
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-panel__inner">
+    <div class="ai-panel__head">
+      <span class="ai-dot"></span>
+      <div class="ai-t"><h2>AI 어시스턴트</h2><p>발주 · 재고 · 유통기한 질의</p></div>
+      <a class="ai-ico" href="ai_chat.html" title="전체화면으로 열기">⤢</a>
+      <button class="ai-ico" id="aiClose" title="닫기">✕</button>
+    </div>
+    <div class="ai-panel__scope">
+      <button class="ai-scope-chip is-active">법인: 전체 <span>▾</span></button>
+      <button class="ai-scope-chip">기간: 이번 달 <span>▾</span></button>
+    </div>
+    <div class="ai-thread" id="aiThread"></div>
+    <div class="ai-input">
+      <div class="ai-input-field">
+        <textarea id="aiInput" rows="1" placeholder="메시지를 입력하세요"></textarea>
+        <button class="ai-btn--send" id="aiSend">전송</button>
+      </div>
+      <p class="ai-input-hint">AI 답변은 참고용입니다. 발주 확정 전 담당자 확인이 필요합니다.</p>
+    </div>
+  </div>
+</aside>
+<div class="ai-toast" id="aiToast"></div>
+
+<script>
+  $(function(){
+
+  });
+</script>
+
+
+<!-- Page -->
+<div id="page">
+<style>
+	/* 리스트: 항목 줄바꿈 없이 한 줄 표시 */
+	#repair_list_table{table-layout:auto}
+	#repair_list_table th,#repair_list_table td{white-space:nowrap;padding-left:6px;padding-right:6px}
+	#repair_list_table td.dir-flow{max-width:none;overflow:visible;text-overflow:clip}
+	/* 고장수리관리 검색영역: 컨트롤 최소화 */
+	.header-search-area select{min-width:0;width:auto;padding-left:8px;padding-right:26px;background-position:right 6px center}
+	.header-search-area .input-date{width:112px}
+	.header-search-area .multi-line-wrap{padding-right:90px}
+	.header-search-area .input-date input{padding-left:8px;padding-right:24px}
+	#s_word{width:140px !important}
+</style>
+<!-- Header Search -->
+<div class="header-search-area">
+	<div class="multi-line-wrap">
+		<div class="label-with-input">
+			<label>고장일자</label>
+			<div class="input-cover-multi is-tilde">
+				<div class="item">
+					<div class="input-date">
+						<input type="text" name="s_date1" title="고장일자 시작" autocomplete="off" value="2026-11-01"><button class="date-picker" type="button"></button>
+					</div>
+				</div>
+				<div class="item">
+					<div class="input-date">
+						<input type="text" name="s_date2" title="고장일자 종료" autocomplete="off" value="2026-11-26"><button class="date-picker" type="button"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="label-with-input">
+			<label for="s_corporate">법인</label>
+			<select id="s_corporate" title="법인" name="s_corporate"><option value="" selected>전체</option><option>참살이(주)</option><option>콩살이(주)</option><option>참살이에프에스(주)</option></select>
+		</div>
+		<div class="label-with-input">
+			<label for="s_type">고장유형</label>
+			<select id="s_type" title="고장유형" name="s_type"><option value="" selected>전체</option><option>기계적 고장</option><option>전기·제어 고장</option><option>마모·소모</option><option>누유·누수</option><option>센서·계측 오류</option><option>작업자 취급 부주의</option><option>기타</option></select>
+		</div>
+		<div class="label-with-input">
+			<label for="s_status">처리상태</label>
+			<select id="s_status" title="처리상태" name="s_status"><option value="" selected>전체</option><option>접수</option><option>수리중</option><option>수리완료</option></select>
+		</div>
+		<div class="label-with-input">
+			<label for="s_repair">수리구분</label>
+			<select id="s_repair" title="수리구분" name="s_repair"><option value="" selected>전체</option><option>자체수리</option><option>외주수리</option><option>부품교체</option></select>
+		</div>
+		<div class="label-with-input" style="align-items:center">
+			<label for="s_word">검색</label>
+			<input type="text" id="s_word" name="s_word" title="검색어 입력" placeholder="접수번호, 설비명">
+			<button type="submit" class="btn-function is-line-point">검색하기</button>
+		</div>
+		<div class="final-btn-area"><a class="btn-function is-fill-point" href="equip_repair_reg.html"><span>고장 등록</span></a></div>
+	</div>
+</div>
+<!-- //Header Search -->
+
+<!-- Content -->
+<div id="content" class="oneline-search-area">
+	<div class="table-wrap">
+		<div class="table-hd align-flex is-lr">
+			<div class="right">
+				<select id="page_length" title="갯수별 보기" class="no-line">
+					<option value="10">10개씩 보기</option>
+					<option value="20">20개씩 보기</option>
+					<option value="30" selected>30개씩 보기</option>
+				</select>
+			</div>
+		</div>
+		<table class="th-top" id="repair_list_table">
+			<caption>고장수리 리스트</caption>
+			<colgroup>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+				<col>
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="row">NO</th>
+					<th scope="row">접수번호</th>
+					<th scope="row">고장일자</th>
+					<th scope="row">법인</th>
+					<th scope="row">고장설비</th>
+					<th scope="row">고장유형</th>
+					<th scope="row">고장내용</th>
+					<th scope="row">수리구분</th>
+					<th scope="row">수리일자</th>
+					<th scope="row">수리비용</th>
+					<th scope="row">사진</th>
+					<th scope="row">처리상태</th>
+					<th scope="row">상세</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>6</td>
+					<td>RP202611-004</td>
+					<td>2026-11-25</td>
+					<td>콩살이(주)</td>
+					<td class="dir-flow">테스트 설비품목004A</td>
+					<td>전기·제어 고장</td>
+					<td class="dir-flow">제어판 전원 불량</td>
+					<td></td>
+					<td></td>
+					<td>0</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>접수</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+				<tr>
+					<td>5</td>
+					<td>RP202611-003</td>
+					<td>2026-11-19</td>
+					<td>참살이(주)</td>
+					<td class="dir-flow">테스트 설비품목001A</td>
+					<td>전기·제어 고장 외 1</td>
+					<td class="dir-flow">모터 과열로 가동 중지</td>
+					<td>외주수리</td>
+					<td>2026-11-20</td>
+					<td>550,000</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>수리완료</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+				<tr>
+					<td>4</td>
+					<td>RP202611-002</td>
+					<td>2026-11-12</td>
+					<td>콩살이(주)</td>
+					<td class="dir-flow">테스트 설비품목005A</td>
+					<td>센서·계측 오류</td>
+					<td class="dir-flow">센서 오작동</td>
+					<td>외주수리</td>
+					<td></td>
+					<td>0</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>수리중</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+				<tr>
+					<td>3</td>
+					<td>RP202610-002</td>
+					<td>2026-10-13</td>
+					<td>참살이(주)</td>
+					<td class="dir-flow">테스트 설비품목001A</td>
+					<td>센서·계측 오류</td>
+					<td class="dir-flow">센서 오작동</td>
+					<td>외주수리</td>
+					<td>2026-10-14</td>
+					<td>350,000</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>수리완료</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+				<tr>
+					<td>2</td>
+					<td>RP202610-001</td>
+					<td>2026-10-13</td>
+					<td>참살이(주)</td>
+					<td class="dir-flow">테스트 설비품목002A</td>
+					<td>센서·계측 오류</td>
+					<td class="dir-flow">센서 오작동</td>
+					<td>외주수리</td>
+					<td>2026-10-14</td>
+					<td>350,000</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>수리완료</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+				<tr>
+					<td>1</td>
+					<td>RP202609-001</td>
+					<td>2026-09-01</td>
+					<td>참살이에프에스(주)</td>
+					<td class="dir-flow">테스트 설비품목006A</td>
+					<td>마모·소모</td>
+					<td class="dir-flow">벨트 마모 교체</td>
+					<td>부품교체</td>
+					<td>2026-09-02</td>
+					<td>80,000</td>
+					<td><a href="#popup-repair-photo" class="btn-function is-line-point"><span>사진</span></a></td>
+					<td>수리완료</td>
+					<td><a href="equip_repair_view.html" class="underline-point">상세</a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="align-flex is-between mt-20">
+		<div class="item">
+			<div class="list-paginate">
+				<a class="prev disabled" aria-disabled="true">이전</a>
+				<a href="#;" class="active">1</a>
+				<a href="#" class="next" rel="next">다음</a>
+			</div>
+		</div>
+		<div class="item txt-color-sub">
+			Showing <strong>6 of 6</strong> Results
+		</div>
+		<div class="item"><a href="#" class="btn-function is-fill-point">Excel Download</a></div>
+	</div>
+</div>
+
+<style>
+	#popup-repair-photo .repair-photo-list{display:flex;flex-wrap:nowrap;gap:10px;list-style:none;margin:0;padding:0 0 8px;overflow-x:auto}
+	#popup-repair-photo .repair-photo-list li{flex:0 0 auto}
+	#popup-repair-photo .repair-photo{display:block;width:120px;height:120px;border-radius:4px;object-fit:cover}
+	#popup-repair-photo h4{margin:0 0 10px}
+</style>
+<div class="layers type-normal" id="popup-repair-photo" style="width:600px;">
+	<div class="layer-header"><strong>수리 사진</strong></div>
+	<div class="layer-contents">
+		<div class="inner-bg">
+			<h4>수리 전</h4>
+			<ul class="repair-photo-list">
+							<li><img class="repair-photo" src="static/img/test/equip/before_1.svg" alt="수리 전 사진1"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/before_2.svg" alt="수리 전 사진2"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/before_3.svg" alt="수리 전 사진3"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/before_4.svg" alt="수리 전 사진4"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/before_5.svg" alt="수리 전 사진5"></li>
+				<li><img class="repair-photo" src="static/img/test/equip/before_6.svg" alt="수리 전 사진6"></li>
+			</ul>
+		</div>
+		<div class="inner-bg mt-20">
+			<h4>수리 후</h4>
+			<ul class="repair-photo-list">
+							<li><img class="repair-photo" src="static/img/test/equip/after_1.svg" alt="수리 후 사진1"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/after_2.svg" alt="수리 후 사진2"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/after_3.svg" alt="수리 후 사진3"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/after_4.svg" alt="수리 후 사진4"></li>
+							<li><img class="repair-photo" src="static/img/test/equip/after_5.svg" alt="수리 후 사진5"></li>
+				<li><img class="repair-photo" src="static/img/test/equip/after_6.svg" alt="수리 후 사진6"></li>
+			</ul>
+		</div>
+		<div class="area-button is-page-end">
+			<a href="#;" class="btn-confirm is-fill layer-cancel">닫기</a>
+		</div>
+	</div>
+	<div class="layer-close"><button type="button" class="btn-close"><span>닫기</span></button></div>
+</div>
+
+<script>
+	$(function(){
+		$('#lnb .lnb-wrap').load('outline/lnb_equip.html');
+		$('#gnb .gnb-equip').addClass('active');
+
+		setTimeout(function() {
+			$('#lnb .lnb-equip-repair').addClass('active');
+		}, 100);
+	});
+</script>
+<!-- //Content -->
+
+	
+</div>
+<!-- //Page -->
+
+</body>
+</html>

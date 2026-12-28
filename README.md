@@ -3,6 +3,13 @@
 퍼블 서버(clab-publish.ajashop.co.kr/csi_erp)의 화면을 2026-12-28에 그대로 받아 온 사본입니다.
 수정 요청을 이 사본에서 먼저 반영하고, 바뀐 부분을 커밋으로 남겨 원본(PHP)에 옮길 수 있게 합니다.
 
+## 바로 보기
+
+- 화면: https://doolam2.github.io/chamsali-erp-pub/
+- 수정 이력: https://github.com/doolam2/chamsali-erp-pub/commits/main
+
+`main`에 올리면 몇 분 안에 화면 주소에 반영됩니다.
+
 ## 받아 온 방식
 
 - 시작 화면에서 메뉴·버튼으로 연결된 화면을 따라가며 받았습니다. 화면 372개, CSS·JS·이미지·글꼴 95개.
